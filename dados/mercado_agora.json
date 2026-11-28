@@ -1,21 +1,21 @@
 {
- "t": 1795896562,
- "hora_utc": "2026-11-28 20:09 UTC",
+ "t": 1795896787,
+ "hora_utc": "2026-11-28 20:13 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 109,
-  "subindo_pct": 36.7,
+  "moedas": 110,
+  "subindo_pct": 36.4,
   "mediana_pct": -0.1
  },
  "mercado_4h": {
-  "moedas": 109,
-  "subindo_pct": 33.0,
-  "mediana_pct": -0.34
+  "moedas": 110,
+  "subindo_pct": 33.6,
+  "mediana_pct": -0.32
  },
  "mercado_24h": {
-  "moedas": 109,
-  "subindo_pct": 18.3,
-  "mediana_pct": -3.22
+  "moedas": 110,
+  "subindo_pct": 18.2,
+  "mediana_pct": -3.23
  },
  "btc": {
   "1h": -0.24,
@@ -172,10 +172,10 @@
   -0.31,
   0.13,
   -0.24,
-  -0.01
+  -0.02
  ],
  "contexto": {
-  "t": 1795896563,
+  "t": 1795896787,
   "noticias": [
    {
     "fonte": "CoinDesk",
@@ -274,11 +274,11 @@
    "ontem": 12
   },
   "funding": {
-   "media_top20_anual_pct": -7.4,
+   "media_top20_anual_pct": -8.1,
    "principais_anual_pct": {
-    "BTC": -1.2,
+    "BTC": -4.0,
     "ETH": 11.0,
-    "SOL": 10.8
+    "SOL": 11.0
    },
    "leitura": "neutro"
   },
@@ -359,9 +359,9 @@
  },
  "v4": {
   "vela": "20:00 UTC",
-  "apostas": 128,
+  "apostas": 127,
   "compras": 39,
-  "vendas": 89,
+  "vendas": 88,
   "mais_confiantes_venda": [
    {
     "moeda": "HEI",
@@ -698,12 +698,12 @@
   "z_contra_lab": 0.17,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.502,
-    "n": 19034
+    "acerto": 0.5017,
+    "n": 19257
    },
    "segue_maioria_24h": {
-    "acerto": 0.503,
-    "n": 27375
+    "acerto": 0.5023,
+    "n": 27491
    }
   },
   "referencia_ganha": [],

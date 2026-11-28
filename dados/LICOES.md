@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 28/11/2026 20:09 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 28/11/2026 20:13 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,9 +64,9 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 18.3% das moedas subindo em 24 h, 33.0% em 4 h · BTC 24 h -0.95%, 4 h -0.26%.
+- **Amplitude:** 18.2% das moedas subindo em 24 h, 33.6% em 4 h · BTC 24 h -0.95%, 4 h -0.26%.
 - **Medo e ganância:** 10 (Extreme Fear; ontem 12).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -7.4%/ano · {'BTC': -1.2, 'ETH': 11.0, 'SOL': 10.8} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -8.1%/ano · {'BTC': -4.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 74345, MM200 71871); 15.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** FIL estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · CELO fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · OP fundo duplo (alta, formado) · PARTI fundo duplo (alta, formado) · TIA fundo duplo (alta, formado)
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ⏸ Revivi 31 velas em sequência desde a última vez (pausa ou intervalo da nuvem).
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 66078 apostas conferidas ao vivo, acerto 54.2%; prevê 108 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 66078 apostas conferidas ao vivo, acerto 54.2%; prevê 109 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
