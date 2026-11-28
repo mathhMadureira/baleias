@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 28/11/2026 22:50 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 28/11/2026 22:53 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 15.5% das moedas subindo em 24 h, 41.8% em 4 h · BTC 24 h -0.66%, 4 h -0.18%.
 - **Medo e ganância:** 10 (Extreme Fear; ontem 12).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -4.7%/ano · {'BTC': -2.0, 'ETH': 6.6, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -4.1%/ano · {'BTC': -2.0, 'ETH': 6.6, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 74345, MM200 71871); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** HMSTR fundo duplo (alta, formado) · LUNC topo duplo (baixa, formado) · LUNC fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PARTI fundo duplo (alta, formado) · RESOLV ombro-cabeça-ombro (baixa, formado) · RESOLV OCO invertido (alta, formado) · TAO fundo duplo (alta, formado) · WIF fundo duplo (alta, formado)
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
