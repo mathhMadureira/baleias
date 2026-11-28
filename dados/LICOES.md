@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 28/11/2026 20:58 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 28/11/2026 21:01 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 14.3% das moedas subindo em 24 h, 33.9% em 4 h · BTC 24 h -0.98%, 4 h -0.39%.
+- **Amplitude:** 14.4% das moedas subindo em 24 h, 34.2% em 4 h · BTC 24 h -0.98%, 4 h -0.39%.
 - **Medo e ganância:** 10 (Extreme Fear; ontem 12).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -21.8%/ano · {'BTC': -3.6, 'ETH': 9.0, 'SOL': 11.0} · vendidos pagando (risco de alta forçada).
-- **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 74345, MM200 71871); 15.0% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** HMSTR fundo duplo (alta, formado) · LUNC topo duplo (baixa, formado) · LUNC fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · OP fundo duplo (alta, formado) · PARTI fundo duplo (alta, formado) · TIA fundo duplo (alta, formado) · WCT fundo duplo (alta, formado)
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -35.7%/ano · {'BTC': -6.0, 'ETH': 10.0, 'SOL': 11.0} · vendidos pagando (risco de alta forçada).
+- **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 74345, MM200 71871); 12.5% das moedas acima da MM50.
+- **Padrões gráficos em 1 h:** LUNC topo duplo (baixa, CONFIRMOU) · WCT fundo duplo (alta, CONFIRMOU) · HMSTR fundo duplo (alta, formado) · LUNC fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PARTI fundo duplo (alta, formado)
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
 - 📰 28/11 18:01 UTC · Decrypt: AI Usage Is Soaring But Spending Has Stalled. Here's What It Means
 - 📰 28/11 17:01 UTC · Decrypt: Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ⏸ Revivi 31 velas em sequência desde a última vez (pausa ou intervalo da nuvem).
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 66209 apostas conferidas ao vivo, acerto 54.2%; prevê 111 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 66266 apostas conferidas ao vivo, acerto 54.2%; prevê 88 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
