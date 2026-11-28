@@ -1,21 +1,21 @@
 {
- "t": 1795893015,
- "hora_utc": "2026-11-28 19:10 UTC",
+ "t": 1795893239,
+ "hora_utc": "2026-11-28 19:13 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 109,
-  "subindo_pct": 56.0,
+  "moedas": 110,
+  "subindo_pct": 56.4,
   "mediana_pct": 0.11
  },
  "mercado_4h": {
-  "moedas": 109,
-  "subindo_pct": 22.9,
-  "mediana_pct": -0.73
+  "moedas": 110,
+  "subindo_pct": 23.6,
+  "mediana_pct": -0.71
  },
  "mercado_24h": {
-  "moedas": 109,
-  "subindo_pct": 19.3,
-  "mediana_pct": -3.08
+  "moedas": 110,
+  "subindo_pct": 20.0,
+  "mediana_pct": -3.06
  },
  "btc": {
   "1h": 0.13,
@@ -118,6 +118,12 @@
    "vol": 0.36
   },
   {
+   "moeda": "BB",
+   "4h": 5.11,
+   "24h": 4.29,
+   "vol": 2.74
+  },
+  {
    "moeda": "HAEDAL",
    "4h": 4.43,
    "24h": -11.02,
@@ -140,12 +146,6 @@
    "4h": 1.25,
    "24h": -6.49,
    "vol": 1.09
-  },
-  {
-   "moeda": "GUN",
-   "4h": 1.09,
-   "24h": -4.05,
-   "vol": 0.76
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   0.15,
   -0.31,
   0.13,
-  -0.39
+  -0.3
  ],
  "contexto": {
-  "t": 1795893015,
+  "t": 1795893240,
   "noticias": [
    {
     "fonte": "CoinDesk",
@@ -274,10 +274,10 @@
    "ontem": 12
   },
   "funding": {
-   "media_top20_anual_pct": -63.4,
+   "media_top20_anual_pct": -62.9,
    "principais_anual_pct": {
-    "BTC": -4.9,
-    "ETH": 8.3,
+    "BTC": -7.1,
+    "ETH": 9.0,
     "SOL": 11.0
    },
    "leitura": "vendidos pagando (risco de alta forçada)"
@@ -380,9 +380,9 @@
  },
  "v4": {
   "vela": "19:00 UTC",
-  "apostas": 107,
+  "apostas": 106,
   "compras": 41,
-  "vendas": 66,
+  "vendas": 65,
   "mais_confiantes_venda": [
    {
     "moeda": "BANK",
@@ -724,7 +724,7 @@
    },
    "segue_maioria_24h": {
     "acerto": 0.5045,
-    "n": 27223
+    "n": 27452
    }
   },
   "referencia_ganha": [],
