@@ -1,21 +1,21 @@
 {
- "t": 1795907847,
- "hora_utc": "2026-11-28 23:17 UTC",
+ "t": 1795908032,
+ "hora_utc": "2026-11-28 23:20 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 109,
-  "subindo_pct": 69.7,
-  "mediana_pct": 0.37
+  "moedas": 110,
+  "subindo_pct": 69.1,
+  "mediana_pct": 0.36
  },
  "mercado_4h": {
-  "moedas": 109,
-  "subindo_pct": 59.6,
+  "moedas": 110,
+  "subindo_pct": 59.1,
   "mediana_pct": 0.27
  },
  "mercado_24h": {
-  "moedas": 109,
-  "subindo_pct": 16.5,
-  "mediana_pct": -2.78
+  "moedas": 110,
+  "subindo_pct": 16.4,
+  "mediana_pct": -2.83
  },
  "btc": {
   "1h": 0.18,
@@ -175,7 +175,7 @@
   0.03
  ],
  "contexto": {
-  "t": 1795907848,
+  "t": 1795908032,
   "noticias": [
    {
     "fonte": "CoinDesk",
@@ -256,9 +256,9 @@
    "ontem": 12
   },
   "funding": {
-   "media_top20_anual_pct": -22.8,
+   "media_top20_anual_pct": -21.9,
    "principais_anual_pct": {
-    "BTC": -1.4,
+    "BTC": -1.5,
     "ETH": 11.0,
     "SOL": 11.0
    },
@@ -376,9 +376,9 @@
  },
  "v4": {
   "vela": "21:00 UTC",
-  "apostas": 117,
+  "apostas": 116,
   "compras": 37,
-  "vendas": 80,
+  "vendas": 79,
   "mais_confiantes_venda": [
    {
     "moeda": "AIGENSYN",
@@ -716,11 +716,11 @@
   "referencias": {
    "segue_24h_da_moeda": {
     "acerto": 0.5016,
-    "n": 19593
+    "n": 19608
    },
    "segue_maioria_24h": {
-    "acerto": 0.5034,
-    "n": 27604
+    "acerto": 0.5056,
+    "n": 27507
    }
   },
   "referencia_ganha": [],
