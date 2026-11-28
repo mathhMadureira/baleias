@@ -1,6 +1,6 @@
 {
- "t": 1795892790,
- "hora_utc": "2026-11-28 19:06 UTC",
+ "t": 1795893015,
+ "hora_utc": "2026-11-28 19:10 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 109,
@@ -172,11 +172,17 @@
   0.15,
   -0.31,
   0.13,
-  -0.06
+  -0.39
  ],
  "contexto": {
-  "t": 1795892791,
+  "t": 1795893015,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1795892771,
+    "hora_utc": "28/11 19:06",
+    "titulo": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization"
+   },
    {
     "fonte": "Decrypt",
     "t": 1795888862,
@@ -260,12 +266,6 @@
     "t": 1795812362,
     "hora_utc": "27/11 20:46",
     "titulo": "Could AI Break Bitcoin? Not Yet, Research Firm K33 Says"
-   },
-   {
-    "fonte": "Decrypt",
-    "t": 1795808762,
-    "hora_utc": "27/11 19:46",
-    "titulo": "4 Scary Bitcoin Charts That Suggest This Bear Market Is Different"
    }
   ],
   "medo_ganancia": {
@@ -274,10 +274,10 @@
    "ontem": 12
   },
   "funding": {
-   "media_top20_anual_pct": -72.6,
+   "media_top20_anual_pct": -63.4,
    "principais_anual_pct": {
-    "BTC": 2.1,
-    "ETH": 8.8,
+    "BTC": -4.9,
+    "ETH": 8.3,
     "SOL": 11.0
    },
    "leitura": "vendidos pagando (risco de alta forçada)"
