@@ -1,6 +1,6 @@
 {
- "t": 1795893460,
- "hora_utc": "2026-11-28 19:17 UTC",
+ "t": 1795893682,
+ "hora_utc": "2026-11-28 19:21 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 110,
@@ -172,10 +172,10 @@
   0.15,
   -0.31,
   0.13,
-  -0.36
+  -0.28
  ],
  "contexto": {
-  "t": 1795893461,
+  "t": 1795893683,
   "noticias": [
    {
     "fonte": "CoinDesk",
@@ -274,11 +274,11 @@
    "ontem": 12
   },
   "funding": {
-   "media_top20_anual_pct": -80.8,
+   "media_top20_anual_pct": -77.0,
    "principais_anual_pct": {
-    "BTC": -8.2,
-    "ETH": 8.3,
-    "SOL": 10.2
+    "BTC": -8.7,
+    "ETH": 8.7,
+    "SOL": 9.7
    },
    "leitura": "vendidos pagando (risco de alta forçada)"
   },
