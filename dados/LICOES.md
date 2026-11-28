@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 28/11/2026 23:08 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 28/11/2026 23:11 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,9 +64,9 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 14.5% das moedas subindo em 24 h, 52.7% em 4 h · BTC 24 h -0.54%, 4 h -0.11%.
+- **Amplitude:** 14.7% das moedas subindo em 24 h, 52.3% em 4 h · BTC 24 h -0.54%, 4 h -0.11%.
 - **Medo e ganância:** 10 (Extreme Fear; ontem 12).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -42.6%/ano · {'BTC': 0.5, 'ETH': 11.0, 'SOL': 11.0} · vendidos pagando (risco de alta forçada).
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -34.5%/ano · {'BTC': 0.3, 'ETH': 11.0, 'SOL': 11.0} · vendidos pagando (risco de alta forçada).
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 74345, MM200 71871); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** DASH triângulo descendente (alta, CONFIRMOU) · DOT estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · HMSTR fundo duplo (alta, formado) · LUNC topo duplo (baixa, formado) · LUNC fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PARTI fundo duplo (alta, formado) · RESOLV ombro-cabeça-ombro (baixa, formado) · RESOLV OCO invertido (alta, formado) · WIF fundo duplo (alta, formado)
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ⏸ Revivi 31 velas em sequência desde a última vez (pausa ou intervalo da nuvem).
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 66736 apostas conferidas ao vivo, acerto 54.3%; prevê 109 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 66736 apostas conferidas ao vivo, acerto 54.3%; prevê 108 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
