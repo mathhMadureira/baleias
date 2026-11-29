@@ -1,6 +1,6 @@
 {
- "t": 1795984769,
- "hora_utc": "2026-11-29 20:39 UTC",
+ "t": 1795984952,
+ "hora_utc": "2026-11-29 20:42 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 116,
@@ -172,10 +172,10 @@
   -0.08,
   0.95,
   -0.29,
-  -0.31
+  -0.37
  ],
  "contexto": {
-  "t": 1795984770,
+  "t": 1795984953,
   "noticias": [
    {
     "fonte": "CoinDesk",
