@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 18:25 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 18:28 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,19 +66,19 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 77.8% das moedas subindo em 24 h, 80.3% em 4 h · BTC 24 h 1.31%, 4 h 1.02%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.4%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 9.7} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.4%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 10.1} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** JUP bandeira de alta (alta, CONFIRMOU) · AVA fundo duplo (alta, formado) · BONK topo duplo (baixa, formado) · ETH topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PORTAL topo duplo (baixa, formado) · QNT topo duplo (baixa, formado) · RESOLV OCO invertido (alta, formado) · STRK topo duplo (baixa, formado)
+- 📰 29/11 18:27 UTC · CoinDesk: Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption
 - 📰 29/11 17:01 UTC · Decrypt: Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November
 - 📰 29/11 16:01 UTC · Decrypt: What Is Qwen? A Guide to Alibaba’s AI Model Family
 - 📰 29/11 13:22 UTC · Cointelegraph: Here’s what happened in crypto today
 - 📰 29/11 13:18 UTC · Cointelegraph: Crypto ATM kiosks face potential January deadline in Massachusetts: Report
 - 📰 29/11 12:43 UTC · CoinDesk: Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’
-- 📰 29/11 11:30 UTC · Cointelegraph: AI agents can already move money — who is accountable when they get it wrong?
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
-- ⚠️ **Rotina parada:** sem decisão há 118.0 h.
+- ⚠️ **Rotina parada:** sem decisão há 118.1 h.
 - 24/11 20:22 UTC · **fora do mercado** · Universo NAO lido: universo.py estourou 175-180 s duas vezes sem saida (DNS da maquina instavel: falhas intermitentes de resolucao de nomes). Retrato 20:09 UTC:
 - 24/11 03:19 UTC · **DOGE venda, TRUMP venda** · Universo 128 moedas (vela do v4 03:00 UTC); virada para queda: 6,2% de 129 moedas sobem em 1 h (mediana -0,99%), 51,9% em 4 h, 69,0% em 24 h; BTC 1h -1,66%, 4h 
 - 23/11 23:38 UTC · **SENT compra** · Universo 124 moedas (vela do v4 23:30 UTC); regime alta: 85,6% subindo em 1 h (mediana +0,69%), 71,0% em 24 h, 16,9% em 4 h; BTC 1h +0,54%. v4 com confianca: 0 

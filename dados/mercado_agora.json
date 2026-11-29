@@ -1,6 +1,6 @@
 {
- "t": 1795976670,
- "hora_utc": "2026-11-29 18:24 UTC",
+ "t": 1795976907,
+ "hora_utc": "2026-11-29 18:28 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 117,
@@ -172,11 +172,17 @@
   0.09,
   0.22,
   -0.08,
-  0.53
+  0.67
  ],
  "contexto": {
-  "t": 1795976671,
+  "t": 1795976908,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1795976825,
+    "hora_utc": "29/11 18:27",
+    "titulo": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption"
+   },
    {
     "fonte": "Decrypt",
     "t": 1795971662,
@@ -242,7 +248,7 @@
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
-    "SOL": 9.7
+    "SOL": 10.1
    },
    "leitura": "neutro"
   },
