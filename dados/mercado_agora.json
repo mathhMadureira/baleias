@@ -1,6 +1,6 @@
 {
- "t": 1795952188,
- "hora_utc": "2026-11-29 11:36 UTC",
+ "t": 1795952421,
+ "hora_utc": "2026-11-29 11:40 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 110,
@@ -172,11 +172,17 @@
   -1.1,
   -0.14,
   -0.22,
-  0.75
+  1.03
  ],
  "contexto": {
-  "t": 1795952189,
+  "t": 1795952422,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1795951800,
+    "hora_utc": "29/11 11:30",
+    "titulo": "AI agents can already move money — who is accountable when they get it wrong?"
+   },
    {
     "fonte": "Cointelegraph",
     "t": 1795948680,
@@ -250,11 +256,11 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": 5.0,
+   "media_top20_anual_pct": 5.3,
    "principais_anual_pct": {
     "BTC": 11.0,
-    "ETH": 5.6,
-    "SOL": 9.9
+    "ETH": 6.2,
+    "SOL": 10.6
    },
    "leitura": "neutro"
   },
