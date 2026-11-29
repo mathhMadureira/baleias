@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 00:28 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 00:31 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 13.2% das moedas subindo em 24 h, 53.5% em 4 h · BTC 24 h -1.16%, 4 h -0.07%.
+- **Amplitude:** 14.0% das moedas subindo em 24 h, 50.9% em 4 h · BTC 24 h -1.16%, 4 h -0.07%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 13.9%/ano · {'BTC': -14.0, 'ETH': 4.1, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 14.4%/ano · {'BTC': -14.3, 'ETH': 4.5, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 5.0% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** MET bandeira de baixa (baixa, CONFIRMOU) · HEI OCO invertido (alta, formado) · LUNC topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PARTI fundo duplo (alta, formado) · RESOLV ombro-cabeça-ombro (baixa, formado) · RESOLV OCO invertido (alta, formado) · WIF fundo duplo (alta, formado)
+- **Padrões gráficos em 1 h:** MET bandeira de baixa (baixa, CONFIRMOU) · LUNC topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PARTI fundo duplo (alta, formado) · RESOLV ombro-cabeça-ombro (baixa, formado) · RESOLV OCO invertido (alta, formado) · WIF fundo duplo (alta, formado)
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
 - 📰 28/11 18:01 UTC · Decrypt: AI Usage Is Soaring But Spending Has Stalled. Here's What It Means
 - 📰 28/11 17:01 UTC · Decrypt: Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ⏸ Revivi 31 velas em sequência desde a última vez (pausa ou intervalo da nuvem).
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 66923 apostas conferidas ao vivo, acerto 54.3%; prevê 113 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 66962 apostas conferidas ao vivo, acerto 54.3%; prevê 67 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
