@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 08:44 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 08:48 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,9 +64,9 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 16.3% das moedas subindo em 24 h, 15.4% em 4 h · BTC 24 h -1.4%, 4 h -0.83%.
+- **Amplitude:** 16.3% das moedas subindo em 24 h, 14.4% em 4 h · BTC 24 h -1.36%, 4 h -0.82%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 1.7%/ano · {'BTC': -3.3, 'ETH': 2.4, 'SOL': 3.2} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 1.7%/ano · {'BTC': -3.2, 'ETH': 2.6, 'SOL': 3.5} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 7.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** AVAX estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · BTC triângulo descendente (baixa, formado) · KAVA ombro-cabeça-ombro (baixa, formado) · KITE triângulo simétrico (?, formado) · LISTA fundo duplo (alta, formado) · LISTA ombro-cabeça-ombro (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · SOL triângulo descendente (baixa, formado) · UNI triângulo descendente (baixa, formado)
 - 📰 29/11 07:55 UTC · Cointelegraph: Musk says Google is interested in renting more computing capacity from SpaceX
@@ -89,12 +89,12 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 ## 🧠 O que os cérebros aprenderam (sinapses promovidas e podadas)
 
 **v3:**
-- ⏸ Revivi 31 velas em sequência desde a última vez (pausa ou intervalo da nuvem).
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ✂ Sinapse nova_corpo_baixo_0.6_desce PODADA: 76/150 (50.7%) contra 53.6% do mercado.
 - ✂ Sinapse nova_vol_baixo_1_desce PODADA: 82/161 (50.9%) contra 53.0% do mercado.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
+- ❌ Errou (sobe). Peso reduzido de: vortice_invertido, reversao_queda, tres_corvos. Rede neural corrigida.
   (v3: 7 sinapses votando, 28 em observação, 4 podadas)
 **v2:**
 - 😴 Sono: reencenei 2208 episódios guardados e renormalizei os pesos das sinapses.
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -121.02): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 68429 apostas conferidas ao vivo, acerto 54.4%; prevê 103 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 68460 apostas conferidas ao vivo, acerto 54.4%; prevê 103 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
