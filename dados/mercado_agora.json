@@ -1,21 +1,21 @@
 {
- "t": 1795975508,
- "hora_utc": "2026-11-29 18:05 UTC",
+ "t": 1795975743,
+ "hora_utc": "2026-11-29 18:09 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 115,
-  "subindo_pct": 45.2,
+  "moedas": 116,
+  "subindo_pct": 44.8,
   "mediana_pct": 0.0
  },
  "mercado_4h": {
-  "moedas": 115,
-  "subindo_pct": 70.4,
-  "mediana_pct": 0.56
+  "moedas": 116,
+  "subindo_pct": 70.7,
+  "mediana_pct": 0.59
  },
  "mercado_24h": {
-  "moedas": 115,
-  "subindo_pct": 75.7,
-  "mediana_pct": 1.21
+  "moedas": 116,
+  "subindo_pct": 75.9,
+  "mediana_pct": 1.22
  },
  "btc": {
   "1h": -0.08,
@@ -130,6 +130,12 @@
    "vol": 3.12
   },
   {
+   "moeda": "CHIP",
+   "4h": 2.99,
+   "24h": 5.36,
+   "vol": 1.86
+  },
+  {
    "moeda": "ZEC",
    "4h": 2.91,
    "24h": 4.43,
@@ -140,12 +146,6 @@
    "4h": 2.69,
    "24h": 5.98,
    "vol": 0.78
-  },
-  {
-   "moeda": "PENGU",
-   "4h": 2.56,
-   "24h": 3.59,
-   "vol": 2.29
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   0.09,
   0.22,
   -0.08,
-  -0.06
+  -0.04
  ],
  "contexto": {
-  "t": 1795975509,
+  "t": 1795975744,
   "noticias": [
    {
     "fonte": "Decrypt",
@@ -238,11 +238,11 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": 1.8,
+   "media_top20_anual_pct": 2.6,
    "principais_anual_pct": {
     "BTC": 11.0,
-    "ETH": 11.0,
-    "SOL": 8.7
+    "ETH": 10.7,
+    "SOL": 8.0
    },
    "leitura": "neutro"
   },
@@ -351,9 +351,9 @@
  },
  "v4": {
   "vela": "21:00 UTC",
-  "apostas": 155,
+  "apostas": 156,
   "compras": 43,
-  "vendas": 112,
+  "vendas": 113,
   "mais_confiantes_venda": [
    {
     "moeda": "AIGENSYN",
@@ -691,11 +691,11 @@
   "referencias": {
    "segue_24h_da_moeda": {
     "acerto": 0.5034,
-    "n": 21390
+    "n": 21580
    },
    "segue_maioria_24h": {
-    "acerto": 0.503,
-    "n": 27932
+    "acerto": 0.5018,
+    "n": 28045
    }
   },
   "referencia_ganha": [],
