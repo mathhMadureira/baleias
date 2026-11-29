@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 23:28 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 23:31 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 25.2% das moedas subindo em 24 h, 0.9% em 4 h · BTC 24 h -0.75%, 4 h -2.71%.
+- **Amplitude:** 28.7% das moedas subindo em 24 h, 2.6% em 4 h · BTC 24 h -0.75%, 4 h -2.71%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.7%/ano · {'BTC': 8.7, 'ETH': 4.8, 'SOL': -4.8} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.1%/ano · {'BTC': 10.2, 'ETH': 5.7, 'SOL': -4.4} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 2.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** INJ estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · NEAR topo duplo (baixa, CONFIRMOU) · AERO topo duplo (baixa, formado) · ATOM topo duplo (baixa, formado) · AVAX topo duplo (baixa, formado) · BCH fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QNT topo duplo (baixa, formado) · USUAL OCO invertido (alta, formado)
+- **Padrões gráficos em 1 h:** INJ estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · NEAR topo duplo (baixa, CONFIRMOU) · AERO topo duplo (baixa, formado) · ATOM topo duplo (baixa, formado) · AVA fundo duplo (alta, formado) · AVAX topo duplo (baixa, formado) · BCH fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QNT topo duplo (baixa, formado) · USUAL OCO invertido (alta, formado)
 - 📰 29/11 23:10 UTC · Cointelegraph: Anthropic lattice ‘breakthrough’ report, but many rumors ‘wrong’: Hodler’s Digest
 - 📰 29/11 22:37 UTC · CoinDesk: Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says
 - 📰 29/11 22:22 UTC · CoinDesk: Prediction market court moves will take some time: State of Crypto
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -121.02): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 71361 apostas conferidas ao vivo, acerto 54.1%; prevê 114 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 71380 apostas conferidas ao vivo, acerto 54.1%; prevê 97 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
