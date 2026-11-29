@@ -1,27 +1,27 @@
 {
- "t": 1795983305,
- "hora_utc": "2026-11-29 20:15 UTC",
+ "t": 1795983489,
+ "hora_utc": "2026-11-29 20:18 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 117,
-  "subindo_pct": 20.5,
-  "mediana_pct": -0.38
+  "subindo_pct": 15.4,
+  "mediana_pct": -0.62
  },
  "mercado_4h": {
   "moedas": 117,
-  "subindo_pct": 65.0,
+  "subindo_pct": 58.1,
   "mediana_pct": 0.26
  },
  "mercado_24h": {
   "moedas": 117,
-  "subindo_pct": 74.4,
-  "mediana_pct": 1.18
+  "subindo_pct": 69.2,
+  "mediana_pct": 1.01
  },
  "btc": {
-  "1h": -0.29,
-  "4h": 0.79,
-  "24h": 1.88,
-  "preco": 60459.82,
+  "1h": -0.48,
+  "4h": 0.72,
+  "24h": 1.67,
+  "preco": 60319.63,
   "vol_4h_vs_media": 0.91
  },
  "maiores_quedas_4h": [
@@ -32,120 +32,120 @@
    "vol": 2.08
   },
   {
-   "moeda": "THE",
-   "4h": -5.96,
-   "24h": 8.7,
-   "vol": 0.7
-  },
-  {
    "moeda": "PORTAL",
-   "4h": -5.64,
-   "24h": -7.09,
-   "vol": 0.52
-  },
-  {
-   "moeda": "PARTI",
-   "4h": -3.83,
-   "24h": -0.99,
-   "vol": 0.36
-  },
-  {
-   "moeda": "MET",
-   "4h": -3.7,
-   "24h": -9.41,
-   "vol": 1.03
-  },
-  {
-   "moeda": "LISTA",
-   "4h": -3.44,
-   "24h": -7.1,
-   "vol": 0.65
-  },
-  {
-   "moeda": "FF",
-   "4h": -3.15,
-   "24h": -5.54,
-   "vol": 0.79
+   "4h": -5.26,
+   "24h": -7.81,
+   "vol": 0.49
   },
   {
    "moeda": "RESOLV",
-   "4h": -2.97,
-   "24h": 2.35,
-   "vol": 1.15
+   "4h": -3.97,
+   "24h": 1.86,
+   "vol": 1.16
+  },
+  {
+   "moeda": "FF",
+   "4h": -3.79,
+   "24h": -6.18,
+   "vol": 0.87
+  },
+  {
+   "moeda": "THE",
+   "4h": -3.45,
+   "24h": 11.59,
+   "vol": 0.68
+  },
+  {
+   "moeda": "INIT",
+   "4h": -3.16,
+   "24h": -0.31,
+   "vol": 0.76
   },
   {
    "moeda": "WLFI",
-   "4h": -2.45,
-   "24h": -5.92,
-   "vol": 0.35
+   "4h": -3.11,
+   "24h": -9.3,
+   "vol": 0.4
+  },
+  {
+   "moeda": "MET",
+   "4h": -2.53,
+   "24h": -9.87,
+   "vol": 1.04
+  },
+  {
+   "moeda": "PARTI",
+   "4h": -1.92,
+   "24h": -1.69,
+   "vol": 0.36
   },
   {
    "moeda": "ACE",
-   "4h": -2.24,
-   "24h": -8.78,
-   "vol": 0.39
+   "4h": -1.54,
+   "24h": -3.6,
+   "vol": 0.4
   }
  ],
  "maiores_altas_4h": [
   {
    "moeda": "ROBO",
-   "4h": 23.36,
-   "24h": 38.78,
-   "vol": 4.15
+   "4h": 27.53,
+   "24h": 46.45,
+   "vol": 4.2
   },
   {
    "moeda": "FOGO",
-   "4h": 13.29,
-   "24h": 16.55,
-   "vol": 5.1
+   "4h": 9.72,
+   "24h": 13.67,
+   "vol": 5.12
   },
   {
    "moeda": "RIF",
-   "4h": 7.56,
-   "24h": 1.93,
-   "vol": 1.42
+   "4h": 6.4,
+   "24h": 0.83,
+   "vol": 1.44
   },
   {
    "moeda": "AVA",
-   "4h": 4.83,
-   "24h": 13.25,
-   "vol": 2.28
-  },
-  {
-   "moeda": "MARSCOIN",
-   "4h": 4.3,
-   "24h": 16.24,
-   "vol": 2.58
-  },
-  {
-   "moeda": "MUBARAK",
-   "4h": 3.67,
-   "24h": 6.69,
-   "vol": 1.82
-  },
-  {
-   "moeda": "ZRO",
-   "4h": 3.36,
-   "24h": 7.66,
-   "vol": 1.99
+   "4h": 4.56,
+   "24h": 13.32,
+   "vol": 2.27
   },
   {
    "moeda": "JST",
-   "4h": 3.32,
-   "24h": 3.37,
-   "vol": 3.01
+   "4h": 4.1,
+   "24h": 4.22,
+   "vol": 3.07
   },
   {
-   "moeda": "SKY",
-   "4h": 3.07,
-   "24h": 0.13,
-   "vol": 0.99
+   "moeda": "BLUR",
+   "4h": 3.83,
+   "24h": -11.51,
+   "vol": 1.26
   },
   {
-   "moeda": "PUMP",
-   "4h": 2.77,
-   "24h": 6.7,
-   "vol": 0.99
+   "moeda": "MUBARAK",
+   "4h": 3.36,
+   "24h": 7.01,
+   "vol": 1.83
+  },
+  {
+   "moeda": "SEI",
+   "4h": 3.14,
+   "24h": 3.91,
+   "vol": 2.07
+  },
+  {
+   "moeda": "ZRO",
+   "4h": 2.9,
+   "24h": 7.67,
+   "vol": 1.79
+  },
+  {
+   "moeda": "JUP",
+   "4h": 2.51,
+   "24h": 4.97,
+   "vol": 1.5
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   -0.08,
   0.95,
   -0.29,
-  -0.2
+  -0.15
  ],
  "contexto": {
-  "t": 1795983306,
+  "t": 1795983489,
   "noticias": [
    {
     "fonte": "CoinDesk",
@@ -238,10 +238,10 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": 12.4,
+   "media_top20_anual_pct": 14.1,
    "principais_anual_pct": {
     "BTC": 11.0,
-    "ETH": 10.5,
+    "ETH": 10.6,
     "SOL": 11.0
    },
    "leitura": "neutro"
@@ -330,9 +330,9 @@
  },
  "v4": {
   "vela": "21:00 UTC",
-  "apostas": 101,
-  "compras": 40,
-  "vendas": 61,
+  "apostas": 137,
+  "compras": 95,
+  "vendas": 42,
   "mais_confiantes_venda": [
    {
     "moeda": "AIGENSYN",
@@ -341,10 +341,6 @@
    {
     "moeda": "SOPH",
     "prob_subir": 0.352
-   },
-   {
-    "moeda": "HMSTR",
-    "prob_subir": 0.368
    },
    {
     "moeda": "SLP",
@@ -359,19 +355,19 @@
     "prob_subir": 0.386
    },
    {
-    "moeda": "CAKE",
+    "moeda": "PEOPLE",
     "prob_subir": 0.39
    },
    {
-    "moeda": "U",
-    "prob_subir": 0.392
+    "moeda": "BB",
+    "prob_subir": 0.396
+   },
+   {
+    "moeda": "ETC",
+    "prob_subir": 0.401
    }
   ],
   "mais_confiantes_compra": [
-   {
-    "moeda": "BONK",
-    "prob_subir": 0.688
-   },
    {
     "moeda": "PSG",
     "prob_subir": 0.651
@@ -379,6 +375,10 @@
    {
     "moeda": "HEMI",
     "prob_subir": 0.645
+   },
+   {
+    "moeda": "ORDI",
+    "prob_subir": 0.635
    },
    {
     "moeda": "ENS",
@@ -393,12 +393,12 @@
     "prob_subir": 0.604
    },
    {
-    "moeda": "HUMA",
-    "prob_subir": 0.588
+    "moeda": "XLM",
+    "prob_subir": 0.6
    },
    {
-    "moeda": "MET",
-    "prob_subir": 0.584
+    "moeda": "HUMA",
+    "prob_subir": 0.588
    }
   ],
   "lembrete": "acerto do v4 ao vivo ≈ 54%; no perpétuo as apostas de 15 min não pagam o custo sozinhas (H30, H31, H36, H38, H40, H42)"
@@ -662,38 +662,38 @@
   "vereditos": []
  },
  "vigia_v4": {
-  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.6% em 28225 apostas (618 velas, 22/11 20:15–29/11 19:30 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
-  "acerto_ao_vivo": 0.536,
+  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.6% em 28200 apostas (618 velas, 22/11 20:30–29/11 19:45 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
+  "acerto_ao_vivo": 0.5356,
   "acerto_lab": 0.5346,
   "veredito": "dentro do esperado pelo laboratório",
-  "z_contra_lab": 0.18,
+  "z_contra_lab": 0.13,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.5034,
-    "n": 21813
+    "acerto": 0.5029,
+    "n": 21795
    },
    "segue_maioria_24h": {
-    "acerto": 0.5019,
-    "n": 28209
+    "acerto": 0.5011,
+    "n": 28184
    }
   },
   "referencia_ganha": [],
   "segmentos": {
    "confianca:0,05–0,08": {
-    "acerto": 0.5484,
-    "n": 7991
+    "acerto": 0.5477,
+    "n": 7972
    },
    "confianca:0,08–0,12": {
-    "acerto": 0.5782,
-    "n": 2646
+    "acerto": 0.5772,
+    "n": 2642
    },
    "confianca:<0,05": {
-    "acerto": 0.5176,
-    "n": 16697
+    "acerto": 0.5175,
+    "n": 16694
    },
    "confianca:≥0,12": {
-    "acerto": 0.6442,
-    "n": 891
+    "acerto": 0.6435,
+    "n": 892
    },
    "horario_utc:00–06 h": {
     "acerto": 0.5157,
@@ -708,16 +708,16 @@
     "n": 7443
    },
    "horario_utc:18–24 h": {
-    "acerto": 0.5318,
-    "n": 6198
+    "acerto": 0.5299,
+    "n": 6173
    },
    "lado:compra": {
-    "acerto": 0.5355,
-    "n": 11766
+    "acerto": 0.5342,
+    "n": 11723
    },
    "lado:venda": {
-    "acerto": 0.5364,
-    "n": 16459
+    "acerto": 0.5366,
+    "n": 16477
    }
   }
  },
