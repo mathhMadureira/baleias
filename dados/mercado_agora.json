@@ -1,28 +1,28 @@
 {
- "t": 1795965378,
- "hora_utc": "2026-11-29 15:16 UTC",
+ "t": 1795965606,
+ "hora_utc": "2026-11-29 15:20 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 114,
-  "subindo_pct": 70.2,
-  "mediana_pct": 0.29
+  "subindo_pct": 69.3,
+  "mediana_pct": 0.28
  },
  "mercado_4h": {
   "moedas": 114,
-  "subindo_pct": 88.6,
-  "mediana_pct": 2.98
+  "subindo_pct": 87.7,
+  "mediana_pct": 2.94
  },
  "mercado_24h": {
   "moedas": 114,
-  "subindo_pct": 53.5,
+  "subindo_pct": 52.6,
   "mediana_pct": 0.22
  },
  "btc": {
-  "1h": 0.42,
-  "4h": 2.42,
-  "24h": 1.03,
-  "preco": 59929.05,
-  "vol_4h_vs_media": 2.18
+  "1h": 0.46,
+  "4h": 2.02,
+  "24h": 0.84,
+  "preco": 59872.16,
+  "vol_4h_vs_media": 2.14
  },
  "maiores_quedas_4h": [
   {
@@ -42,6 +42,12 @@
    "4h": -4.2,
    "24h": 4.06,
    "vol": 1.06
+  },
+  {
+   "moeda": "WLFI",
+   "4h": -3.59,
+   "24h": -14.81,
+   "vol": 0.46
   },
   {
    "moeda": "INIT",
@@ -78,20 +84,14 @@
    "4h": -1.03,
    "24h": -10.29,
    "vol": 1.59
-  },
-  {
-   "moeda": "LDO",
-   "4h": -0.92,
-   "24h": 2.06,
-   "vol": 2.26
   }
  ],
  "maiores_altas_4h": [
   {
    "moeda": "PORTAL",
-   "4h": 12.03,
-   "24h": 2.85,
-   "vol": 1.46
+   "4h": 12.52,
+   "24h": 4.29,
+   "vol": 1.59
   },
   {
    "moeda": "ROBO",
@@ -112,28 +112,22 @@
    "vol": 1.75
   },
   {
-   "moeda": "OP",
-   "4h": 7.09,
-   "24h": 6.46,
-   "vol": 0.64
-  },
-  {
    "moeda": "AVA",
    "4h": 6.72,
    "24h": 7.21,
    "vol": 3.51
   },
   {
-   "moeda": "ZEC",
-   "4h": 5.77,
-   "24h": 1.56,
-   "vol": 2.05
-  },
-  {
    "moeda": "PEPE",
    "4h": 5.76,
    "24h": 2.35,
-   "vol": 2.13
+   "vol": 2.15
+  },
+  {
+   "moeda": "OP",
+   "4h": 5.63,
+   "24h": 5.01,
+   "vol": 0.59
   },
   {
    "moeda": "XAI",
@@ -146,6 +140,12 @@
    "4h": 5.56,
    "24h": 8.09,
    "vol": 0.86
+  },
+  {
+   "moeda": "FET",
+   "4h": 5.26,
+   "24h": 1.31,
+   "vol": 1.24
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   -0.22,
   1.21,
   0.42,
-  -0.06
+  0.06
  ],
  "contexto": {
-  "t": 1795965379,
+  "t": 1795965607,
   "noticias": [
    {
     "fonte": "Cointelegraph",
@@ -244,7 +244,7 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": 10.3,
+   "media_top20_anual_pct": 11.5,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
@@ -262,7 +262,7 @@
     "mm200_subindo": false,
     "leitura": "tendência de baixa (preço abaixo das médias de 50 e 200 dias)"
    },
-   "amplitude_acima_mm50_pct": 0.0,
+   "amplitude_acima_mm50_pct": 2.5,
    "moedas_medidas": 40
   },
   "padroes_1h": [
@@ -322,9 +322,9 @@
  },
  "v4": {
   "vela": "21:00 UTC",
-  "apostas": 88,
+  "apostas": 85,
   "compras": 37,
-  "vendas": 51,
+  "vendas": 48,
   "mais_confiantes_venda": [
    {
     "moeda": "AIGENSYN",
@@ -654,34 +654,34 @@
   "vereditos": []
  },
  "vigia_v4": {
-  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.7% em 28051 apostas (618 velas, 22/11 15:30–29/11 14:45 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
+  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.7% em 28057 apostas (618 velas, 22/11 15:30–29/11 14:45 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
   "acerto_ao_vivo": 0.5366,
   "acerto_lab": 0.5346,
   "veredito": "dentro do esperado pelo laboratório",
   "z_contra_lab": 0.25,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.5038,
-    "n": 21171
+    "acerto": 0.5037,
+    "n": 21176
    },
    "segue_maioria_24h": {
     "acerto": 0.5032,
-    "n": 27936
+    "n": 27942
    }
   },
   "referencia_ganha": [],
   "segmentos": {
    "confianca:0,05–0,08": {
-    "acerto": 0.5506,
-    "n": 7913
+    "acerto": 0.5507,
+    "n": 7914
    },
    "confianca:0,08–0,12": {
     "acerto": 0.5775,
     "n": 2632
    },
    "confianca:<0,05": {
-    "acerto": 0.5175,
-    "n": 16614
+    "acerto": 0.5174,
+    "n": 16619
    },
    "confianca:≥0,12": {
     "acerto": 0.6469,
@@ -696,8 +696,8 @@
     "n": 6868
    },
    "horario_utc:12–18 h": {
-    "acerto": 0.548,
-    "n": 7329
+    "acerto": 0.5479,
+    "n": 7335
    },
    "horario_utc:18–24 h": {
     "acerto": 0.5314,
@@ -709,7 +709,7 @@
    },
    "lado:venda": {
     "acerto": 0.5382,
-    "n": 16273
+    "n": 16279
    }
   }
  },
