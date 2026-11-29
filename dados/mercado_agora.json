@@ -1,20 +1,20 @@
 {
- "t": 1795976205,
- "hora_utc": "2026-11-29 18:16 UTC",
+ "t": 1795976440,
+ "hora_utc": "2026-11-29 18:20 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 116,
-  "subindo_pct": 55.2,
-  "mediana_pct": 0.11
+  "moedas": 117,
+  "subindo_pct": 55.6,
+  "mediana_pct": 0.13
  },
  "mercado_4h": {
-  "moedas": 116,
-  "subindo_pct": 80.2,
-  "mediana_pct": 0.98
+  "moedas": 117,
+  "subindo_pct": 80.3,
+  "mediana_pct": 1.02
  },
  "mercado_24h": {
-  "moedas": 116,
-  "subindo_pct": 77.6,
+  "moedas": 117,
+  "subindo_pct": 77.8,
   "mediana_pct": 1.63
  },
  "btc": {
@@ -100,6 +100,12 @@
    "vol": 3.85
   },
   {
+   "moeda": "FOGO",
+   "4h": 12.59,
+   "24h": 15.83,
+   "vol": 4.21
+  },
+  {
    "moeda": "RIF",
    "4h": 11.59,
    "24h": 2.94,
@@ -140,12 +146,6 @@
    "4h": 3.39,
    "24h": 3.68,
    "vol": 2.23
-  },
-  {
-   "moeda": "ZAMA",
-   "4h": 3.37,
-   "24h": 3.63,
-   "vol": 1.26
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   0.09,
   0.22,
   -0.08,
-  0.68
+  0.56
  ],
  "contexto": {
-  "t": 1795976206,
+  "t": 1795976441,
   "noticias": [
    {
     "fonte": "Decrypt",
@@ -238,11 +238,11 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": 4.4,
+   "media_top20_anual_pct": 6.7,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
-    "SOL": 10.5
+    "SOL": 10.1
    },
    "leitura": "neutro"
   },
@@ -344,9 +344,9 @@
  },
  "v4": {
   "vela": "18:15 UTC",
-  "apostas": 147,
+  "apostas": 148,
   "compras": 43,
-  "vendas": 104,
+  "vendas": 105,
   "mais_confiantes_venda": [
    {
     "moeda": "ORDI",
@@ -687,8 +687,8 @@
     "n": 21615
    },
    "segue_maioria_24h": {
-    "acerto": 0.5019,
-    "n": 28071
+    "acerto": 0.5017,
+    "n": 28055
    }
   },
   "referencia_ganha": [],
