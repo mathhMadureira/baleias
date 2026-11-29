@@ -16,11 +16,11 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | velez_espaco_duplo_baixo | promissor | 55.6% | 9 | 26.7%–81.1% | Velez: preço >3% abaixo das médias 20 e 200 (espaço duplo) → volta. H23: passou no binário |
 | tres_corvos | promissor | 52.4% | 500 | 48.0%–56.7% | H6: três corvos → sobe (efeito pequeno) |
 | williams_wr_alta | promissor | 51.0% | 51 | 37.7%–64.1% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da alta) |
+| demark_td9_alta | promissor | 50.9% | 106 | 41.6%–60.3% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da alta) |
 | velez_180_baixa | promissor | 50.6% | 79 | 39.8%–61.4% | Velez: 180 de baixa a favor das médias (H23: sem vantagem) |
 | reversao_queda | promissor | 50.6% | 83 | 40.1%–61.1% | H14: queda anormal de 1 h → sobe |
-| demark_td9_alta | promissor | 50.5% | 105 | 41.1%–59.9% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da alta) |
-| williams_volb_baixa | promissor | 50.5% | 327 | 45.1%–55.8% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
-| vortice_invertido | reprovado | 49.6% | 561 | 45.4%–53.7% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
+| williams_volb_baixa | promissor | 50.3% | 328 | 44.9%–55.7% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
+| vortice_invertido | reprovado | 49.6% | 562 | 45.5%–53.8% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
 | raschke_graal_alta | reprovado | 46.8% | 62 | 34.9%–59.0% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da alta) |
 | williams_volb_alta | reprovado | 46.0% | 150 | 38.2%–54.0% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da alta) |
 | rompimento | reprovado | 35.6% | 45 | 23.2%–50.2% | Tartaruga em 15 min: rompeu a máxima de 55 |
