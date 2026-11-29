@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 23:49 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 23:52 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 45.2% das moedas subindo em 24 h, 7.8% em 4 h · BTC 24 h 0.92%, 4 h -0.81%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 12.1%/ano · {'BTC': 11.0, 'ETH': 8.8, 'SOL': -3.7} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 12.3%/ano · {'BTC': 11.0, 'ETH': 9.2, 'SOL': -3.2} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 2.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** INJ estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · NEAR topo duplo (baixa, CONFIRMOU) · AERO topo duplo (baixa, formado) · ATOM topo duplo (baixa, formado) · AVAX topo duplo (baixa, formado) · BCH fundo duplo (alta, formado) · ENA topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QNT topo duplo (baixa, formado) · WLD topo duplo (baixa, formado)
 - 📰 29/11 23:10 UTC · Cointelegraph: Anthropic lattice ‘breakthrough’ report, but many rumors ‘wrong’: Hodler’s Digest
