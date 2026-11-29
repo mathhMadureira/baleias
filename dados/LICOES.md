@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 07:56 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 07:59 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,15 +66,15 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 24.8% das moedas subindo em 24 h, 39.6% em 4 h · BTC 24 h -0.39%, 4 h 0.42%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -42.3%/ano · {'BTC': -1.0, 'ETH': 6.2, 'SOL': 6.0} · vendidos pagando (risco de alta forçada).
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -40.0%/ano · {'BTC': -0.9, 'ETH': 5.9, 'SOL': 6.0} · vendidos pagando (risco de alta forçada).
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 15.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** HEI OCO invertido (alta, formado) · KAVA ombro-cabeça-ombro (baixa, formado) · KITE triângulo simétrico (?, formado) · LISTA fundo duplo (alta, formado) · LISTA ombro-cabeça-ombro (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · UNI triângulo descendente (baixa, formado)
+- 📰 29/11 07:55 UTC · Cointelegraph: Musk says Google is interested in renting more computing capacity from SpaceX
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
 - 📰 28/11 18:01 UTC · Decrypt: AI Usage Is Soaring But Spending Has Stalled. Here's What It Means
 - 📰 28/11 17:01 UTC · Decrypt: Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking
 - 📰 28/11 16:01 UTC · CoinDesk: Tether adds $10 million in Bitdeer stock after holding through an 87% drop
 - 📰 28/11 14:01 UTC · Decrypt: Russia Is Turning Pigeons Into Cyborg Drones—and You Can Now Hire Them
-- 📰 28/11 14:00 UTC · CoinDesk: Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 

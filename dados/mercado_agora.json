@@ -1,6 +1,6 @@
 {
- "t": 1795938938,
- "hora_utc": "2026-11-29 07:55 UTC",
+ "t": 1795939158,
+ "hora_utc": "2026-11-29 07:59 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 101,
@@ -172,11 +172,17 @@
   0.07,
   0.41,
   -0.18,
-  -0.09
+  -0.18
  ],
  "contexto": {
-  "t": 1795938939,
+  "t": 1795939159,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1795938900,
+    "hora_utc": "29/11 07:55",
+    "titulo": "Musk says Google is interested in renting more computing capacity from SpaceX"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1795892771,
@@ -250,10 +256,10 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": -42.3,
+   "media_top20_anual_pct": -40.0,
    "principais_anual_pct": {
-    "BTC": -1.0,
-    "ETH": 6.2,
+    "BTC": -0.9,
+    "ETH": 5.9,
     "SOL": 6.0
    },
    "leitura": "vendidos pagando (risco de alta forçada)"
