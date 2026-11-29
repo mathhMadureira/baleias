@@ -1,6 +1,6 @@
 {
- "t": 1795938071,
- "hora_utc": "2026-11-29 07:41 UTC",
+ "t": 1795938238,
+ "hora_utc": "2026-11-29 07:43 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 102,
@@ -175,7 +175,7 @@
   0.09
  ],
  "contexto": {
-  "t": 1795938071,
+  "t": 1795938240,
   "noticias": [
    {
     "fonte": "CoinDesk",
@@ -242,12 +242,6 @@
     "t": 1795858371,
     "hora_utc": "28/11 09:32",
     "titulo": "Trump-linked crypto token WLFI plunges 50% to record lows"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1795851780,
-    "hora_utc": "28/11 07:43",
-    "titulo": "Binance plans Asia hub in Bhutan, receives preliminary approval"
    }
   ],
   "medo_ganancia": {
@@ -256,10 +250,10 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": -58.1,
+   "media_top20_anual_pct": -55.5,
    "principais_anual_pct": {
-    "BTC": -1.2,
-    "ETH": 6.3,
+    "BTC": -0.9,
+    "ETH": 6.4,
     "SOL": 5.6
    },
    "leitura": "vendidos pagando (risco de alta forçada)"
