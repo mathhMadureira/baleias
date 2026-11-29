@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 22:51 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 22:54 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 28.7% das moedas subindo em 24 h, 4.3% em 4 h · BTC 24 h -0.05%, 4 h -2.15%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.0%/ano · {'BTC': 11.0, 'ETH': -1.0, 'SOL': -5.2} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.0%/ano · {'BTC': 11.0, 'ETH': -1.0, 'SOL': -4.8} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** QNT topo duplo (baixa, CONFIRMOU) · AERO topo duplo (baixa, formado) · AVAX topo duplo (baixa, formado) · BCH fundo duplo (alta, formado) · ETHFI topo duplo (baixa, formado) · INJ topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · USUAL OCO invertido (alta, formado)
 - 📰 29/11 22:37 UTC · CoinDesk: Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says
