@@ -1,21 +1,21 @@
 {
- "t": 1795942516,
- "hora_utc": "2026-11-29 08:55 UTC",
+ "t": 1795942749,
+ "hora_utc": "2026-11-29 08:59 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 105,
-  "subindo_pct": 14.3,
+  "moedas": 106,
+  "subindo_pct": 15.1,
   "mediana_pct": -0.9
  },
  "mercado_4h": {
-  "moedas": 105,
-  "subindo_pct": 14.3,
+  "moedas": 106,
+  "subindo_pct": 15.1,
   "mediana_pct": -1.04
  },
  "mercado_24h": {
-  "moedas": 105,
-  "subindo_pct": 16.2,
-  "mediana_pct": -2.67
+  "moedas": 106,
+  "subindo_pct": 17.0,
+  "mediana_pct": -2.64
  },
  "btc": {
   "1h": -1.21,
@@ -130,6 +130,12 @@
    "vol": 1.31
   },
   {
+   "moeda": "FF",
+   "4h": 1.62,
+   "24h": 0.78,
+   "vol": 1.63
+  },
+  {
    "moeda": "LUNC",
    "4h": 1.21,
    "24h": -1.92,
@@ -140,12 +146,6 @@
    "4h": 0.76,
    "24h": -2.58,
    "vol": 0.35
-  },
-  {
-   "moeda": "HAEDAL",
-   "4h": 0.46,
-   "24h": -1.8,
-   "vol": 0.55
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   0.41,
   -0.18,
   -0.15,
-  -1.05
+  -1.11
  ],
  "contexto": {
-  "t": 1795942517,
+  "t": 1795942750,
   "noticias": [
    {
     "fonte": "Cointelegraph",
@@ -256,11 +256,11 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": 1.5,
+   "media_top20_anual_pct": 2.8,
    "principais_anual_pct": {
     "BTC": -3.4,
-    "ETH": 2.8,
-    "SOL": 3.3
+    "ETH": 2.9,
+    "SOL": 3.1
    },
    "leitura": "neutro"
   },
@@ -274,7 +274,7 @@
     "mm200_subindo": false,
     "leitura": "tendência de baixa (preço abaixo das médias de 50 e 200 dias)"
    },
-   "amplitude_acima_mm50_pct": 7.5,
+   "amplitude_acima_mm50_pct": 5.0,
    "moedas_medidas": 40
   },
   "padroes_1h": [
@@ -291,6 +291,13 @@
     "sentido": "baixa",
     "confirmado": false,
     "nivel": null
+   },
+   {
+    "moeda": "FF",
+    "padrao": "OCO invertido",
+    "sentido": "alta",
+    "confirmado": false,
+    "nivel": 0.10142
    },
    {
     "moeda": "KAVA",
@@ -701,12 +708,12 @@
   "z_contra_lab": 0.62,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.5071,
-    "n": 19453
+    "acerto": 0.5069,
+    "n": 19523
    },
    "segue_maioria_24h": {
-    "acerto": 0.505,
-    "n": 27768
+    "acerto": 0.5038,
+    "n": 27692
    }
   },
   "referencia_ganha": [],
