@@ -5,7 +5,7 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | Método | Classe | Acerto | Previsões | IC 95% | Definição |
 |---|---|---|---|---|---|
 | tres_soldados | comprovado | 56.6% | 343 | 51.3%–61.7% | H6: três soldados → desce (efeito pequeno) |
-| rede_neural | comprovado | 52.9% | 2907 | 51.1%–54.7% | rede neural 16→12→1, aprende a cada vela |
+| rede_neural | comprovado | 52.9% | 2908 | 51.1%–54.7% | rede neural 16→12→1, aprende a cada vela |
 | reversao_alta | promissor | 66.7% | 42 | 51.6%–79.0% | física: alta anormal de 1 h → devolve |
 | velez_espaco_duplo_alto | promissor | 66.7% | 3 | 20.8%–93.9% | Velez: preço >3% acima das médias 20 e 200 (espaço duplo) → devolve. H23: passou no binário (BTC 58–64%, moedas 57%) |
 | demark_td9_baixa | promissor | 65.0% | 40 | 49.5%–77.9% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da baixa) |
@@ -18,9 +18,9 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | demark_td9_alta | promissor | 51.6% | 93 | 41.6%–61.5% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da alta) |
 | williams_volb_baixa | promissor | 51.1% | 315 | 45.6%–56.6% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
 | williams_wr_alta | promissor | 51.0% | 51 | 37.7%–64.1% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da alta) |
-| reversao_queda | promissor | 50.6% | 81 | 40.0%–61.2% | H14: queda anormal de 1 h → sobe |
+| reversao_queda | reprovado | 50.0% | 82 | 39.4%–60.6% | H14: queda anormal de 1 h → sobe |
 | velez_180_baixa | reprovado | 50.0% | 78 | 39.2%–60.8% | Velez: 180 de baixa a favor das médias (H23: sem vantagem) |
-| vortice_invertido | reprovado | 49.2% | 535 | 44.9%–53.4% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
+| vortice_invertido | reprovado | 49.1% | 536 | 44.9%–53.3% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
 | raschke_graal_alta | reprovado | 48.3% | 58 | 35.9%–60.8% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da alta) |
 | williams_volb_alta | reprovado | 46.0% | 150 | 38.2%–54.0% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da alta) |
 | connors_8020_alta | reprovado | 37.5% | 24 | 21.2%–57.3% | Connors/Raschke, barra 80-20: furou a mínima/máxima da barra de reversão e voltou. H33, em observação (lado da alta) |
