@@ -15,9 +15,9 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | raschke_graal_baixa | promissor | 57.8% | 116 | 48.7%–66.4% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da baixa) |
 | velez_espaco_duplo_baixo | promissor | 55.6% | 9 | 26.7%–81.1% | Velez: preço >3% abaixo das médias 20 e 200 (espaço duplo) → volta. H23: passou no binário |
 | tres_corvos | promissor | 52.3% | 497 | 47.9%–56.7% | H6: três corvos → sobe (efeito pequeno) |
-| williams_volb_baixa | promissor | 51.1% | 319 | 45.6%–56.5% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
 | demark_td9_alta | promissor | 51.0% | 98 | 41.3%–60.7% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da alta) |
 | williams_wr_alta | promissor | 51.0% | 51 | 37.7%–64.1% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da alta) |
+| williams_volb_baixa | promissor | 50.9% | 320 | 45.5%–56.4% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
 | velez_180_baixa | promissor | 50.6% | 79 | 39.8%–61.4% | Velez: 180 de baixa a favor das médias (H23: sem vantagem) |
 | reversao_queda | reprovado | 50.0% | 82 | 39.4%–60.6% | H14: queda anormal de 1 h → sobe |
 | vortice_invertido | reprovado | 49.0% | 547 | 44.8%–53.2% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
