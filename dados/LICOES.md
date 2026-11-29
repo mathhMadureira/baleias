@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 22:20 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 22:23 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,15 +66,15 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 34.5% das moedas subindo em 24 h, 6.0% em 4 h · BTC 24 h 0.01%, 4 h -1.47%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 2.6%/ano · {'BTC': 11.0, 'ETH': 1.7, 'SOL': -2.2} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 1.4%/ano · {'BTC': 11.0, 'ETH': 1.1, 'SOL': -2.3} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 7.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** ENA topo duplo (baixa, CONFIRMOU) · QNT topo duplo (baixa, CONFIRMOU) · AERO topo duplo (baixa, formado) · AVAX topo duplo (baixa, formado) · BCH fundo duplo (alta, formado) · ETHFI topo duplo (baixa, formado) · INJ topo duplo (baixa, formado) · NEAR topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · USUAL OCO invertido (alta, formado)
+- 📰 29/11 22:22 UTC · CoinDesk: Prediction market court moves will take some time: State of Crypto
 - 📰 29/11 18:27 UTC · CoinDesk: Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption
 - 📰 29/11 17:01 UTC · Decrypt: Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November
 - 📰 29/11 16:01 UTC · Decrypt: What Is Qwen? A Guide to Alibaba’s AI Model Family
 - 📰 29/11 13:22 UTC · Cointelegraph: Here’s what happened in crypto today
 - 📰 29/11 13:18 UTC · Cointelegraph: Crypto ATM kiosks face potential January deadline in Massachusetts: Report
-- 📰 29/11 12:43 UTC · CoinDesk: Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
