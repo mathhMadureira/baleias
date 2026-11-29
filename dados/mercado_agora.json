@@ -1,21 +1,21 @@
 {
- "t": 1795958445,
- "hora_utc": "2026-11-29 13:20 UTC",
+ "t": 1795958684,
+ "hora_utc": "2026-11-29 13:24 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 109,
-  "subindo_pct": 67.0,
+  "moedas": 110,
+  "subindo_pct": 67.3,
   "mediana_pct": 0.21
  },
  "mercado_4h": {
-  "moedas": 109,
-  "subindo_pct": 75.2,
-  "mediana_pct": 0.43
+  "moedas": 110,
+  "subindo_pct": 75.5,
+  "mediana_pct": 0.51
  },
  "mercado_24h": {
-  "moedas": 109,
-  "subindo_pct": 18.3,
-  "mediana_pct": -1.56
+  "moedas": 110,
+  "subindo_pct": 18.2,
+  "mediana_pct": -1.52
  },
  "btc": {
   "1h": -0.23,
@@ -172,11 +172,17 @@
   -0.22,
   0.99,
   -0.22,
-  0.05
+  1.3
  ],
  "contexto": {
-  "t": 1795958446,
+  "t": 1795958685,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1795958280,
+    "hora_utc": "29/11 13:18",
+    "titulo": "Crypto ATM kiosks face potential January deadline in Massachusetts: Report"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1795956237,
@@ -256,11 +262,11 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": -5.4,
+   "media_top20_anual_pct": -5.0,
    "principais_anual_pct": {
-    "BTC": 5.3,
+    "BTC": 10.5,
     "ETH": 11.0,
-    "SOL": 6.7
+    "SOL": 10.2
    },
    "leitura": "neutro"
   },
@@ -342,8 +348,8 @@
  "v4": {
   "vela": "21:00 UTC",
   "apostas": 152,
-  "compras": 42,
-  "vendas": 110,
+  "compras": 40,
+  "vendas": 112,
   "mais_confiantes_venda": [
    {
     "moeda": "AIGENSYN",
@@ -388,10 +394,6 @@
     "prob_subir": 0.645
    },
    {
-    "moeda": "BONK",
-    "prob_subir": 0.623
-   },
-   {
     "moeda": "ENS",
     "prob_subir": 0.614
    },
@@ -410,6 +412,10 @@
    {
     "moeda": "CYBER",
     "prob_subir": 0.608
+   },
+   {
+    "moeda": "F",
+    "prob_subir": 0.604
    }
   ],
   "lembrete": "acerto do v4 ao vivo ≈ 54%; no perpétuo as apostas de 15 min não pagam o custo sozinhas (H30, H31, H36, H38, H40, H42)"
@@ -680,12 +686,12 @@
   "z_contra_lab": 0.41,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.5031,
-    "n": 20226
+    "acerto": 0.5037,
+    "n": 20407
    },
    "segue_maioria_24h": {
-    "acerto": 0.5026,
-    "n": 27952
+    "acerto": 0.5021,
+    "n": 27949
    }
   },
   "referencia_ganha": [],
