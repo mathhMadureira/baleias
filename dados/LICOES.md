@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 21:16 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 21:19 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 66.4% das moedas subindo em 24 h, 23.3% em 4 h · BTC 24 h 1.11%, 4 h -0.25%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -3.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 6.5} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -2.3%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 7.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** AERO topo duplo (baixa, formado) · AVA fundo duplo (alta, formado) · BCH fundo duplo (alta, formado) · ENA topo duplo (baixa, formado) · ETH topo duplo (baixa, formado) · ETHFI topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QNT topo duplo (baixa, formado) · RIF fundo duplo (alta, formado)
 - 📰 29/11 18:27 UTC · CoinDesk: Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption
