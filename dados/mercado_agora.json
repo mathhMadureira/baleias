@@ -1,6 +1,6 @@
 {
- "t": 1795991751,
- "hora_utc": "2026-11-29 22:35 UTC",
+ "t": 1795991935,
+ "hora_utc": "2026-11-29 22:38 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 116,
@@ -172,11 +172,17 @@
   -0.29,
   -0.36,
   -1.22,
-  -0.16
+  -0.17
  ],
  "contexto": {
-  "t": 1795991752,
+  "t": 1795991936,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1795991820,
+    "hora_utc": "29/11 22:37",
+    "titulo": "Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1795990964,
@@ -244,11 +250,11 @@
    "ontem": 10
   },
   "funding": {
-   "media_top20_anual_pct": 2.4,
+   "media_top20_anual_pct": 3.0,
    "principais_anual_pct": {
     "BTC": 11.0,
-    "ETH": -0.4,
-    "SOL": -3.3
+    "ETH": -0.8,
+    "SOL": -3.8
    },
    "leitura": "neutro"
   },
