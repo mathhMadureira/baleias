@@ -7,115 +7,115 @@
  "radar": [
   {
    "moeda": "TRX",
-   "preco": 0.2996,
+   "preco": 0.2978,
    "rompimento": 0.3654,
-   "falta_pct": 21.962616822429926,
-   "stop_pct": -3.8202869959024817
+   "falta_pct": 22.699798522498327,
+   "stop_pct": -3.843378052291415
   },
   {
    "moeda": "BTC",
-   "preco": 58831.9,
+   "preco": 59063.88,
    "rompimento": 86999.11,
-   "falta_pct": 47.87744403971315,
-   "stop_pct": -9.459913946986704
+   "falta_pct": 47.29663882562407,
+   "stop_pct": -9.422759076066916
   },
   {
    "moeda": "BNB",
-   "preco": 546.33,
+   "preco": 546.53,
    "rompimento": 809.99,
-   "falta_pct": 48.26020903117163,
-   "stop_pct": -9.368663244951605
-  },
-  {
-   "moeda": "LINK",
-   "preco": 9.182,
-   "rompimento": 14.281,
-   "falta_pct": 55.53256371160966,
-   "stop_pct": -13.598905779237189
+   "falta_pct": 48.205953927506286,
+   "stop_pct": -9.365234828123638
   },
   {
    "moeda": "INJ",
-   "preco": 6.039,
+   "preco": 6.092,
    "rompimento": 9.417,
-   "falta_pct": 55.93641331346251,
-   "stop_pct": -21.760360236136666
+   "falta_pct": 54.57977675640184,
+   "stop_pct": -21.571046530864958
+  },
+  {
+   "moeda": "LINK",
+   "preco": 9.16,
+   "rompimento": 14.281,
+   "falta_pct": 55.90611353711792,
+   "stop_pct": -13.631566906654571
   },
   {
    "moeda": "BCH",
-   "preco": 205.6,
+   "preco": 205.4,
    "rompimento": 321.9,
-   "falta_pct": 56.566147859922175,
-   "stop_pct": -13.910962156229917
-  },
-  {
-   "moeda": "LTC",
-   "preco": 43.2,
-   "rompimento": 71.76,
-   "falta_pct": 66.11111111111111,
-   "stop_pct": -12.562788785322464
+   "falta_pct": 56.71859785783835,
+   "stop_pct": -13.92450739688837
   },
   {
    "moeda": "XRP",
-   "preco": 0.9201,
+   "preco": 0.9257,
    "rompimento": 1.531,
-   "falta_pct": 66.3949570698837,
-   "stop_pct": -12.662016463771042
+   "falta_pct": 65.38835475856108,
+   "stop_pct": -12.585417898148144
   },
   {
    "moeda": "ETH",
-   "preco": 1625.53,
+   "preco": 1635.78,
    "rompimento": 2738.0,
-   "falta_pct": 68.43737119585613,
-   "stop_pct": -12.504675869661734
+   "falta_pct": 67.38192177432174,
+   "stop_pct": -12.426320022503782
+  },
+  {
+   "moeda": "LTC",
+   "preco": 42.86,
+   "rompimento": 71.76,
+   "falta_pct": 67.42883807746152,
+   "stop_pct": -12.662446932476213
   },
   {
    "moeda": "PEPE",
-   "preco": 3.32e-06,
+   "preco": 3.37e-06,
    "rompimento": 5.68e-06,
-   "falta_pct": 71.08433734939759,
-   "stop_pct": -22.797405332104773
-  },
-  {
-   "moeda": "DOGE",
-   "preco": 0.05582,
-   "rompimento": 0.09719,
-   "falta_pct": 74.11322106771765,
-   "stop_pct": -13.088250368493604
+   "falta_pct": 68.5459940652819,
+   "stop_pct": -22.45916489691034
   },
   {
    "moeda": "TAO",
-   "preco": 177.8,
+   "preco": 179.1,
    "rompimento": 309.7,
-   "falta_pct": 74.18447694038244,
-   "stop_pct": -16.980273828894024
+   "falta_pct": 72.92015633724176,
+   "stop_pct": -16.857022260063413
+  },
+  {
+   "moeda": "DOGE",
+   "preco": 0.05611,
+   "rompimento": 0.09719,
+   "falta_pct": 73.21333095704865,
+   "stop_pct": -13.020604804300712
   },
   {
    "moeda": "SOL",
-   "preco": 69.85,
+   "preco": 70.47,
    "rompimento": 122.08,
-   "falta_pct": 74.77451682176093,
-   "stop_pct": -13.01004711375838
+   "falta_pct": 73.23683837093799,
+   "stop_pct": -12.895583807237445
   },
   {
    "moeda": "AVAX",
-   "preco": 6.338,
+   "preco": 6.325,
    "rompimento": 11.73,
-   "falta_pct": 85.07415588513727,
-   "stop_pct": -16.146907621500574
+   "falta_pct": 85.45454545454545,
+   "stop_pct": -16.180094941513143
   },
   {
    "moeda": "XLM",
-   "preco": 0.1212,
+   "preco": 0.1215,
    "rompimento": 0.2271,
-   "falta_pct": 87.37623762376236,
-   "stop_pct": -14.233757371984842
+   "falta_pct": 86.91358024691358,
+   "stop_pct": -14.198612292054017
   },
   {
    "moeda": "CELO",
-   "preco": 0.05698,
+   "preco": 0.05642,
    "rompimento": 0.108,
-   "falta_pct": 89.54018954018952,
-   "stop_pct": -16.0066401067896
+   "falta_pct": 91.42148174406239,
+   "stop_pct": -16.165514946559227
   },
   {
    "moeda": "ARB",
@@ -126,108 +126,108 @@
   },
   {
    "moeda": "SUI",
-   "preco": 0.6441,
+   "preco": 0.6461,
    "rompimento": 1.2545,
-   "falta_pct": 94.76789318428816,
-   "stop_pct": -17.40328670624352
+   "falta_pct": 94.16498993963782,
+   "stop_pct": -17.349414900930896
   },
   {
    "moeda": "QNT",
-   "preco": 138.69,
+   "preco": 138.89,
    "rompimento": 270.14,
-   "falta_pct": 94.77972456557791,
-   "stop_pct": -22.708515177713736
+   "falta_pct": 94.49924400604797,
+   "stop_pct": -22.67581517745783
   },
   {
    "moeda": "ZEC",
-   "preco": 703.6,
+   "preco": 717.73,
    "rompimento": 1398.14,
-   "falta_pct": 98.71233655486071,
-   "stop_pct": -30.298929154954063
+   "falta_pct": 94.80027308319285,
+   "stop_pct": -29.702432047463077
   },
   {
    "moeda": "ADA",
-   "preco": 0.1417,
+   "preco": 0.142,
    "rompimento": 0.2824,
-   "falta_pct": 99.29428369795342,
-   "stop_pct": -15.218473791254544
+   "falta_pct": 98.87323943661971,
+   "stop_pct": -15.186322086061754
   },
   {
    "moeda": "UNI",
-   "preco": 4.589,
+   "preco": 4.599,
    "rompimento": 9.244,
-   "falta_pct": 101.43822183482239,
-   "stop_pct": -21.49371458386483
+   "falta_pct": 101.00021743857357,
+   "stop_pct": -21.446978957459383
   },
   {
    "moeda": "HBAR",
-   "preco": 0.05115,
+   "preco": 0.05131,
    "rompimento": 0.10489,
-   "falta_pct": 105.06353861192568,
-   "stop_pct": -15.303070475144473
+   "falta_pct": 104.42408887156498,
+   "stop_pct": -15.255350902429152
   },
   {
    "moeda": "NEAR",
-   "preco": 2.902,
+   "preco": 2.906,
    "rompimento": 6.0,
-   "falta_pct": 106.7539627842867,
-   "stop_pct": -23.402637067196302
+   "falta_pct": 106.46937370956641,
+   "stop_pct": -23.370424215073527
   },
   {
    "moeda": "AAVE",
-   "preco": 90.12,
+   "preco": 90.58,
    "rompimento": 187.59,
-   "falta_pct": 108.15579227696404,
-   "stop_pct": -18.688234149734363
+   "falta_pct": 107.09869728416872,
+   "stop_pct": -18.59332812512763
   },
   {
    "moeda": "CYBER",
-   "preco": 0.189,
+   "preco": 0.187,
    "rompimento": 0.42,
-   "falta_pct": 122.22222222222223,
-   "stop_pct": -33.712308748538526
+   "falta_pct": 124.59893048128343,
+   "stop_pct": -34.07286820039456
   },
   {
    "moeda": "FET",
-   "preco": 0.12,
+   "preco": 0.1193,
    "rompimento": 0.2723,
-   "falta_pct": 126.91666666666666,
-   "stop_pct": -19.717604912431597
+   "falta_pct": 128.24811399832353,
+   "stop_pct": -19.83329915751711
   },
   {
    "moeda": "LSK",
-   "preco": 0.1321,
+   "preco": 0.1306,
    "rompimento": 0.3189,
-   "falta_pct": 141.40802422407268,
-   "stop_pct": -33.53023891669593
+   "falta_pct": 144.18070444104137,
+   "stop_pct": -33.91534885831189
   },
   {
    "moeda": "WLD",
-   "preco": 0.2361,
+   "preco": 0.2369,
    "rompimento": 0.5983,
-   "falta_pct": 153.40957221516308,
-   "stop_pct": -23.718793714764924
+   "falta_pct": 152.55382017729002,
+   "stop_pct": -23.638696479763606
   },
   {
    "moeda": "ENA",
-   "preco": 0.0983,
+   "preco": 0.0984,
    "rompimento": 0.2627,
-   "falta_pct": 167.24313326551373,
-   "stop_pct": -27.69185464789718
+   "falta_pct": 166.97154471544712,
+   "stop_pct": -27.663712519189964
   },
   {
    "moeda": "ONE",
-   "preco": 0.000898,
+   "preco": 0.000925,
    "rompimento": 0.002476,
-   "falta_pct": 175.72383073496658,
-   "stop_pct": -47.955612885764005
+   "falta_pct": 167.67567567567565,
+   "stop_pct": -46.55582742855792
   },
   {
    "moeda": "GTC",
-   "preco": 0.11585,
+   "preco": 0.11465,
    "rompimento": 0.393,
-   "falta_pct": 239.23176521363834,
-   "stop_pct": -39.65624873241284
+   "falta_pct": 242.78238116005232,
+   "stop_pct": -40.07131631617992
   },
   {
    "moeda": "NFP",
@@ -238,7 +238,7 @@
   }
  ],
  "patrimonio": 700.0,
- "atualizado": 1795944275.2323906,
+ "atualizado": 1795953046.843222,
  "curva": [
   [
    1794266993,
@@ -546,6 +546,10 @@
   ],
   [
    1795944275,
+   700.0
+  ],
+  [
+   1795953046,
    700.0
   ]
  ]
