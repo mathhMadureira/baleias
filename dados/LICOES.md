@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 09:51 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 09:55 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 14.8% das moedas subindo em 24 h, 11.1% em 4 h · BTC 24 h -1.59%, 4 h -1.56%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.4%/ano · {'BTC': -4.9, 'ETH': 0.3, 'SOL': -2.1} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.8%/ano · {'BTC': -5.6, 'ETH': 0.5, 'SOL': -2.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 5.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** BTC triângulo descendente (baixa, CONFIRMOU) · CAKE triângulo descendente (baixa, CONFIRMOU) · DOGE triângulo descendente (baixa, CONFIRMOU) · SOL triângulo descendente (baixa, CONFIRMOU) · UNI triângulo descendente (baixa, CONFIRMOU) · FF OCO invertido (alta, formado) · HEI OCO invertido (alta, formado) · KITE triângulo simétrico (?, formado) · NFP ombro-cabeça-ombro (baixa, formado)
 - 📰 29/11 07:55 UTC · Cointelegraph: Musk says Google is interested in renting more computing capacity from SpaceX
