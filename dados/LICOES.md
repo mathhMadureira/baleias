@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 10:45 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 10:49 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,17 +64,17 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 15.7% das moedas subindo em 24 h, 13.0% em 4 h · BTC 24 h -1.49%, 4 h -1.82%.
+- **Amplitude:** 13.9% das moedas subindo em 24 h, 12.0% em 4 h · BTC 24 h -1.44%, 4 h -1.88%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.9%/ano · {'BTC': -10.5, 'ETH': -0.3, 'SOL': -3.3} · neutro.
-- **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 5.0% das moedas acima da MM50.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.9%/ano · {'BTC': -9.7, 'ETH': -0.5, 'SOL': -3.1} · neutro.
+- **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 2.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** HEI OCO invertido (alta, CONFIRMOU) · STRK estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · FF OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado)
+- 📰 29/11 10:38 UTC · Cointelegraph: Pots Money IBS exploit drains $5.71M in USDT on BNB Chain
 - 📰 29/11 07:55 UTC · Cointelegraph: Musk says Google is interested in renting more computing capacity from SpaceX
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
 - 📰 28/11 18:01 UTC · Decrypt: AI Usage Is Soaring But Spending Has Stalled. Here's What It Means
 - 📰 28/11 17:01 UTC · Decrypt: Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking
 - 📰 28/11 16:01 UTC · CoinDesk: Tether adds $10 million in Bitdeer stock after holding through an 87% drop
-- 📰 28/11 14:01 UTC · Decrypt: Russia Is Turning Pigeons Into Cyborg Drones—and You Can Now Hire Them
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -121.02): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 68793 apostas conferidas ao vivo, acerto 54.3%; prevê 107 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 68856 apostas conferidas ao vivo, acerto 54.3%; prevê 107 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
