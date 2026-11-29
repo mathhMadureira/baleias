@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 29/11/2026 12:45 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 29/11/2026 12:49 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,17 +64,17 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 17.4% das moedas subindo em 24 h, 60.6% em 4 h · BTC 24 h -0.66%, 4 h 0.09%.
+- **Amplitude:** 19.3% das moedas subindo em 24 h, 50.5% em 4 h · BTC 24 h -0.67%, 4 h 0.06%.
 - **Medo e ganância:** 11 (Extreme Fear; ontem 10).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 17.3%/ano · {'BTC': 11.0, 'ETH': 10.5, 'SOL': 2.2} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 14.7%/ano · {'BTC': 11.0, 'ETH': 10.1, 'SOL': 2.5} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73880, MM200 71765); 2.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** LDO fundo duplo (alta, CONFIRMOU) · FET topo duplo (baixa, formado) · FF OCO invertido (alta, formado) · HEI fundo duplo (alta, formado) · JUV fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PUMP fundo duplo (alta, formado)
+- **Padrões gráficos em 1 h:** LDO fundo duplo (alta, CONFIRMOU) · BANANA OCO invertido (alta, formado) · FET topo duplo (baixa, formado) · FF OCO invertido (alta, formado) · HEI fundo duplo (alta, formado) · JUV fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado)
+- 📰 29/11 12:43 UTC · CoinDesk: Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’
 - 📰 29/11 11:30 UTC · Cointelegraph: AI agents can already move money — who is accountable when they get it wrong?
 - 📰 29/11 10:38 UTC · Cointelegraph: Pots Money IBS exploit drains $5.71M in USDT on BNB Chain
 - 📰 29/11 07:55 UTC · Cointelegraph: Musk says Google is interested in renting more computing capacity from SpaceX
 - 📰 28/11 19:06 UTC · CoinDesk: Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization
 - 📰 28/11 18:01 UTC · Decrypt: AI Usage Is Soaring But Spending Has Stalled. Here's What It Means
-- 📰 28/11 17:01 UTC · Decrypt: Bank of Japan Explores Bringing Stablecoins and Tokenized Finance Into Traditional Banking
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -121.02): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 69257 apostas conferidas ao vivo, acerto 54.3%; prevê 108 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 69325 apostas conferidas ao vivo, acerto 54.3%; prevê 108 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
