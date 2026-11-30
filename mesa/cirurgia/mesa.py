@@ -211,6 +211,23 @@ def executar(d, plano, agora):
     return o
 
 
+def pendentes(agora):
+    """Ordens da mesa gravadas e ainda não resolvidas pelo motor (dentro da validade): contam no limite de posições."""
+    est = _json(ORDENS_EST, {}) or {}
+    out = {}
+    try:
+        linhas = [json.loads(l) for l in ORDENS.read_text().splitlines()[-60:] if l.strip()]
+    except (OSError, ValueError):
+        return out
+    for o in linhas:
+        if o.get("por") != "mesa" or agora - float(o.get("t") or 0) > float(o.get("validade_min") or 3) * 60 + 60:
+            continue
+        if est.get(o["id"], {}).get("estado") in ("expirou", "cancelada", "falhou"):
+            continue
+        out[o["moeda"]] = {"lado": o["lado"], "pendente": True}
+    return out
+
+
 def sair(par, motivo):
     r = subprocess.run([sys.executable, "-I", str(SHARED / "operar" / "motor.py"), "sair", par, "laboratorio", motivo[:200]],
                        capture_output=True, text=True, timeout=30)
@@ -343,6 +360,7 @@ def main():
             papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
                            f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
             prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
+            abertas = {**abertas, **pendentes(agora)}                  # 30/11: ordem a caminho conta como posição (passou de 3 com 4)
             papel("analista", f"lendo em paralelo: {', '.join(c['nome'] for c in cands)}")
             salvar(True)
             from concurrent.futures import ThreadPoolExecutor
