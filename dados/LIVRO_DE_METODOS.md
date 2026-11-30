@@ -5,7 +5,7 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | Método | Classe | Acerto | Previsões | IC 95% | Definição |
 |---|---|---|---|---|---|
 | tres_soldados | comprovado | 56.4% | 360 | 51.2%–61.4% | H6: três soldados → desce (efeito pequeno) |
-| rede_neural | comprovado | 52.8% | 3008 | 51.0%–54.5% | rede neural 16→12→1, aprende a cada vela |
+| rede_neural | comprovado | 52.8% | 3009 | 51.0%–54.6% | rede neural 16→12→1, aprende a cada vela |
 | velez_espaco_duplo_alto | promissor | 66.7% | 3 | 20.8%–93.9% | Velez: preço >3% acima das médias 20 e 200 (espaço duplo) → devolve. H23: passou no binário (BTC 58–64%, moedas 57%) |
 | reversao_alta | promissor | 66.0% | 50 | 52.2%–77.6% | física: alta anormal de 1 h → devolve |
 | demark_td9_baixa | promissor | 65.0% | 40 | 49.5%–77.9% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da baixa) |
