@@ -1,20 +1,20 @@
 {
- "t": 1796042770,
- "hora_utc": "2026-11-30 12:46 UTC",
+ "t": 1796042957,
+ "hora_utc": "2026-11-30 12:49 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 119,
-  "subindo_pct": 27.7,
-  "mediana_pct": -0.22
+  "moedas": 120,
+  "subindo_pct": 28.3,
+  "mediana_pct": -0.21
  },
  "mercado_4h": {
-  "moedas": 119,
-  "subindo_pct": 34.5,
+  "moedas": 120,
+  "subindo_pct": 35.0,
   "mediana_pct": -0.36
  },
  "mercado_24h": {
-  "moedas": 119,
-  "subindo_pct": 66.4,
+  "moedas": 120,
+  "subindo_pct": 66.7,
   "mediana_pct": 1.17
  },
  "btc": {
@@ -172,10 +172,10 @@
   -0.48,
   0.72,
   -0.53,
-  0.04
+  0.15
  ],
  "contexto": {
-  "t": 1796042771,
+  "t": 1796042958,
   "noticias": [
    {
     "fonte": "Decrypt",
@@ -274,11 +274,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.5,
+   "media_top20_anual_pct": 6.7,
    "principais_anual_pct": {
-    "BTC": 5.0,
+    "BTC": 6.4,
     "ETH": 11.0,
-    "SOL": -0.4
+    "SOL": -0.2
    },
    "leitura": "neutro"
   },
@@ -395,20 +395,6 @@
     "nivel": 0.02678
    },
    {
-    "moeda": "LUNC",
-    "padrao": "topo duplo",
-    "sentido": "baixa",
-    "confirmado": false,
-    "nivel": 4.4e-05
-   },
-   {
-    "moeda": "LUNC",
-    "padrao": "fundo duplo",
-    "sentido": "alta",
-    "confirmado": false,
-    "nivel": 4.6e-05
-   },
-   {
     "moeda": "NFP",
     "padrao": "ombro-cabeça-ombro",
     "sentido": "baixa",
@@ -520,9 +506,9 @@
  },
  "v4": {
   "vela": "05:30 UTC",
-  "apostas": 115,
+  "apostas": 114,
   "compras": 52,
-  "vendas": 63,
+  "vendas": 62,
   "mais_confiantes_venda": [
    {
     "moeda": "SOPH",
@@ -863,8 +849,8 @@
     "n": 23263
    },
    "segue_maioria_24h": {
-    "acerto": 0.4896,
-    "n": 29197
+    "acerto": 0.4901,
+    "n": 29114
    }
   },
   "referencia_ganha": [],
