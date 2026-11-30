@@ -3437,3 +3437,19 @@ class Oportunidades(unittest.TestCase):
         self.assertAlmostEqual(r["momento_12_1"], 1.001 ** 231 - 1, places=3)
         self.assertEqual(r["queda_max_12m"], 0.0)
         self.assertIsNone(O.medir("Y", cl[:100], "ação"))
+
+
+class CarteiraPapel(unittest.TestCase):
+    """30/11 ("a corretora será por último"): carteira no papel do agente pessoal."""
+
+    def test_comprar_vender(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("cp_t", pathlib.Path(__file__).parent.parent / "mesa" / "wealth" / "carteira_papel.py")
+        P = _iu.module_from_spec(spec); spec.loader.exec_module(P)
+        c = {"inicio": 0, "capital": 10000.0, "caixa": 10000.0, "posicoes": {}, "historico": []}
+        P.comprar(c, "prio3", 1000, "teste", 50.0)
+        self.assertAlmostEqual(c["caixa"], 9000.0)
+        r = P.vender(c, "PRIO3", "teste", 55.0)
+        self.assertAlmostEqual(r, 1000 * (1 - P.TAXA) / 50 * 55 * (1 - P.TAXA) - 1000, places=6)
+        with self.assertRaises(ValueError):
+            P.comprar(c, "VALE3", 999999, "", 10.0)
