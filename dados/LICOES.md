@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 12:15 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 12:18 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,17 +64,17 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 67.3% das moedas subindo em 24 h, 23.0% em 4 h · BTC 24 h 0.5%, 4 h -0.53%.
+- **Amplitude:** 65.5% das moedas subindo em 24 h, 23.9% em 4 h · BTC 24 h 0.5%, 4 h -0.52%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.3%/ano · {'BTC': -9.1, 'ETH': 11.0, 'SOL': -3.6} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.3%/ano · {'BTC': -9.1, 'ETH': 11.0, 'SOL': -3.2} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 17.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** MUBARAK estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · APT ombro-cabeça-ombro (baixa, formado) · APT OCO invertido (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado)
+- **Padrões gráficos em 1 h:** MUBARAK estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado) · DOGE OCO invertido (alta, formado) · ESP topo duplo (baixa, formado)
+- 📰 30/11 12:10 UTC · CoinDesk: Live updates: Tech futures rise premarket as bitcoin holds near $59,000
 - 📰 30/11 12:02 UTC · Cointelegraph: WLFI crash puts World Liberty’s Dolomite borrowing under scrutiny
 - 📰 30/11 11:34 UTC · Decrypt: Lagging Governments Risk Becoming 'Part of the Threat' on Crypto Crime: RUSI
 - 📰 30/11 11:30 UTC · CoinDesk: Bitcoin set for November drop as stocks rebound, options traders turn to puts
 - 📰 30/11 11:16 UTC · Cointelegraph: YZi Labs invested more in robotics than crypto in 2025 and 2026
 - 📰 30/11 10:29 UTC · Decrypt: What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge
-- 📰 30/11 10:19 UTC · Cointelegraph: Worst November since 2018: Three things to know in Bitcoin this week
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -89,11 +89,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 ## 🧠 O que os cérebros aprenderam (sinapses promovidas e podadas)
 
 **v3:**
-- ❌ Errou (desce). Peso reduzido de: tres_soldados. Rede neural corrigida.
 - ❌ Errou (desce). Peso reduzido de: reversao_alta, tres_soldados. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, vortice_invertido, tres_corvos. Rede neural corrigida.
+- ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
   (v3: 7 sinapses votando, 28 em observação, 4 podadas)
 **v2:**
@@ -106,14 +106,14 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
   (v2: 7 sinapses votando, 17 em observação, 1 podadas)
 **v1:**
 - ❌ Errou (sobe). Peso reduzido de: rede_neural. Rede neural corrigida.
-- ❌ Errou (sobe). Peso reduzido de: rede_neural. Rede neural corrigida.
-- ❌ Errou (sobe). Peso reduzido de: rede_neural. Rede neural corrigida.
 - ❌ Errou (desce). Peso reduzido de: rede_neural. Rede neural corrigida.
 - ❌ Errou (desce). Peso reduzido de: rede_neural, tres_soldados. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
+- ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
+- 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 73580 apostas conferidas ao vivo, acerto 54.0%; prevê 112 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 73638 apostas conferidas ao vivo, acerto 54.0%; prevê 112 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
