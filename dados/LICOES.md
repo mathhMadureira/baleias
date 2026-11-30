@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 23:27 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 23:30 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,15 +66,15 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 79.7% das moedas subindo em 24 h, 85.2% em 4 h · BTC 24 h 1.16%, 4 h 2.28%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 11.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 11.8%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 2.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** ADA triângulo ascendente (alta, CONFIRMOU) · GRAM estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · NEAR fundo duplo (alta, CONFIRMOU) · PENGU triângulo ascendente (alta, CONFIRMOU) · PUMP fundo duplo (alta, CONFIRMOU) · TAO estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · VIRTUAL fundo duplo (alta, CONFIRMOU) · ETH fundo duplo (alta, formado) · MANTRA fundo duplo (alta, formado) · MET OCO invertido (alta, formado)
+- **Padrões gráficos em 1 h:** ADA triângulo ascendente (alta, CONFIRMOU) · GRAM estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · LDO fundo duplo (alta, CONFIRMOU) · NEAR fundo duplo (alta, CONFIRMOU) · PENGU triângulo ascendente (alta, CONFIRMOU) · PUMP fundo duplo (alta, CONFIRMOU) · TAO estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · VIRTUAL fundo duplo (alta, CONFIRMOU) · ETH fundo duplo (alta, formado) · LDO topo duplo (baixa, formado)
+- 📰 30/11 23:29 UTC · CoinDesk: Anthropic's AI finds new way to attack encryption but poses no 'real-world' consequences
 - 📰 30/11 23:26 UTC · Decrypt: Bitcoin Researchers Propose Quantum-Resistant Signatures That Preserve Wallet Features
 - 📰 30/11 23:14 UTC · CoinDesk: U.S. Senate committee advances CFTC nominees to final vote
 - 📰 30/11 22:54 UTC · Cointelegraph: Here’s what happened in crypto today
 - 📰 30/11 22:46 UTC · Decrypt: This AI Chatbot Can Process Encrypted Prompts—But Don't Share Your Secrets With It Just Yet
 - 📰 30/11 22:42 UTC · Cointelegraph: USD1 recovered its peg, but can Gate’s customers get their tokens back on time?
-- 📰 30/11 22:37 UTC · Cointelegraph: Mercado Bitcoin restores more trading services after $49M hack
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 75849 apostas conferidas ao vivo, acerto 54.1%; prevê 127 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 75877 apostas conferidas ao vivo, acerto 54.1%; prevê 44 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
