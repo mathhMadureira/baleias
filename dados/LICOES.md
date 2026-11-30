@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 14:27 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 14:31 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 33.9% das moedas subindo em 24 h, 16.9% em 4 h · BTC 24 h -1.03%, 4 h -0.91%.
+- **Amplitude:** 34.4% das moedas subindo em 24 h, 19.7% em 4 h · BTC 24 h -1.03%, 4 h -0.91%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 0.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 0.6} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 2.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 1.9} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 12.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** KAITO estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · 1000CAT OCO invertido (alta, formado) · BERA fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO fundo duplo (alta, formado) · ESP topo duplo (baixa, formado) · ETH topo duplo (baixa, formado) · ETH fundo duplo (alta, formado)
+- **Padrões gráficos em 1 h:** KAITO estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · 1000CAT OCO invertido (alta, formado) · 2Z topo duplo (baixa, formado) · BERA fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · ESP topo duplo (baixa, formado) · ETH topo duplo (baixa, formado) · ETH fundo duplo (alta, formado)
 - 📰 30/11 13:56 UTC · Cointelegraph: Core Scientific secures $1.125B loan for AI data center expansion
 - 📰 30/11 13:37 UTC · Decrypt: Strategy Buys $71.5M in Bitcoin as It Faces Removal From MSCI Stock Indexes
 - 📰 30/11 13:21 UTC · Cointelegraph: Strategy buys 1,195 Bitcoin ahead of MSCI index removal
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 74108 apostas conferidas ao vivo, acerto 54.0%; prevê 123 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 74123 apostas conferidas ao vivo, acerto 54.0%; prevê 49 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
