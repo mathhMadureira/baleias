@@ -246,7 +246,7 @@ def ler(base):
     venda = sum(n["qtd"] for n in negs if n["lado"] == "venda")
     abs_ = absorcao(negs, tick)
     return {"base": base, "preco": px, "tick": tick, "negocios": len(negs),
-            "janela_min": round((negs[-1]["t"] - negs[0]["t"]) / 60000, 1),
+            "janela_min": round((negs[-1]["t"] - negs[0]["t"]) / 60000, 1), "ultimo_negocio_s": round(time.time() - negs[-1]["t"] / 1000, 1),
             "compra_pct": compra / (compra + venda) if compra + venda else None, "delta": compra - venda, "cvd": u["cvd"],
             "delta_ultima_vela": u["delta"], "z_volume": zscore([v["volume"] for v in velas[:-1]], u["volume"]),
             "empilhados": [e for v in velas[-3:] for e in empilhados(v)], "divergencia": divergencia(velas)[-1:] or [],

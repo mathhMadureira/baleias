@@ -216,6 +216,7 @@ class Manipulador(BaseHTTPRequestHandler):
             self.send_header("Connection", "keep-alive")
             self.end_headers()
             visto, ini, ult_env = 0.0, time.time(), time.time()
+            self.wfile.write(b"retry: 3000\n\n")                 # livro FastAPI cap. 6: o servidor sugere o intervalo de reconexão
             try:
                 while time.time() - ini < 600:                    # 10 min por conexão; o navegador reconecta sozinho
                     try:

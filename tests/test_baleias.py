@@ -3490,6 +3490,7 @@ class MesaCirurgica(unittest.TestCase):
         d2 = {**d, "res": 100.6}
         self.assertIn("pouco espaço", M.risco(d2, {}, {"pode_operar": True})[1])
         self.assertIn("já há posição", M.risco(d, {"BTCUSDT": {}}, {"pode_operar": True})[1])
+        self.assertIn("mercado parado", M.risco({**d, "fluxo": {"ultimo_negocio_s": 3600}}, {}, {"pode_operar": True})[1])
         self.assertIn("proteção", M.risco(d, {}, {"pode_operar": False, "travas": [{"motivo": "3 stops em 6 h"}]})[1])
 
     def test_modo_faixa(self):
@@ -3568,6 +3569,8 @@ class Sombra(unittest.TestCase):
             r = S.relatorio(S.ler(arq))
             self.assertEqual(r["com_lado"], 1)
             self.assertGreater(r["mesa"]["media"], r["moeda_ao_ar"]["media"])
+        casos = [{"t": t, "base": "X"} for t in (0, 100, 3600, 3700, 7300)] + [{"t": 50, "base": "Y"}]
+        self.assertEqual([(c["base"], c["t"]) for c in S.independentes(casos)], [("X", 0), ("Y", 50), ("X", 3600), ("X", 7300)])
 
 
 class AtaqueAleatorio(unittest.TestCase):

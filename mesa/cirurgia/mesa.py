@@ -43,6 +43,7 @@ FIXOS = ["NCCOGOLD2USD"]                                   # 30/11: o dono acomp
 PARALELO = 4
 FAIXA_LIGADA = False                                         # H95 desligada (dono 30/11, depois de 5 perdas seguidas)
 MAX_POS, RISCO, STOP_MAX = 3, 0.02, 0.04
+PARADO_S = 600                                               # sem negócio há 10 min = dado parado: não entra
 STOP_MIN = {"cripto": 0.005, "memecoins": 0.006, "forex": 0.0012}   # 30/11: ouro/forex oscila ~0,3% por vela de 15 min; 0,5% vetava tudo
 
 PAPEIS = [
@@ -146,7 +147,7 @@ def analisar(chk, base):
     try:                                                         # H96: fluxo de ordens (clone do order-flow-mcp) — voto só informativo
         flx = _fluxo().ler(base)
         fv = _fluxo().voto(flx, d["votos"]["lado"])
-        d["fluxo"] = {k: flx.get(k) for k in ("compra_pct", "delta", "cvd", "z_volume", "livro", "absorcao", "empilhados", "divergencia", "perfil", "oi", "financiamento")}
+        d["fluxo"] = {k: flx.get(k) for k in ("ultimo_negocio_s", "compra_pct", "delta", "cvd", "z_volume", "livro", "absorcao", "empilhados", "divergencia", "perfil", "oi", "financiamento")}
         d["votos"]["itens"].append({"nome": "Fluxo", "ok": bool(fv["ok"]), "motivo": fv["motivo"], "informativo": True})
     except Exception as ex:
         d["votos"]["itens"].append({"nome": "Fluxo", "ok": False, "motivo": f"sem dados ({type(ex).__name__})", "informativo": True})
@@ -211,6 +212,9 @@ def risco(d, abertas, protecoes):
     fin = lambda x: isinstance(x, (int, float)) and math.isfinite(x)
     if not (fin(a) and fin(px) and a > 0 and px > 0):           # 30/11 (ataque aleatório, livro ML High-Risk cap. 3): dado quebrado = veto
         return None, "sem ATR ou preço válido"
+    parado = ((d.get("fluxo") or {}).get("ultimo_negocio_s"))     # incidente previsível: mercado fechado/sem negócio (forex no fim de semana)
+    if fin(parado) and parado > PARADO_S:
+        return None, f"mercado parado: último negócio há {parado / 60:.0f} min"
     d = {**d, "sup": d.get("sup") if fin(d.get("sup")) and d["sup"] > 0 else None,
          "res": d.get("res") if fin(d.get("res")) and d["res"] > 0 else None}
     if lado == "compra":

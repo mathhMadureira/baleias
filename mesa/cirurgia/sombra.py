@@ -99,9 +99,23 @@ def _stats(xs):
     return {"n": n, "media": round(m * 100, 3), "t": round(m / (dp / math.sqrt(n)), 2) if dp else None}
 
 
+def independentes(casos, janela_s=HORIZONTE_S):
+    """Livro ML High-Risk cap. 3 ('dados duplicados' / erros não independentes): o mesmo ativo lido a cada ~90 s gera janelas de 60 min
+    sobrepostas, que contam o mesmo movimento várias vezes e inflam o t. Fica só o 1º caso de cada ativo por janela."""
+    ult, out = {}, []
+    for c in sorted(casos, key=lambda c: c["t"]):
+        if c["t"] - ult.get(c["base"], -1e18) >= janela_s:
+            out.append(c)
+            ult[c["base"]] = c["t"]
+    return out
+
+
 def relatorio(casos=None):
-    """Mesa × moeda ao ar × segue 24 h nos MESMOS casos em que a mesa escolheu lado; resíduos por segmento."""
-    casos = [c for c in (casos if casos is not None else ler()) if c.get("r_compra") is not None]
+    """Mesa × moeda ao ar × segue 24 h nos MESMOS casos em que a mesa escolheu lado; resíduos por segmento.
+    A estatística usa só casos independentes (sem janelas sobrepostas do mesmo ativo)."""
+    brutos = [c for c in (casos if casos is not None else ler()) if c.get("r_compra") is not None]
+    casos = independentes([c for c in brutos if c.get("lado")]) + independentes([c for c in brutos if not c.get("lado")])
+    casos.sort(key=lambda c: c["t"])
     com = [c for c in casos if c.get("lado")]
     r = lambda c, l: c["r_compra"] if l == "compra" else c["r_venda"]
     out = {"rotulados": len(casos), "com_lado": len(com),
@@ -109,6 +123,8 @@ def relatorio(casos=None):
            "moeda_ao_ar": _stats([(c["r_compra"] + c["r_venda"]) / 2 for c in com]),
            "segue_24h": _stats([r(c, "compra" if (c.get("var24h") or 0) >= 0 else "venda") for c in com]),
            "mesa_menos_moeda": _stats([r(c, c["lado"]) - (c["r_compra"] + c["r_venda"]) / 2 for c in com]),
+           "oraculo": _stats([max(c["r_compra"], c["r_venda"]) for c in com]),   # teto ex-post (Analytical Skills cap. 6)
+           "rotulados_brutos": len(brutos),
            "todos_moeda_ao_ar": _stats([(c["r_compra"] + c["r_venda"]) / 2 for c in casos])}
     seg = {}
     for chave, f in (("mercado", lambda c: c.get("seg")), ("modo", lambda c: c.get("modo")),
