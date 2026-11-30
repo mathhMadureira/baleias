@@ -85,7 +85,7 @@ const sma=(v,n)=>{const o=[];let s=0;for(let i=0;i<v.length;i++){s+=v[i].close;i
 async function velasDe(b){try{const r=await (await fetch(`/api/candles?par=${b}USDT&int=5m`,{cache:'no-store'})).json();if(!Array.isArray(r))return;velas=r.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]}));cs.setData(velas);m20.setData(sma(velas,20));chart.timeScale().fitContent();const u=velas.at(-1);if(u)$('cp').textContent=fx(u.close);niveis()}catch(e){}}
 function niveis(){linhas.forEach(l=>cs.removePriceLine(l));linhas=[];if(!D||!sel)return;const a=(D.analises||[]).find(x=>x.base===sel);const add=(p,c,t)=>{if(p)linhas.push(cs.createPriceLine({price:+p,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))};
  if(a){add(a.sup,'#22c55e','suporte');add(a.res,'#ef4444','resistência')}const p=((D.carteira||{}).abertas||[]).find(x=>x.base===sel);if(p){add(p.entrada,'#60a5fa','entrada');add(p.stop,'#ef4444','stop');add(p.alvo,'#22c55e','alvo')}}
-async function ciclo(){try{D=await (await fetch('/api/cirurgia',{cache:'no-store'})).json();desenhar()}catch(e){}setTimeout(ciclo,1500)}
+async function ciclo(){try{D=await (await fetch('/api/cirurgia',{cache:'no-store'})).json();desenhar();receberAcoes(D)}catch(e){}setTimeout(ciclo,1500)}
 function desenhar(){const d=D;if(!d||d.erro)return;const c=d.carteira||{},cap=+c.capital||10,pat=+c.patrimonio||cap;
  const vivo=d.ligada&&Date.now()/1e3-d.t<20;$('wk').className='wk '+(vivo?'on':'');$('wkt').textContent=(vivo?'Trabalhando ':d.ligada?'Sem sinal ':'Desligada ')+new Date().toLocaleTimeString('pt-BR');
  const [i,f]=pat.toFixed(2).split('.');$('bal').innerHTML=`$${i}<span class="c">.${f}</span>`;
@@ -111,17 +111,26 @@ function desenhar(){const d=D;if(!d||d.erro)return;const c=d.carteira||{},cap=+c
  const dj=(d.diario||[]).map(x=>`<div class="row"><span class="mu num">${hm(x.t)}</span><span class="tag ${x.lado==='compra'?'tB':'tS'}">${x.lado==='compra'?'COMPRA':'VENDA'}</span><span><b>${esc(x.nome)}</b> <span class="mu">${esc(x.motivo||'')}</span><div class="mu" style="font-size:11px">${esc(x.tese)}</div></span><span class="num ${(x.resultado||0)>=0?'up':'dn'}" style="text-align:right">${usd(x.resultado)}</span></div>`);
  const fo2=ords.map(x=>`<div class="row"><span class="mu num">${hm(x.t)}</span><span class="tag tO">${x.tipo.toUpperCase()}</span><span>${P[x.papel]?.a||''} ${esc(x.texto)}</span><span></span></div>`);
  $('jr').innerHTML=(dj.concat(fo2).join(''))||'<div class="mu" style="padding:10px 0">Nada registrado ainda.</div>';$('jrn').textContent=`${(d.diario||[]).length} fechadas`;
- const ult=(d.feed||[]).find(x=>x.tipo==='ordem');if(ult&&ult.t>lastOrd){if(lastOrd){const b=/venda/.test(ult.texto)?$('bS'):$('bB');b.classList.add('clk');setTimeout(()=>b.classList.remove('clk'),300);mover('operador',...alvo(b),true)}lastOrd=ult.t}
+ 
  niveis();}
-function animar(){if(!D){setTimeout(animar,800);return}tick++;const d=D,tl=[...$('tl').children],ab=[...$('pos').children];
- const lendo=(d.lendo||[]).map(x=>x.base);const rs=tl.filter(e=>lendo.includes(e.dataset.b));const lst=rs.length?rs:tl;mover('radar',...alvo(lst[tick%Math.max(1,lst.length)],.35,.5));
- const ch=$('chart').getBoundingClientRect();const u=velas.at(-1);let y=ch.top+ch.height*.45;if(u&&cs){const yy=cs.priceToCoordinate(u.close);if(yy!=null)y=ch.top+yy}
- mover('analista',ch.left+ch.width*(.55+.3*Math.abs(Math.sin(tick*.7))),y+(Math.sin(tick)*18));
- const a=(d.analises||[]).find(x=>x.base===sel);let ry=null;if(a&&cs){const lv=(d.candidato?.votos?.decisao==='venda')?a.res:a.sup;if(lv){const yy=cs.priceToCoordinate(+lv);if(yy!=null)ry=ch.top+yy}}
- mover('risco',ch.left+ch.width*(.7+.15*Math.sin(tick*.5)),ry??ch.top+ch.height*.7);
- const lado=d.candidato?.votos?.decisao;if(Date.now()/1e3-(lastOrd||0)>3)mover('operador',...alvo(lado==='venda'?$('bS'):$('bB'),.5+.2*Math.sin(tick),.5));
- mover('vigia',...(ab.length&&ab[0].dataset.b?alvo(ab[tick%ab.length],.3,.5):alvo($('pos'),.3,.2)));
- const jr=[...$('jr').children];mover('juiz',...alvo(jr[tick%Math.max(1,Math.min(4,jr.length))]||$('jr'),.85,.5));
- setTimeout(animar,900)}
-init();ciclo();animar();setInterval(()=>sel&&velasDe(sel),8000);
+// 30/11: as setas NÃO têm animação própria. Cada movimento é uma ação real que o motor registrou (d.acoes, com seq);
+// o painel toca as ações novas na ordem em que aconteceram, uma a cada 450 ms, e a seta fica parada até a próxima ação do agente.
+let ultSeq=null;const fila=[];
+function alvoDaAcao(a){const row=b=>[...$('tl').children].find(e=>e.dataset.b===b);
+ const noGrafico=(b,p)=>{if(b!==sel||p==null||!cs)return null;const yy=cs.priceToCoordinate(+p);if(yy==null)return null;const r=$('chart').getBoundingClientRect();return[r.left+r.width*.78,r.top+yy]};
+ if(a.tipo==='escolher'){const e=row(a.base);if(e){e.scrollIntoView({block:'nearest'});return alvo(e,.3,.5)}return alvo($('tl'),.3,.05)}
+ if(a.tipo==='ler'){return noGrafico(a.base,a.preco)||(row(a.base)?alvo(row(a.base),.75,.5):alvo($('chart'),.5,.5))}
+ if(a.tipo==='vetar'||a.tipo==='aprovar'){return noGrafico(a.base,a.preco)||(row(a.base)?alvo(row(a.base),.9,.5):alvo($('cand'),.5,.2))}
+ if(a.tipo==='clicar'){return alvo(a.lado==='venda'?$('bS'):$('bB'))}
+ if(a.tipo==='checar'||a.tipo==='sair'){const e=[...$('pos').children].find(x=>x.dataset.b===a.base);return alvo(e||$('pos'),.3,.5)}
+ if(a.tipo==='registrar'){return alvo($('jr').firstElementChild||$('jr'),.85,.5)}
+ return[null,null]}
+function receberAcoes(d){const ac=d.acoes||[];if(ultSeq===null){ultSeq=ac.length?ac[ac.length-1].seq:0;
+  const ult={};ac.forEach(a=>ult[a.papel]=a);Object.values(ult).forEach(a=>tocar(a,false));return}
+ ac.filter(a=>a.seq>ultSeq).forEach(a=>fila.push(a));if(ac.length)ultSeq=Math.max(ultSeq,ac[ac.length-1].seq)}
+function tocar(a,clique){const g=AG.find(x=>x.id===a.papel);const [x,y]=alvoDaAcao(a);if(x==null)return;mover(a.papel,x,y,clique);
+ const lb=$('c_'+a.papel)?.querySelector('.lb');if(lb&&g){lb.textContent=`${g.a} ${g.n} · ${a.texto.slice(0,46)}`;clearTimeout(lb._t);lb._t=setTimeout(()=>lb.textContent=`${g.a} ${g.n}`,3500)}
+ if(a.tipo==='clicar'){const b=a.lado==='venda'?$('bS'):$('bB');b.classList.add('clk');setTimeout(()=>b.classList.remove('clk'),300)}}
+function tocador(){const a=fila.shift();if(a)tocar(a,a.tipo==='clicar'||a.tipo==='vetar'||a.tipo==='aprovar'||a.tipo==='sair');setTimeout(tocador,fila.length>12?150:450)}
+init();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),8000);
 </script></body></html>

@@ -271,12 +271,13 @@ def sair(par, motivo):
 # ---------------------------------------------------------------- 👁️ Vigia
 def vigiar(chk, abertas, ultimo_vigia, agora):
     """Para cada posição aberta: lê a checagem e manda sair no nível oposto com vela de reversão contra (lição da DYM)."""
-    saidas, leituras = [], []
+    saidas, leituras, checados = [], [], []
     for par, p in abertas.items():
         base = par[:-4]
         if agora - ultimo_vigia.get(par, 0) < VIGIA_S:
             continue
         ultimo_vigia[par] = agora
+        checados.append(base)
         try:
             d = {}
             chk.checar(base, d)
@@ -293,7 +294,7 @@ def vigiar(chk, abertas, ultimo_vigia, agora):
         if perto and (rev or contra):
             motivo = f"Vigia: chegou ao nível oposto ({'resistência ' + str(d['res']) if lado == 'compra' else 'suporte ' + str(d['sup'])}) com {rev[0] if rev else 'o lado oposto liberado'}"
             saidas.append((par, motivo, sair(par, motivo)))
-    return saidas, leituras
+    return saidas, leituras, checados
 
 
 # ---------------------------------------------------------------- ⚖️ Juiz
@@ -359,6 +360,15 @@ def main():
     def papel(pid, texto, agora=None):
         st["papeis"][pid].update({"agora": texto, "t": agora or time.time()})
 
+    st["acoes"], seq = (ant.get("acoes") or [])[-60:] if ant and not SECO else [], [int(((ant or {}).get("acoes") or [{}])[-1].get("seq", 0)) if ant and (ant.get("acoes")) else 0]
+
+    def acao(pid, tipo, texto, base=None, preco=None, lado=None):
+        """30/11 (dono: "as setas têm de ser movidas pelos próprios agentes"): cada ação REAL de um agente vira um evento de cursor.
+        O painel só move a seta de um agente quando chega uma ação nova dele; sem ação, a seta fica parada."""
+        seq[0] += 1
+        st["acoes"].append({"seq": seq[0], "t": time.time(), "papel": pid, "tipo": tipo, "texto": texto[:120], "base": base, "preco": preco, "lado": lado})
+        del st["acoes"][:-60]
+
     def evento(pid, texto, tipo="info"):
         st["feed"].insert(0, {"t": time.time(), "papel": pid, "texto": texto, "tipo": tipo})
         del st["feed"][80:]
@@ -419,6 +429,7 @@ def main():
             txt = f"{nome_curto(f['moeda'][:-4])} {f['lado']} fechou {r:+.4f} US$ ({str(f.get('motivo_saida'))[:60]})"
             livro.registrar("saida", txt)
             papel("juiz", txt)
+            acao("juiz", "registrar", txt, f["moeda"][:-4])
             evento("juiz", txt, "saida")
         n_fech = len(fechadas)
         if not cmd.get("ligada"):
@@ -433,6 +444,8 @@ def main():
             cands, tam = radar(tick, analisados, agora)
             papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
                            f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
+            for c in cands:
+                acao("radar", "escolher", f"escolheu {c['nome']} ({c['seg']}, {c['var24h']:+.2f}% 24 h)", c["base"], c["preco"])
             prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
             abertas = {**abertas, **pendentes(agora)}                  # 30/11: ordem a caminho conta como posição (passou de 3 com 4)
             papel("analista", f"lendo em paralelo: {', '.join(c['nome'] for c in cands)}")
@@ -464,6 +477,7 @@ def main():
                                              "forca": round(d["forca"], 2), "livro": round(d["livro"], 2), "sup": d.get("sup"), "res": d.get("res"),
                                              "barreiras": d["barreiras"], "atr15": d.get("atr15")}
                 papel("analista", resumo)
+                acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
                 st["candidato"] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"],
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
                 st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
@@ -475,11 +489,13 @@ def main():
                 if veto:
                     txt = f"VETO {c['nome']} {d['lado']}: {veto}"
                     papel("risco", txt)
+                    acao("risco", "vetar", txt, c["base"], d.get("sup") if d["lado"] == "compra" else d.get("res"), d["lado"])
                     evento("risco", txt, "veto")
                     livro.registrar("recusa", txt)
                     continue
                 txt = f"APROVA {c['nome']} {d['lado']}: stop {plano['stop']:.2%}, alvo {plano['alvo']:.2%}, risco {RISCO:.0%} da carteira"
                 papel("risco", txt)
+                acao("risco", "aprovar", txt, c["base"], d.get("sup") if d["lado"] == "compra" else d.get("res"), d["lado"])
                 evento("risco", txt, "aprova")
                 if SECO:
                     papel("operador", f"(teste) mandaria {d['lado']} {c['nome']} ao motor; nada enviado")
@@ -488,6 +504,7 @@ def main():
                 o = executar(d, plano, time.time())
                 txt = f"ORDEM {o['id']}: {d['lado']} {c['nome']} perto de {d['preco']:g} → motor da corretora (stop {plano['stop']:.2%}, alvo {plano['alvo']:.2%})"
                 papel("operador", txt)
+                acao("operador", "clicar", txt, c["base"], d["preco"], d["lado"])
                 evento("operador", txt, "ordem")
                 livro.registrar("ordem", txt, {"ordem": o["id"], "par": o["moeda"]})
                 abertas = {**abertas, o["moeda"]: {"lado": d["lado"]}}       # não abre duas no mesmo ativo nesta volta
@@ -495,10 +512,13 @@ def main():
             ult = sorted(((k, v) for k, v in est.items()), key=lambda kv: -float(kv[1].get("t") or 0))[:1]
             if ult and agora - float(ult[0][1].get("t") or 0) < 600:
                 papel("operador", f"ordem {ult[0][0]}: {ult[0][1].get('estado')} {str(ult[0][1].get('texto') or '')[:80]}")
-            saidas, leituras = vigiar(chk, conta.get("abertas") or {}, ultimo_vigia, agora)
+            saidas, leituras, checados = vigiar(chk, conta.get("abertas") or {}, ultimo_vigia, agora)
+            for b in checados:
+                acao("vigia", "checar", f"conferiu {nome_curto(b)}", b)
             papel("vigia", " | ".join(leituras) if leituras else (f"{len(abertas)} posição(ões) aberta(s)" if abertas else "nenhuma posição aberta"))
             for par, motivo, out in saidas:
                 evento("vigia", f"SAIR {nome_curto(par[:-4])}: {motivo}", "saida")
+                acao("vigia", "sair", f"mandou sair de {nome_curto(par[:-4])}", par[:-4])
                 livro.registrar("saida", f"pedido de saída {par}: {motivo}")
             if not st["papeis"]["juiz"]["t"] or agora - st["papeis"]["juiz"]["t"] > 120:
                 pl = st["placar"]
