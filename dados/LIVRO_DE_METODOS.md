@@ -18,7 +18,7 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | williams_wr_alta | promissor | 51.0% | 51 | 37.7%–64.1% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da alta) |
 | velez_180_baixa | promissor | 50.6% | 79 | 39.8%–61.4% | Velez: 180 de baixa a favor das médias (H23: sem vantagem) |
 | reversao_queda | promissor | 50.6% | 83 | 40.1%–61.1% | H14: queda anormal de 1 h → sobe |
-| williams_volb_baixa | promissor | 50.2% | 331 | 44.8%–55.5% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
+| williams_volb_baixa | promissor | 50.3% | 332 | 45.0%–55.6% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
 | williams_wr_baixa | reprovado | 50.0% | 22 | 30.7%–69.3% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da baixa) |
 | vortice_invertido | reprovado | 49.7% | 565 | 45.6%–53.8% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
 | raschke_graal_alta | reprovado | 46.8% | 62 | 34.9%–59.0% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da alta) |
