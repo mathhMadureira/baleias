@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 04:16 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 04:19 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,9 +64,9 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 59.3% das moedas subindo em 24 h, 50.0% em 4 h · BTC 24 h 1.93%, 4 h 0.71%.
+- **Amplitude:** 59.3% das moedas subindo em 24 h, 50.0% em 4 h · BTC 24 h 1.81%, 4 h 0.53%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 6.2} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.6%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 4.7} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 12.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** FF bandeira de baixa (baixa, CONFIRMOU) · HYPE OCO invertido (alta, CONFIRMOU) · QNT topo duplo (baixa, CONFIRMOU) · BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · FF topo duplo (baixa, formado) · NEAR topo duplo (baixa, formado) · NEAR fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado)
 - 📰 30/11 04:15 UTC · CoinDesk: Bitcoin climbs back above $60,000 as AI rebound lifts Asian stocks
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ❌ Errou (desce). Peso reduzido de: rede_neural, tres_soldados. Rede neural corrigida.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 72389 apostas conferidas ao vivo, acerto 54.0%; prevê 108 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 72393 apostas conferidas ao vivo, acerto 54.0%; prevê 117 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
