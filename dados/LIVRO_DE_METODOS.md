@@ -12,7 +12,7 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | demark_td9_baixa | promissor | 65.0% | 40 | 49.5%–77.9% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da baixa) |
 | raschke_sopa_baixa | promissor | 63.0% | 27 | 44.2%–78.5% | Raschke/Connors, Turtle Soup: falso rompimento de 20 velas → reversão. H33, em observação (lado da baixa) |
 | williams_wr_baixa | promissor | 61.1% | 18 | 38.6%–79.7% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da baixa) |
-| raschke_graal_baixa | promissor | 58.1% | 117 | 49.1%–66.7% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da baixa) |
+| raschke_graal_baixa | promissor | 57.6% | 118 | 48.6%–66.2% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da baixa) |
 | velez_espaco_duplo_baixo | promissor | 55.6% | 9 | 26.7%–81.1% | Velez: preço >3% abaixo das médias 20 e 200 (espaço duplo) → volta. H23: passou no binário |
 | tres_corvos | promissor | 52.4% | 500 | 48.0%–56.7% | H6: três corvos → sobe (efeito pequeno) |
 | demark_td9_alta | promissor | 51.4% | 107 | 42.0%–60.7% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da alta) |
@@ -26,6 +26,6 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | rompimento | reprovado | 35.6% | 45 | 23.2%–50.2% | Tartaruga em 15 min: rompeu a máxima de 55 |
 | connors_8020_alta | reprovado | 34.6% | 26 | 19.4%–53.8% | Connors/Raschke, barra 80-20: furou a mínima/máxima da barra de reversão e voltou. H33, em observação (lado da alta) |
 | raschke_sopa_alta | reprovado | 33.3% | 30 | 19.2%–51.2% | Raschke/Connors, Turtle Soup: falso rompimento de 20 velas → reversão. H33, em observação (lado da alta) |
+| velez_elefante | reprovado | 27.3% | 11 | 9.7%–56.6% | Velez: vela elefante de alta no quadro de força (H23: sem vantagem) |
 | velez_180_alta | reprovado | 21.2% | 33 | 10.7%–37.8% | Velez: 180 de alta a favor das médias (H23: sem vantagem no histórico) |
-| velez_elefante | reprovado | 20.0% | 10 | 5.7%–51.0% | Velez: vela elefante de alta no quadro de força (H23: sem vantagem) |
 | velez_estreito_rompe | reprovado | 20.0% | 5 | 3.6%–62.4% | Velez: rompimento do estado estreito (H23: sem vantagem) |
