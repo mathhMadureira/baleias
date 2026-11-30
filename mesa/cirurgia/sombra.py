@@ -32,7 +32,9 @@ def plano(caso):
 
 def simular(velas, preco, lado, stop, alvo, custo=CUSTO):
     """Resultado líquido (fração) de um lado com o plano; stop e alvo na mesma vela = stop (conservador)."""
-    if not velas:
+    ok = lambda x: isinstance(x, (int, float)) and math.isfinite(x)
+    velas = [v for v in (velas or []) if len(v) >= 5 and all(ok(x) for x in v[1:5])]
+    if not velas or not ok(preco) or preco <= 0:
         return None
     s_px = preco * (1 - stop) if lado == "compra" else preco * (1 + stop)
     a_px = preco * (1 + alvo) if lado == "compra" else preco * (1 - alvo)

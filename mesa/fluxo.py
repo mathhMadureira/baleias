@@ -259,6 +259,11 @@ def voto(f, lado):
         return {"ok": None, "motivo": "sem dados de fluxo"}
     s = 1 if lado == "compra" else -1
     contra, favor = [], []
+    num = lambda x: isinstance(x, (int, float)) and math.isfinite(x)
+    if not num(f.get("compra_pct")):
+        f = {**f, "compra_pct": None}
+    if f.get("livro") and not num(f["livro"].get("obi")):
+        f = {**f, "livro": None}
     if f["compra_pct"] is not None:
         (favor if (f["compra_pct"] - 0.5) * s > 0.05 else contra if (f["compra_pct"] - 0.5) * s < -0.05 else []).append(f"agressão {f['compra_pct']:.0%} compra")
     if f.get("livro"):

@@ -3568,3 +3568,29 @@ class Sombra(unittest.TestCase):
             r = S.relatorio(S.ler(arq))
             self.assertEqual(r["com_lado"], 1)
             self.assertGreater(r["mesa"]["media"], r["moeda_ao_ar"]["media"])
+
+
+class AtaqueAleatorio(unittest.TestCase):
+    """30/11 (livro ML for High-Risk Applications, caps. 3 e 8: "comece por ataques aleatórios"): entradas quebradas não derrubam
+    nem geram plano absurdo no Risco, na sombra, no voto de fluxo e nas proteções."""
+
+    def test_entradas_quebradas(self):
+        import importlib.util as _iu, random as _r, math as _m
+        base = pathlib.Path(__file__).parent.parent / "mesa"
+
+        def mod(n, p):
+            s = _iu.spec_from_file_location(n, p); x = _iu.module_from_spec(s); s.loader.exec_module(x); return x
+        M, S, F, P = mod("am", base / "cirurgia" / "mesa.py"), mod("as", base / "cirurgia" / "sombra.py"), mod("af", base / "fluxo.py"), mod("ap", base / "wealth" / "protecoes.py")
+        rnd = _r.Random(7)
+        val = lambda: rnd.choice([0, -1, 1e-12, 1e12, float("nan"), float("inf"), None, rnd.uniform(-5, 5), rnd.uniform(0, 1e5)])
+        for _ in range(2000):
+            px = rnd.choice([rnd.uniform(1e-6, 1e5), val()])
+            d = {"moeda": "BTC", "preco": px, "atr15": val(), "lado": rnd.choice(["compra", "venda"]), "sup": val(), "res": val(), "forca": val(),
+                 "pavios": [None, "inferior", "superior"], "rev": [("martelo", "compra")]}
+            plano, veto = M.risco(d, {}, {"pode_operar": True})
+            if plano:
+                self.assertTrue(0 < plano["stop"] <= M.STOP_MAX and _m.isfinite(plano["alvo"]) and plano["alvo"] >= plano["stop"], (plano, d))
+            M.faixa(d)
+            S.simular([[0, px, val(), val(), val()] for _ in range(rnd.randint(0, 4))], px, "compra", 0.01, 0.02)
+            F.voto({"compra_pct": val(), "livro": {"obi": val()}, "empilhados": [], "absorcao": [], "oi": {"regime": None}}, "compra")
+            P.avaliar([{"moeda": "X", "saida_t": rnd.uniform(0, 2e9), "motivo_saida": "stop", "resultado_usd": rnd.uniform(-5, 5)}], 10, agora=1e9)

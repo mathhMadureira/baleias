@@ -208,8 +208,11 @@ def risco(d, abertas, protecoes):
         return None, "já há posição neste ativo"
     if len(abertas) >= MAX_POS:
         return None, f"{len(abertas)} posições abertas (máximo {MAX_POS})"
-    if not a or not px:
-        return None, "sem ATR ou preço"
+    fin = lambda x: isinstance(x, (int, float)) and math.isfinite(x)
+    if not (fin(a) and fin(px) and a > 0 and px > 0):           # 30/11 (ataque aleatório, livro ML High-Risk cap. 3): dado quebrado = veto
+        return None, "sem ATR ou preço válido"
+    d = {**d, "sup": d.get("sup") if fin(d.get("sup")) and d["sup"] > 0 else None,
+         "res": d.get("res") if fin(d.get("res")) and d["res"] > 0 else None}
     if lado == "compra":
         base_stop = d["sup"] - 0.25 * a if d.get("sup") and 0 < px - d["sup"] <= 2 * a else px - 1.2 * a
         stop = max(smin, (px - base_stop) / px)
@@ -225,6 +228,8 @@ def risco(d, abertas, protecoes):
     if espaco is not None and espaco < 1.5 * stop:
         return None, f"pouco espaço até o próximo nível: {espaco:.2%} para stop de {stop:.2%}"
     alvo = max(2 * stop, espaco or 0) if espaco is None or espaco >= 2 * stop else espaco
+    if not (fin(stop) and fin(alvo) and 0 < stop <= STOP_MAX and alvo >= stop):
+        return None, f"plano inválido (stop {stop}, alvo {alvo})"
     return {"stop": round(stop, 4), "alvo": round(alvo, 4)}, None
 
 

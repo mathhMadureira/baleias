@@ -23,6 +23,28 @@ def preco(tk):
     return float(d["chart"]["result"][0]["meta"]["regularMarketPrice"])
 
 
+def referencias(inicio):
+    """BOVA11 (Ibovespa) e CDI acumulados desde o início da carteira, com dado público (Yahoo e Banco Central). Vazio se faltar dado."""
+    out = {}
+    try:
+        u = f"https://query1.finance.yahoo.com/v8/finance/chart/BOVA11.SA?period1={int(inicio) - 86400 * 4}&period2={int(time.time())}&interval=1d"
+        d = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read())["chart"]["result"][0]
+        cl = [x for x, t in zip(d["indicators"]["quote"][0]["close"], d["timestamp"]) if x]
+        ts = [t for x, t in zip(d["indicators"]["quote"][0]["close"], d["timestamp"]) if x]
+        base = [x for x, t in zip(cl, ts) if t <= inicio + 86400] or cl[:1]
+        out["BOVA11"] = cl[-1] / base[-1] - 1
+    except Exception:
+        pass
+    try:
+        dias = max(0.0, (time.time() - inicio) / 86400)
+        cdi = json.loads(urllib.request.urlopen(urllib.request.Request(
+            "https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json", headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read())
+        out["CDI"] = (1 + float(cdi[0]["valor"]) / 100) ** (dias / 365) - 1
+    except Exception:
+        pass
+    return out
+
+
 def ler(arq=ARQ):
     try:
         return json.loads(arq.read_text())
@@ -89,6 +111,10 @@ def main(argv):
             total += v
             print(f"  {tk:7s} custo R$ {p['custo']:.2f} | agora R$ {v:.2f} ({v / p['custo'] - 1:+.1%})")
         print(f"PATRIMÔNIO R$ {total:.2f} ({total / c['capital'] - 1:+.2%} desde o início)")
+        ref = referencias(c["inicio"])                       # 30/11 (livro ML High-Risk, cap. 3): sempre contra uma referência simples
+        if ref:
+            print("REFERÊNCIAS no mesmo período: " + " | ".join(f"{k} {v:+.2%}" for k, v in ref.items())
+                  + f" | carteira − BOVA11 {total / c['capital'] - 1 - ref.get('BOVA11', 0):+.2%}")
         return 0
     print(__doc__)
     return 2
