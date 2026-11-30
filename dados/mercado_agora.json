@@ -1,6 +1,6 @@
 {
- "t": 1796059029,
- "hora_utc": "2026-11-30 17:17 UTC",
+ "t": 1796059216,
+ "hora_utc": "2026-11-30 17:20 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 125,
@@ -172,11 +172,17 @@
   -0.12,
   -0.35,
   0.09,
-  0.8
+  0.42
  ],
  "contexto": {
-  "t": 1796059030,
+  "t": 1796059217,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1796058752,
+    "hora_utc": "30/11 17:12",
+    "titulo": "Bitcoin misses tech rally as Anthropic reclaims $100"
+   },
    {
     "fonte": "Decrypt",
     "t": 1796058718,
@@ -260,12 +266,6 @@
     "t": 1796044294,
     "hora_utc": "30/11 13:11",
     "titulo": "Binance's emergency fund is out of bitcoin, months after buying 15,000 BTC"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1796044030,
-    "hora_utc": "30/11 13:07",
-    "titulo": "Binance add trading in over 1,000 Hong Kong-listed stocks and ETFs"
    }
   ],
   "medo_ganancia": {
@@ -274,7 +274,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 7.1,
+   "media_top20_anual_pct": 7.4,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
