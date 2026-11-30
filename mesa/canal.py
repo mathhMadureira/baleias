@@ -22,7 +22,7 @@ import uuid
 from pathlib import Path
 
 ARQ = Path(os.environ.get("BALEIAS_CANAL", "/home/servidor-de-producao/OpenBot/Shared/baleias/equipe/canal.jsonl"))
-AGENTES = ("motor", "cacador", "memecoins", "treinador", "guardiao", "laboratorio", "baleias", "engenheiro", "minerador")
+AGENTES = ("motor", "cacador", "memecoins", "treinador", "guardiao", "laboratorio", "baleias", "engenheiro", "minerador", "operador", "wealth")
 VALIDADE_S = 24 * 3600                       # dono (26/11): conversas apagadas após 24 h
 TIPOS = ("info", "proposta", "pedido", "resposta")
 TEMAS_DONO = {"lados e força mínima do motor": "laboratorio", "preferidas e bloqueios": "cacador", "sair de uma posição": "guardiao",
