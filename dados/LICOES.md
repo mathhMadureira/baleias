@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 05:37 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 05:40 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 57.3% das moedas subindo em 24 h, 56.4% em 4 h · BTC 24 h 1.39%, 4 h 0.4%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 15.9%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 4.5} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 15.3%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 4.1} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 12.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** AERO OCO invertido (alta, formado) · ALGO ombro-cabeça-ombro (baixa, formado) · BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · HYPE OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · OPG fundo duplo (alta, formado) · PEPE OCO invertido (alta, formado) · PLUME topo duplo (baixa, formado)
 - 📰 30/11 05:13 UTC · CoinDesk: Ripple's lending system wins enough votes to bring interest payments to XRP Ledger
