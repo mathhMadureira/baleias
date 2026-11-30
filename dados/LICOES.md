@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 22:58 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 23:02 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 76.6% das moedas subindo em 24 h, 77.3% em 4 h · BTC 24 h -0.59%, 4 h 0.95%.
+- **Amplitude:** 78.9% das moedas subindo em 24 h, 83.6% em 4 h · BTC 24 h -0.12%, 4 h 1.78%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 9.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 2.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** CELO triângulo ascendente (alta, CONFIRMOU) · JST bandeira de alta (alta, CONFIRMOU) · REZ estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · CELO fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · JST topo duplo (baixa, formado) · JUP topo duplo (baixa, formado) · MANTRA fundo duplo (alta, formado) · MET OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado)
+- **Padrões gráficos em 1 h:** ADA triângulo ascendente (alta, CONFIRMOU) · GRAM estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · LTC estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · PENGU triângulo ascendente (alta, CONFIRMOU) · PUMP fundo duplo (alta, CONFIRMOU) · TAO estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · VIRTUAL fundo duplo (alta, CONFIRMOU) · ETH fundo duplo (alta, formado) · MANTRA fundo duplo (alta, formado) · MET OCO invertido (alta, formado)
 - 📰 30/11 22:54 UTC · Cointelegraph: Here’s what happened in crypto today
 - 📰 30/11 22:46 UTC · Decrypt: This AI Chatbot Can Process Encrypted Prompts—But Don't Share Your Secrets With It Just Yet
 - 📰 30/11 22:42 UTC · Cointelegraph: USD1 recovered its peg, but can Gate’s customers get their tokens back on time?
@@ -78,7 +78,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
-- ⚠️ **Rotina parada:** sem decisão há 146.6 h.
+- ⚠️ **Rotina parada:** sem decisão há 146.7 h.
 - 24/11 20:22 UTC · **fora do mercado** · Universo NAO lido: universo.py estourou 175-180 s duas vezes sem saida (DNS da maquina instavel: falhas intermitentes de resolucao de nomes). Retrato 20:09 UTC:
 - 24/11 03:19 UTC · **DOGE venda, TRUMP venda** · Universo 128 moedas (vela do v4 03:00 UTC); virada para queda: 6,2% de 129 moedas sobem em 1 h (mediana -0,99%), 51,9% em 4 h, 69,0% em 24 h; BTC 1h -1,66%, 4h 
 - 23/11 23:38 UTC · **SENT compra** · Universo 124 moedas (vela do v4 23:30 UTC); regime alta: 85,6% subindo em 1 h (mediana +0,69%), 71,0% em 24 h, 16,9% em 4 h; BTC 1h +0,54%. v4 com confianca: 0 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 75703 apostas conferidas ao vivo, acerto 54.2%; prevê 127 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 75763 apostas conferidas ao vivo, acerto 54.1%; prevê 127 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
