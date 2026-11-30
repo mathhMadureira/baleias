@@ -1,6 +1,6 @@
 {
- "t": 1796070201,
- "hora_utc": "2026-11-30 20:23 UTC",
+ "t": 1796070390,
+ "hora_utc": "2026-11-30 20:26 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 126,
@@ -172,11 +172,17 @@
   -0.05,
   -1.06,
   -0.32,
-  -0.1
+  -0.07
  ],
  "contexto": {
-  "t": 1796070201,
+  "t": 1796070390,
   "noticias": [
+   {
+    "fonte": "Decrypt",
+    "t": 1796070362,
+    "hora_utc": "30/11 20:26",
+    "titulo": "Bitcoin Heads for Worst Month Since June 2022 as Price Crashes 25% in November"
+   },
    {
     "fonte": "Decrypt",
     "t": 1796067362,
@@ -260,12 +266,6 @@
     "t": 1796052316,
     "hora_utc": "30/11 15:25",
     "titulo": "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in"
-   },
-   {
-    "fonte": "CoinDesk",
-    "t": 1796051291,
-    "hora_utc": "30/11 15:08",
-    "titulo": "Crypto powers daily payments across Latin America, frequently without users knowing"
    }
   ],
   "medo_ganancia": {
@@ -274,7 +274,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.9,
+   "media_top20_anual_pct": 7.1,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
