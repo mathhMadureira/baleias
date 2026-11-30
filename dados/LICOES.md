@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 04:22 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 04:25 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 59.3% das moedas subindo em 24 h, 50.0% em 4 h · BTC 24 h 1.81%, 4 h 0.53%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.5%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 3.8} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.3%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 2.3} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 12.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** FF bandeira de baixa (baixa, CONFIRMOU) · HYPE OCO invertido (alta, CONFIRMOU) · QNT topo duplo (baixa, CONFIRMOU) · BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · FF topo duplo (baixa, formado) · NEAR topo duplo (baixa, formado) · NEAR fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado)
 - 📰 30/11 04:15 UTC · CoinDesk: Bitcoin climbs back above $60,000 as AI rebound lifts Asian stocks
