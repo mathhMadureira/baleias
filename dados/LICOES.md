@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 06:03 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 06:06 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,17 +64,17 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 55.6% das moedas subindo em 24 h, 70.9% em 4 h · BTC 24 h 0.89%, 4 h 0.31%.
+- **Amplitude:** 55.9% das moedas subindo em 24 h, 71.2% em 4 h · BTC 24 h 0.89%, 4 h 0.31%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 12.6%/ano · {'BTC': 8.9, 'ETH': 11.0, 'SOL': 3.3} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 13.9%/ano · {'BTC': 5.6, 'ETH': 11.0, 'SOL': 9.2} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** AERO OCO invertido (alta, formado) · ARB fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · ETHFI fundo duplo (alta, formado) · HYPE OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PEPE topo duplo (baixa, formado) · PEPE OCO invertido (alta, formado)
+- 📰 30/11 06:00 UTC · Cointelegraph: Here’s what happened in crypto today
 - 📰 30/11 05:13 UTC · CoinDesk: Ripple's lending system wins enough votes to bring interest payments to XRP Ledger
 - 📰 30/11 04:44 UTC · Cointelegraph: Buda says hacker accessed 190K customers’ data by guessing a password
 - 📰 30/11 04:15 UTC · CoinDesk: Bitcoin climbs back above $60,000 as AI rebound lifts Asian stocks
 - 📰 30/11 03:00 UTC · Cointelegraph: SpaceX, Tesla merger could come as early as year-end: WSJ
 - 📰 29/11 23:10 UTC · Cointelegraph: Anthropic lattice breakthrough report, K-shaped crypto recovery: Hodler’s Digest
-- 📰 29/11 22:37 UTC · CoinDesk: Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ❌ Errou (sobe). Peso reduzido de: rede_neural. Rede neural corrigida.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 72616 apostas conferidas ao vivo, acerto 54.0%; prevê 116 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 72616 apostas conferidas ao vivo, acerto 54.0%; prevê 117 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 

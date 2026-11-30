@@ -1,21 +1,21 @@
 {
- "t": 1796018605,
- "hora_utc": "2026-11-30 06:03 UTC",
+ "t": 1796018781,
+ "hora_utc": "2026-11-30 06:06 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 117,
-  "subindo_pct": 35.0,
-  "mediana_pct": -0.17
+  "moedas": 118,
+  "subindo_pct": 35.6,
+  "mediana_pct": -0.16
  },
  "mercado_4h": {
-  "moedas": 117,
-  "subindo_pct": 70.9,
-  "mediana_pct": 0.41
+  "moedas": 118,
+  "subindo_pct": 71.2,
+  "mediana_pct": 0.42
  },
  "mercado_24h": {
-  "moedas": 117,
-  "subindo_pct": 55.6,
-  "mediana_pct": 0.44
+  "moedas": 118,
+  "subindo_pct": 55.9,
+  "mediana_pct": 0.48
  },
  "btc": {
   "1h": -0.38,
@@ -172,11 +172,17 @@
   0.03,
   -0.17,
   -0.38,
-  -0.11
+  -0.13
  ],
  "contexto": {
-  "t": 1796018606,
+  "t": 1796018782,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1796018400,
+    "hora_utc": "30/11 06:00",
+    "titulo": "Here’s what happened in crypto today"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1796015606,
@@ -260,12 +266,6 @@
     "t": 1795948680,
     "hora_utc": "29/11 10:38",
     "titulo": "Pots Money IBS exploit drains $5.71M in USDT on BNB Chain"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1795938900,
-    "hora_utc": "29/11 07:55",
-    "titulo": "Musk says Google is interested in renting more computing capacity from SpaceX"
    }
   ],
   "medo_ganancia": {
@@ -274,11 +274,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 12.6,
+   "media_top20_anual_pct": 13.9,
    "principais_anual_pct": {
-    "BTC": 8.9,
+    "BTC": 5.6,
     "ETH": 11.0,
-    "SOL": 3.3
+    "SOL": 9.2
    },
    "leitura": "neutro"
   },
@@ -796,12 +796,12 @@
   "z_contra_lab": -0.09,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4969,
-    "n": 22496
+    "acerto": 0.497,
+    "n": 22630
    },
    "segue_maioria_24h": {
-    "acerto": 0.4894,
-    "n": 28679
+    "acerto": 0.4895,
+    "n": 28675
    }
   },
   "referencia_ganha": [],
