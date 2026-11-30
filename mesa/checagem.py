@@ -117,8 +117,9 @@ def checar(m):
         sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
         import velez as V
         vz = {tf: V.leitura([[0] + x for x in vv]) for tf, vv in (("15m", v15), ("1h", v1h))}
+        vz2 = {tf: V.leitura_v2([[0] + x for x in vv]) for tf, vv in (("15m", v15), ("1h", v1h))} if hasattr(V, "leitura_v2") else {}
     except Exception as ex:                                    # sem o velez.py, a checagem segue sem esta parte
-        vz = {"erro": str(ex)[:80]}
+        vz, vz2 = {"erro": str(ex)[:80]}, {}
     c, a = v15[-1][3], atr(v15)
     cl15 = [x[3] for x in v15]
     e8, e20, e200 = ema(cl15, 8), ema(cl15, 20), ema(cl15, 200)
@@ -148,6 +149,17 @@ def checar(m):
             est, d, st = vz[tf]
             L.append(f"Velez {tf}: estado 20/200 = {est}" + (f" (MMA20 {'subindo' if d.get('m20_sobe') else 'caindo'})" if d else "")
                      + (" | setup agora: " + ", ".join(f"{x['setup']} ({x['lado']})" for x in st) if st else " | sem setup na última vela"))
+    for tf, r in vz2.items():                                  # 30/11 (H91): leitura das aulas — evento × local, 3–5 barras, Lei 4
+        if not r:
+            continue
+        ev = ", ".join(f"{n} ({l})" for n, l in r["eventos"]) or "nenhum evento"
+        cont = r["maximas_seguidas"] or -r["minimas_seguidas"]
+        L.append(f"Velez v2 {tf}: estado {r['estado']} | {ev} | local: {', '.join(r['local']) or 'longe das médias'} | "
+                 f"{abs(cont)} {'máximas' if cont >= 0 else 'mínimas'} seguidas" + (" (3–5: hora de realizar, não de entrar)" if abs(cont) >= 3 else "")
+                 + f" | {r['longe_mma20_atr']:+.1f} ATR da MMA20")
+        if r["lei4"]:
+            L.append(f"Velez v2 {tf}: Lei 4 ({r['lei4']})" + (" — CANDIDATO H91 (único que passou: venda 1 h, stop ≥ 1 ATR, alvo 2R; confirmar fora da amostra)"
+                     if tf == "1h" and r["lei4"] == "venda" else " — medido e PERDE neste tempo/lado (H91); não use como gatilho"))
     est1h = vz.get("1h", (None,))[0] if "1h" in vz else None
     veredito = {}
     for lado in ("venda", "compra"):

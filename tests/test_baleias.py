@@ -3354,3 +3354,20 @@ class MetodoVelez(unittest.TestCase):
         b = [[0, 10, 10.05, 9.0, 9.05, 1], [1, 9.05, 10.3, 9.0, 10.25, 1]]     # vermelha forte + verde forte acima → Bull 180
         w = v[:258] + [[258] + x[1:] for x in b]
         self.assertIn("Bull 180", [s["setup"] for s in V.sinais(w, so_ultima=True) if s["i"] == 259])
+
+
+    def test_leitura_v2_eventos_e_lei4(self):
+        """30/11 (H91): evento × local, 3 estados e Lei 4 (falha de nova máxima depois de ≥ 3 máximas ascendentes)."""
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("velez_t2", pathlib.Path(__file__).parent.parent / "mesa" / "velez.py")
+        V = _iu.module_from_spec(spec); spec.loader.exec_module(V)
+        v = [[i, 100, 100.5, 99.5, 100.1 if i % 2 else 99.9, 1] for i in range(230)]   # lateral → estreito
+        v += [[230, 100.0, 103.0, 99.9, 102.9, 1]]                                        # elefante verde acima do estreito
+        r = V.leitura_v2(v)
+        self.assertEqual(r["estado"], "estreito")
+        self.assertIn(("elefante", "compra"), r["eventos"])
+        self.assertIn("acima do estreito (+1)", r["local"])
+        w = v[:226] + [[226, 100, 101, 99.8, 100.9, 1], [227, 100.9, 101.6, 100.7, 101.5, 1], [228, 101.5, 102.2, 101.3, 102.1, 1],
+                       [229, 102.1, 102.8, 101.9, 102.7, 1], [230, 102.6, 102.7, 101.8, 101.9, 1]]   # 4 máximas ascendentes e falha
+        self.assertEqual(V.leitura_v2(w)["lei4"], "venda")
+        self.assertIn(("troca de cor", "venda"), V.leitura_v2(w)["eventos"])

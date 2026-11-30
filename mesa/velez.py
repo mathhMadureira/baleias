@@ -118,3 +118,79 @@ def leitura(v):
     i = len(v) - 1
     est, d = estado(v, i)
     return est, d, [s for s in sinais(v, so_ultima=True) if s["i"] == i]
+
+
+# ---------- v2 (30/11/2026, H91): leitura das aulas do canal oficial — evento × local, 3 estados, 3–5 barras, Lei 4 ----------
+def _corpo(b):
+    return abs(b[C] - b[O]) / _rng(b)
+
+
+def evento(v, i):
+    """Eventos do Velez na vela i (definições da H91): elefante, pavio, dois pavios, 180, troca de cor. Lista de (nome, lado)."""
+    b, p = v[i], v[i - 1]
+    r10 = sum(_rng(v[k]) for k in range(i - 10, i)) / 10
+    vd, vm = b[C] > b[O], b[C] < b[O]
+    inf, sup = (min(b[O], b[C]) - b[L]) / _rng(b), (b[H] - max(b[O], b[C])) / _rng(b)
+    pinf, psup = (min(p[O], p[C]) - p[L]) / _rng(p), (p[H] - max(p[O], p[C])) / _rng(p)
+    ev = []
+    if _rng(b) >= 1.5 * r10 and _corpo(b) >= 0.7:
+        ev.append(("elefante", "compra" if vd else "venda"))
+    if inf >= 2 / 3:
+        ev.append(("dois pavios" if pinf >= 2 / 3 else "pavio", "compra"))
+    if sup >= 2 / 3:
+        ev.append(("dois pavios" if psup >= 2 / 3 else "pavio", "venda"))
+    pv, pm = p[C] > p[O], p[C] < p[O]
+    if pm and _corpo(p) >= 0.6 and _rng(p) >= r10 and vd and _corpo(b) >= 0.6 and _rng(b) >= _rng(p) and b[C] > p[H]:
+        ev.append(("bull 180", "compra"))
+    elif pm and vd and b[H] > p[H]:
+        ev.append(("troca de cor", "compra"))
+    if pv and _corpo(p) >= 0.6 and _rng(p) >= r10 and vm and _corpo(b) >= 0.6 and _rng(b) >= _rng(p) and b[C] < p[L]:
+        ev.append(("bear 180", "venda"))
+    elif pv and vm and b[L] < p[L]:
+        ev.append(("troca de cor", "venda"))
+    return ev
+
+
+def leitura_v2(v):
+    """Para a checagem: estado (estreito/tendência/largo), evento × local na última vela fechada, contagem de barras seguidas e
+    a Lei 4 (CANDIDATO H91 só na venda do 1 h). Retorna dict."""
+    i = len(v) - 1
+    cl = [b[C] for b in v]
+    m20, m20a, m200, a = sma(cl, 20, i), sma(cl, 20, i - 3), sma(cl, 200, i), _atr(v, i)
+    if None in (m20, m20a, m200, a):
+        return {}
+    dist = abs(m20 - m200)
+    est = "estreito" if dist < 0.5 * a else ("largo" if dist >= 3 * a else "tendência")
+    b = v[i]
+    local = []
+    if abs(b[L] - m20) <= 0.5 * a or abs(b[H] - m20) <= 0.5 * a:
+        local.append("na MMA20 " + ("subindo" if m20 > m20a else "caindo"))
+    if abs(b[L] - m200) <= 0.5 * a or abs(b[H] - m200) <= 0.5 * a:
+        local.append("na MMA200")
+    if est == "estreito":
+        local.append("acima do estreito (+1)" if b[C] > max(m20, m200) else "abaixo do estreito (−1)" if b[C] < min(m20, m200) else "dentro do estreito")
+    if est == "largo":
+        local.append("estado LARGO: hora de realizar, não de entrar")
+    sobe = desce = 0
+    k = i
+    while k > 0 and v[k][H] > v[k - 1][H] and sobe < 9:
+        sobe += 1; k -= 1
+    k = i
+    while k > 0 and v[k][L] < v[k - 1][L] and desce < 9:
+        desce += 1; k -= 1
+    p = v[i - 1]
+    hh = 0
+    k = i - 1
+    while k > 0 and v[k][H] > v[k - 1][H] and hh < 8:
+        hh += 1; k -= 1
+    ll = 0
+    k = i - 1
+    while k > 0 and v[k][L] < v[k - 1][L] and ll < 8:
+        ll += 1; k -= 1
+    lei4 = None
+    if hh >= 3 and b[H] < p[H] and b[C] < b[O]:
+        lei4 = "venda"
+    elif ll >= 3 and b[L] > p[L] and b[C] > b[O]:
+        lei4 = "compra"
+    return {"estado": est, "eventos": evento(v, i), "local": local, "maximas_seguidas": sobe, "minimas_seguidas": desce,
+            "lei4": lei4, "longe_mma20_atr": round((b[C] - m20) / a, 2)}
