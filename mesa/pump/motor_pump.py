@@ -17,6 +17,7 @@ v4 (26/11, dono: "quem opera a pump.fun é o agente Memes, com engenharia de dad
   validade curta, plano de saída próprio (stop, alvo, móvel, prazo); (c) protege as abertas a cada 5 s.
 Estado: Shared/baleias/pump/estado.json. Uso: python3 -u motor_pump.py
 """
+import math
 import base64
 import json
 import struct
@@ -172,23 +173,39 @@ def anotar(e, texto):
     print(time.strftime("%H:%M:%S"), texto, flush=True)
 
 
+def _ok(x):
+    return isinstance(x, (int, float)) and math.isfinite(x) and x > 0
+
+
 def patrimonio(e, px):
-    """Abertas pelo preço de agora; sem preço, pelo último lido (nunca pelo de entrada, que esconderia perda ou ganho)."""
+    """Abertas pelo preço de agora; sem preço, pelo último lido (nunca pelo de entrada, que esconderia perda ou ganho).
+    30/11 (ataque aleatório, livro ML High-Risk cap. 3): preço, SOL ou quantidade inválidos não viram patrimônio infinito/NaN."""
     tot = e["caixa"]
+    sol = e.get("sol")
     for m, p in e["abertas"].items():
-        preco = px[p["curva"]][0] if p["curva"] in px else ((e["hist"].get(m) or [[0, p["entrada"]]])[-1][1])
-        tot += p["qtd"] * preco * e.get("sol", 0) * (1 - CUSTO_LADO)
+        preco = px[p["curva"]][0] if p["curva"] in px else None
+        if not _ok(preco):
+            preco = next((v for _, v in reversed(e["hist"].get(m) or []) if _ok(v)), p.get("entrada"))
+        if _ok(preco) and _ok(sol) and _ok(p.get("qtd")):
+            tot += p["qtd"] * preco * sol * (1 - CUSTO_LADO)
+        elif _ok(p.get("usd")):
+            tot += p["usd"]                                  # sem dado válido: conta pelo custo e não inventa ganho nem perda
     return tot
 
 
 def sair(e, px, agora):
     sol = e.get("sol") or 0
+    if not _ok(sol):                                         # sem cotação do SOL não há como valorar a saída: espera a próxima volta
+        return
     for m, p in list(e["abertas"].items()):
+        if not (_ok(p.get("entrada")) and _ok(p.get("qtd"))):
+            continue                                         # posição com dado corrompido: não fecha às cegas
+        if p["curva"] in px and not _ok(px[p["curva"]][0]):
+            continue                                         # leitura de preço inválida nesta volta: não decide nada
         if p["curva"] not in px:                            # a conta da curva sumiu: a moeda graduou e a curva foi fechada
             p["sem_curva"] = p.get("sem_curva", 0) + 1
             if p["sem_curva"] >= 3:
-                h = e["hist"].get(m) or [[0, p["entrada"]]]
-                ult = h[-1][1]
+                ult = next((v for _, v in reversed(e["hist"].get(m) or []) if _ok(v)), p["entrada"])
                 valor = p["qtd"] * ult * sol * (1 - CUSTO_LADO)
                 res = valor - p["usd"]
                 e["caixa"] += valor

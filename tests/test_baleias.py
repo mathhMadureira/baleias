@@ -3597,3 +3597,19 @@ class AtaqueAleatorio(unittest.TestCase):
             S.simular([[0, px, val(), val(), val()] for _ in range(rnd.randint(0, 4))], px, "compra", 0.01, 0.02)
             F.voto({"compra_pct": val(), "livro": {"obi": val()}, "empilhados": [], "absorcao": [], "oi": {"regime": None}}, "compra")
             P.avaliar([{"moeda": "X", "saida_t": rnd.uniform(0, 2e9), "motivo_saida": "stop", "resultado_usd": rnd.uniform(-5, 5)}], 10, agora=1e9)
+
+    def test_pump_entradas_quebradas(self):
+        """30/11: o motor da pump.fun não gera caixa/patrimônio infinito nem cai com preço, SOL ou quantidade inválidos."""
+        import importlib.util as _iu, random as _r, math as _m
+        s = _iu.spec_from_file_location("ap_pump", pathlib.Path(__file__).parent.parent / "mesa" / "pump" / "motor_pump.py")
+        M = _iu.module_from_spec(s); s.loader.exec_module(M)
+        M.anotar = lambda e, t: None
+        rnd = _r.Random(3)
+        val = lambda: rnd.choice([0, -1, 1e-12, 1e12, float("nan"), float("inf"), None, rnd.uniform(0, 1e-6)])
+        for _ in range(1500):
+            e = {"caixa": 10.0, "sol": rnd.choice([val(), 150.0]), "abertas": {}, "fechadas": [], "hist": {}, "eventos": []}
+            e["abertas"]["M"] = {"simbolo": "X", "curva": "C", "entrada": rnd.choice([val(), 1e-7]), "qtd": rnd.choice([val(), 1e6]), "usd": 2.0, "t": 0, "pico": 0.0}
+            px = {"C": (rnd.choice([val(), 1.2e-7]), rnd.choice([True, False]), 0.5)} if rnd.random() < 0.8 else {}
+            self.assertTrue(_m.isfinite(M.patrimonio(e, px)))
+            M.sair(e, px, 1e9)
+            self.assertTrue(_m.isfinite(e["caixa"]))
