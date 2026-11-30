@@ -4,11 +4,11 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 
 | Método | Classe | Acerto | Previsões | IC 95% | Definição |
 |---|---|---|---|---|---|
-| tres_soldados | comprovado | 56.2% | 349 | 50.9%–61.3% | H6: três soldados → desce (efeito pequeno) |
-| rede_neural | comprovado | 52.8% | 2948 | 51.0%–54.6% | rede neural 16→12→1, aprende a cada vela |
+| tres_soldados | comprovado | 56.3% | 350 | 51.0%–61.4% | H6: três soldados → desce (efeito pequeno) |
+| rede_neural | comprovado | 52.8% | 2949 | 51.0%–54.6% | rede neural 16→12→1, aprende a cada vela |
 | velez_espaco_duplo_alto | promissor | 66.7% | 3 | 20.8%–93.9% | Velez: preço >3% acima das médias 20 e 200 (espaço duplo) → devolve. H23: passou no binário (BTC 58–64%, moedas 57%) |
 | connors_8020_baixa | promissor | 66.7% | 18 | 43.7%–83.7% | Connors/Raschke, barra 80-20: furou a mínima/máxima da barra de reversão e voltou. H33, em observação (lado da baixa) |
-| reversao_alta | promissor | 65.3% | 49 | 51.3%–77.1% | física: alta anormal de 1 h → devolve |
+| reversao_alta | promissor | 66.0% | 50 | 52.2%–77.6% | física: alta anormal de 1 h → devolve |
 | demark_td9_baixa | promissor | 65.0% | 40 | 49.5%–77.9% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da baixa) |
 | raschke_sopa_baixa | promissor | 63.0% | 27 | 44.2%–78.5% | Raschke/Connors, Turtle Soup: falso rompimento de 20 velas → reversão. H33, em observação (lado da baixa) |
 | williams_wr_baixa | promissor | 61.1% | 18 | 38.6%–79.7% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da baixa) |
