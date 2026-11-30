@@ -1,6 +1,6 @@
 {
- "t": 1796046521,
- "hora_utc": "2026-11-30 13:48 UTC",
+ "t": 1796046713,
+ "hora_utc": "2026-11-30 13:51 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 123,
@@ -9,7 +9,7 @@
  },
  "mercado_4h": {
   "moedas": 123,
-  "subindo_pct": 36.6,
+  "subindo_pct": 37.4,
   "mediana_pct": -0.28
  },
  "mercado_24h": {
@@ -175,7 +175,7 @@
   -0.5
  ],
  "contexto": {
-  "t": 1796046522,
+  "t": 1796046714,
   "noticias": [
    {
     "fonte": "Decrypt",
@@ -274,11 +274,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 3.9,
+   "media_top20_anual_pct": 3.4,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
-    "SOL": 4.3
+    "SOL": 4.2
    },
    "leitura": "neutro"
   },
@@ -402,13 +402,6 @@
     "nivel": 0.1196
    },
    {
-    "moeda": "KAVA",
-    "padrao": "topo duplo",
-    "sentido": "baixa",
-    "confirmado": false,
-    "nivel": 0.02678
-   },
-   {
     "moeda": "NFP",
     "padrao": "ombro-cabeça-ombro",
     "sentido": "baixa",
@@ -492,9 +485,9 @@
  },
  "v4": {
   "vela": "05:30 UTC",
-  "apostas": 113,
+  "apostas": 114,
   "compras": 62,
-  "vendas": 51,
+  "vendas": 52,
   "mais_confiantes_venda": [
    {
     "moeda": "SOPH",
@@ -831,11 +824,11 @@
   "z_contra_lab": -0.04,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4965,
-    "n": 23277
+    "acerto": 0.4966,
+    "n": 23209
    },
    "segue_maioria_24h": {
-    "acerto": 0.4906,
+    "acerto": 0.4895,
     "n": 29328
    }
   },
