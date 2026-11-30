@@ -1,21 +1,21 @@
 {
- "t": 1795997446,
- "hora_utc": "2026-11-30 00:10 UTC",
+ "t": 1795997633,
+ "hora_utc": "2026-11-30 00:13 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 116,
-  "subindo_pct": 86.2,
-  "mediana_pct": 1.26
+  "moedas": 117,
+  "subindo_pct": 86.3,
+  "mediana_pct": 1.27
  },
  "mercado_4h": {
-  "moedas": 116,
-  "subindo_pct": 15.5,
-  "mediana_pct": -0.96
+  "moedas": 117,
+  "subindo_pct": 16.2,
+  "mediana_pct": -0.95
  },
  "mercado_24h": {
-  "moedas": 116,
-  "subindo_pct": 52.6,
-  "mediana_pct": 0.14
+  "moedas": 117,
+  "subindo_pct": 53.0,
+  "mediana_pct": 0.17
  },
  "btc": {
   "1h": 1.03,
@@ -88,6 +88,12 @@
  ],
  "maiores_altas_4h": [
   {
+   "moeda": "GNS",
+   "4h": 58.94,
+   "24h": 64.57,
+   "vol": 5.17
+  },
+  {
    "moeda": "SSV",
    "4h": 1.91,
    "24h": -7.87,
@@ -140,12 +146,6 @@
    "4h": 0.44,
    "24h": 4.78,
    "vol": 1.62
-  },
-  {
-   "moeda": "GUN",
-   "4h": 0.42,
-   "24h": 1.28,
-   "vol": 0.54
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   -1.22,
   -0.18,
   1.03,
-  0.06
+  0.2
  ],
  "contexto": {
-  "t": 1795997447,
+  "t": 1795997633,
   "noticias": [
    {
     "fonte": "Cointelegraph",
@@ -256,11 +256,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 7.2,
+   "media_top20_anual_pct": 7.5,
    "principais_anual_pct": {
     "BTC": 11.0,
-    "ETH": 8.7,
-    "SOL": 8.3
+    "ETH": 10.2,
+    "SOL": 8.8
    },
    "leitura": "neutro"
   },
@@ -274,7 +274,7 @@
     "mm200_subindo": false,
     "leitura": "tendência de baixa (preço abaixo das médias de 50 e 200 dias)"
    },
-   "amplitude_acima_mm50_pct": 0.0,
+   "amplitude_acima_mm50_pct": 2.5,
    "moedas_medidas": 40
   },
   "padroes_1h": [
@@ -362,9 +362,9 @@
  },
  "v4": {
   "vela": "21:00 UTC",
-  "apostas": 150,
+  "apostas": 151,
   "compras": 34,
-  "vendas": 116,
+  "vendas": 117,
   "mais_confiantes_venda": [
    {
     "moeda": "AIGENSYN",
@@ -705,8 +705,8 @@
     "n": 22123
    },
    "segue_maioria_24h": {
-    "acerto": 0.4949,
-    "n": 28558
+    "acerto": 0.4952,
+    "n": 28520
    }
   },
   "referencia_ganha": [],
