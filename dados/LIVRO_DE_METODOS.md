@@ -13,11 +13,11 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | raschke_sopa_baixa | promissor | 61.3% | 31 | 43.8%–76.3% | Raschke/Connors, Turtle Soup: falso rompimento de 20 velas → reversão. H33, em observação (lado da baixa) |
 | raschke_graal_baixa | promissor | 57.0% | 121 | 48.1%–65.5% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da baixa) |
 | velez_espaco_duplo_baixo | promissor | 55.6% | 9 | 26.7%–81.1% | Velez: preço >3% abaixo das médias 20 e 200 (espaço duplo) → volta. H23: passou no binário |
-| tres_corvos | promissor | 52.4% | 508 | 48.0%–56.7% | H6: três corvos → sobe (efeito pequeno) |
+| tres_corvos | promissor | 52.5% | 509 | 48.1%–56.8% | H6: três corvos → sobe (efeito pequeno) |
 | demark_td9_alta | promissor | 51.3% | 117 | 42.3%–60.2% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da alta) |
 | velez_180_baixa | promissor | 50.6% | 79 | 39.8%–61.4% | Velez: 180 de baixa a favor das médias (H23: sem vantagem) |
 | reversao_queda | promissor | 50.6% | 83 | 40.1%–61.1% | H14: queda anormal de 1 h → sobe |
-| williams_volb_baixa | promissor | 50.3% | 342 | 45.0%–55.6% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
+| williams_volb_baixa | promissor | 50.1% | 343 | 44.9%–55.4% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
 | williams_wr_baixa | reprovado | 50.0% | 22 | 30.7%–69.3% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da baixa) |
 | vortice_invertido | reprovado | 49.8% | 572 | 45.7%–53.9% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
 | williams_wr_alta | reprovado | 49.1% | 57 | 36.6%–61.7% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da alta) |
