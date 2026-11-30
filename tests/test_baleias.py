@@ -3385,3 +3385,40 @@ class AtivoDeFoco(unittest.TestCase):
             self.assertEqual(R.ativos_foco(), [])
             R.FOCO_ATIVO.write_text(_j.dumps({"ativos": ["nccogold2usd"]}))
             self.assertEqual(R.ativos_foco(), ["NCCOGOLD2USD"])
+
+
+class WealthOperator(unittest.TestCase):
+    """30/11 (H93): proteções do freqtrade e livro-razão encadeado do WEALTH OPERATOR."""
+
+    def _mod(self, nome):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location(nome + "_t", pathlib.Path(__file__).parent.parent / "mesa" / "wealth" / f"{nome}.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        return M
+
+    def test_protecoes(self):
+        P = self._mod("protecoes")
+        t = 1_000_000.0
+        stop = lambda k, m="X": {"moeda": m + "USDT", "saida_t": t - k * 600, "motivo_saida": "stop de segurança", "resultado_usd": -0.5}
+        self.assertTrue(P.avaliar([stop(1), stop(2)], 10, agora=t)["pode_operar"])
+        r = P.avaliar([stop(1), stop(2), stop(3)], 10, agora=t)
+        self.assertFalse(r["pode_operar"])
+        self.assertEqual(r["travas"][0]["protecao"], "StoplossGuard")
+        self.assertIn("MaxDrawdown", [x["protecao"] for x in r["travas"]])          # −1,5 de 10 = 15%
+        ok = {"moeda": "GOLDUSDT", "saida_t": t - 600, "motivo_saida": "alvo", "resultado_usd": 0.2}
+        self.assertEqual(P.avaliar([ok], 10, agora=t, ativo="GOLD")["travas"][0]["protecao"], "Cooldown")
+        self.assertTrue(P.avaliar([ok], 10, agora=t + 3600, ativo="GOLD")["pode_operar"])
+
+    def test_livro_razao(self):
+        import tempfile, json as _j
+        R = self._mod("livro_razao")
+        with tempfile.TemporaryDirectory() as d:
+            arq = pathlib.Path(d) / "l.jsonl"
+            R.registrar("decisao", "a", arq=arq); R.registrar("aprovacao", "b", {"x": 1}, arq=arq)
+            self.assertEqual(R.verificar(arq), (True, None))
+            linhas = arq.read_text().splitlines()
+            r1 = _j.loads(linhas[0]); r1["texto"] = "editado"
+            arq.write_text(_j.dumps(r1) + "\n" + linhas[1] + "\n")
+            self.assertEqual(R.verificar(arq), (False, 1))
+            with self.assertRaises(ValueError):
+                R.registrar("saque", "x", arq=arq)

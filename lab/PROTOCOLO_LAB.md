@@ -1982,3 +1982,8 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **Medidas:** acerto de direção contra o real; retorno de seguir o sinal por 1 h com custo 0,12% ida e volta; comparação com a regra ingênua "repete a direção da última hora" (momento) e com 50%.
 - **Critério:** passa se acerto ≥ 55% com p < 0,05 (binomial) nos dois ativos juntos E retorno líquido médio > 0. Senão, o Kronos não entra na mesa.
 - **Previsão registrada:** acerto entre 49% e 54%; não passa depois do custo (1 h é curto para o custo de 0,12%).
+
+## H93 (30/11/2026) — Proteções do freqtrade como portão de entrada (WEALTH OPERATOR)
+- **Regras (fixadas antes de medir, valores padrão escolhidos pela documentação do freqtrade e não ajustados):** StoplossGuard = 3 saídas por stop com perda em 6 h → trava novas entradas por 4 h; MaxDrawdown = queda ≥ 15% desde o pico em 48 h → trava 12 h; Cooldown = o mesmo ativo não reabre antes de 30 min. Código: `mesa/wealth/protecoes.py`.
+- **Medida (replay das 50 operações fechadas do motor BingX VST até 27/11, arquivo `zerado_20261127_1815`):** total −1,976 USDT. A trava teria barrado **24** entradas (todas por StoplossGuard), que somaram **−1,754** (3 ganhadoras entre elas). Sem elas: −0,22.
+- **Ressalvas:** amostra pequena e do mesmo período em que as regras foram escritas (não houve pré-registro formal separado); o replay ignora que barrar uma entrada muda as seguintes. **Status: em uso na demo como portão (ordem_bingx.py recusa a ordem travada); confirmar nas próximas 50 operações** (comparar o resultado das ordens recusadas, registradas no livro-razão, com as aceitas).

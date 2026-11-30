@@ -233,6 +233,16 @@ def main(argv):
         erros.append("movel-arma fora de 0,3%–50%")
     if a.conf == "baixa":
         erros.append("conf baixa não opera: espere confirmação")
+    try:                                                       # 30/11 (H93, WEALTH OPERATOR): proteções do freqtrade como portão
+        import importlib.util as _iu
+        _sp = _iu.spec_from_file_location("protecoes_w", AQUI.parent / "wealth" / "protecoes.py")
+        _P = _iu.module_from_spec(_sp); _sp.loader.exec_module(_P)
+        _e = _json(CONTA, {}) or {}
+        _r = _P.avaliar(_e.get("fechadas") or [], float(_e.get("capital_inicial") or 10), ativo=m)
+        for _t in _r["travas"]:
+            erros.append(f"proteção {_t['protecao']}: {_t['motivo']} (até {time.strftime('%H:%M', time.localtime(_t['ate']))})")
+    except (OSError, ValueError, AttributeError, ImportError) as _ex:
+        print(f"aviso: proteções indisponíveis ({str(_ex)[:60]})")
     if len(a.tese) < 25:
         erros.append("tese curta: diga o porquê com números do ver")
     if erros:
