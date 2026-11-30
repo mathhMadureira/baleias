@@ -1,21 +1,21 @@
 {
- "t": 1796042001,
- "hora_utc": "2026-11-30 12:33 UTC",
+ "t": 1796042196,
+ "hora_utc": "2026-11-30 12:36 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 117,
-  "subindo_pct": 19.7,
-  "mediana_pct": -0.68
+  "moedas": 119,
+  "subindo_pct": 21.0,
+  "mediana_pct": -0.67
  },
  "mercado_4h": {
-  "moedas": 117,
-  "subindo_pct": 30.8,
-  "mediana_pct": -0.43
+  "moedas": 119,
+  "subindo_pct": 31.9,
+  "mediana_pct": -0.42
  },
  "mercado_24h": {
-  "moedas": 117,
-  "subindo_pct": 63.2,
-  "mediana_pct": 0.95
+  "moedas": 119,
+  "subindo_pct": 63.9,
+  "mediana_pct": 0.99
  },
  "btc": {
   "1h": -0.41,
@@ -118,6 +118,12 @@
    "vol": 2.56
   },
   {
+   "moeda": "AIGENSYN",
+   "4h": 3.07,
+   "24h": 8.75,
+   "vol": 1.7
+  },
+  {
    "moeda": "MUBARAK",
    "4h": 3.02,
    "24h": 6.66,
@@ -140,12 +146,6 @@
    "4h": 2.61,
    "24h": 9.79,
    "vol": 1.92
-  },
-  {
-   "moeda": "1000CAT",
-   "4h": 2.38,
-   "24h": 12.52,
-   "vol": 1.97
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   -0.48,
   0.72,
   -0.53,
-  0.08
+  0.07
  ],
  "contexto": {
-  "t": 1796042002,
+  "t": 1796042197,
   "noticias": [
    {
     "fonte": "CoinDesk",
@@ -274,11 +274,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.0,
+   "media_top20_anual_pct": 6.1,
    "principais_anual_pct": {
-    "BTC": -1.4,
+    "BTC": 0.6,
     "ETH": 11.0,
-    "SOL": -0.8
+    "SOL": -0.5
    },
    "leitura": "neutro"
   },
@@ -519,15 +519,11 @@
   }
  },
  "v4": {
-  "vela": "21:00 UTC",
-  "apostas": 117,
-  "compras": 58,
-  "vendas": 59,
+  "vela": "05:30 UTC",
+  "apostas": 115,
+  "compras": 57,
+  "vendas": 58,
   "mais_confiantes_venda": [
-   {
-    "moeda": "AIGENSYN",
-    "prob_subir": 0.333
-   },
    {
     "moeda": "SOPH",
     "prob_subir": 0.352
@@ -555,6 +551,10 @@
    {
     "moeda": "MET",
     "prob_subir": 0.405
+   },
+   {
+    "moeda": "AR",
+    "prob_subir": 0.406
    }
   ],
   "mais_confiantes_compra": [
@@ -859,12 +859,12 @@
   "z_contra_lab": -0.14,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4974,
-    "n": 22944
+    "acerto": 0.4971,
+    "n": 23222
    },
    "segue_maioria_24h": {
-    "acerto": 0.4908,
-    "n": 29059
+    "acerto": 0.4895,
+    "n": 29156
    }
   },
   "referencia_ganha": [],
