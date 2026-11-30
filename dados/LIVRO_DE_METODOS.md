@@ -17,7 +17,7 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 | demark_td9_alta | promissor | 51.3% | 117 | 42.3%–60.2% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da alta) |
 | velez_180_baixa | promissor | 51.2% | 80 | 40.5%–61.9% | Velez: 180 de baixa a favor das médias (H23: sem vantagem) |
 | reversao_queda | promissor | 50.6% | 83 | 40.1%–61.1% | H14: queda anormal de 1 h → sobe |
-| williams_volb_baixa | promissor | 50.3% | 346 | 45.0%–55.5% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
+| williams_volb_baixa | promissor | 50.4% | 347 | 45.2%–55.7% | Williams, rompimento de volatilidade: fechou além de ±0,5 × amplitude anterior → continua. H33, em observação (lado da baixa) |
 | williams_wr_baixa | reprovado | 50.0% | 22 | 30.7%–69.3% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da baixa) |
 | vortice_invertido | reprovado | 49.8% | 572 | 45.7%–53.9% | H18/H19: contra o Vórtice quando CHOP < 38,2 |
 | williams_wr_alta | reprovado | 49.1% | 57 | 36.6%–61.7% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da alta) |
