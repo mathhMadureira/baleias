@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 16:46 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 16:49 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,17 +64,17 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 25.6% das moedas subindo em 24 h, 23.2% em 4 h · BTC 24 h -2.04%, 4 h -1.0%.
+- **Amplitude:** 26.4% das moedas subindo em 24 h, 20.8% em 4 h · BTC 24 h -2.1%, 4 h -1.11%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.0%/ano · {'BTC': 6.1, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.0%/ano · {'BTC': 6.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 5.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** BEAMX estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · XPL triângulo simétrico (baixa, CONFIRMOU) · 2Z topo duplo (baixa, formado) · BERA fundo duplo (alta, formado) · ESP topo duplo (baixa, formado) · FET topo duplo (baixa, formado) · GTC topo duplo (baixa, formado) · JST topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QTUM topo duplo (baixa, formado)
+- 📰 30/11 16:47 UTC · CoinDesk: Galaxy Digital leads $103 million deal to help unfreeze Sky's stUSDS lending pool
 - 📰 30/11 16:36 UTC · Decrypt: Anthropic’s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says
 - 📰 30/11 16:07 UTC · Decrypt: 'We're Entering Endgame': GTA 6 PC Ports Are Nearly Playable
 - 📰 30/11 15:53 UTC · CoinDesk: DATs are attracting activist investors. Here’s what shareholders can expect
 - 📰 30/11 15:25 UTC · CoinDesk: Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in
 - 📰 30/11 15:08 UTC · CoinDesk: Crypto powers daily payments across Latin America, frequently without users knowing
-- 📰 30/11 14:00 UTC · Cointelegraph: Here’s what happened in crypto today
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 74432 apostas conferidas ao vivo, acerto 54.1%; prevê 72 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 74456 apostas conferidas ao vivo, acerto 54.1%; prevê 124 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
