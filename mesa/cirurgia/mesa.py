@@ -141,7 +141,25 @@ def analisar(chk, base):
             d["modo"], d["evento"] = "faixa", sinal
     d["lado"] = lado
     d["barreiras"] = {k: v[:2] for k, v in ver.items()}
+    d["votos"] = votos(d, ver, v2)
     return d
+
+
+CATEGORIAS = [("Estrutura", ("SUPORTE", "RESISTÊNCIA")), ("Velas", ("pavio", "reversão", "repique")), ("Força", ("força",)),
+              ("Livro", ("livro",)), ("Médias", ("MME20", "imagem de força"))]
+
+
+def votos(d, ver, v2):
+    """Os 5 itens da checagem viram votos (✓/✗ com o motivo real) para o lado da entrada, ou para o lado que mais passa."""
+    def para(l):
+        out = []
+        for nome, chaves in CATEGORIAS:
+            contra = [b for b in ver.get(l, []) if any(k.lower() in b.lower() for k in chaves)]
+            out.append({"nome": nome, "ok": not contra, "motivo": contra[0] if contra else "a favor"})
+        return out
+    lado = d.get("lado") or max(("compra", "venda"), key=lambda l: sum(v["ok"] for v in para(l)))
+    vs = para(lado)
+    return {"lado": lado, "itens": vs, "passaram": sum(v["ok"] for v in vs), "total": len(vs), "decisao": d.get("lado")}
 
 
 def faixa(d):
@@ -370,6 +388,14 @@ def main():
                                        "stop": (v.get("stop") or {}).get("preco"), "alvo": (v.get("alvo") or {}).get("preco"),
                                        "resultado": v.get("resultado_aberto"), "preco": v.get("preco_corretora")} for k, v in abertas.items()]}
         st["placar"] = placar(fechadas, st["inicio"])
+        eq, curva = float(conta.get("capital_inicial") or 10), []
+        for f in sorted((f for f in fechadas if float(f.get("saida_t") or 0) >= st["inicio"]), key=lambda f: f["saida_t"]):
+            eq += float(f.get("resultado_usd") or 0)
+            curva.append([f["saida_t"], round(eq, 4)])
+        st["curva"] = [[st["inicio"], float(conta.get("capital_inicial") or 10)]] + curva + [[agora, float(conta.get("patrimonio") or eq)]]
+        st["diario"] = [{"t": f.get("saida_t"), "nome": nome_curto(f["moeda"][:-4]), "lado": f["lado"], "resultado": f.get("resultado_usd"),
+                         "motivo": f.get("motivo_saida"), "tese": str(f.get("motivo") or "")[:140], "entrada": f.get("entrada"), "saida": f.get("saida")}
+                        for f in sorted(fechadas, key=lambda f: -float(f.get("saida_t") or 0)) if float(f.get("entrada_t") or 0) >= st["inicio"] and f.get("por") == "mesa"][:30]
         if n_fech is None:
             n_fech = len(fechadas)
         for f in fechadas[n_fech:]:                                  # ⚖️ Juiz: cada saída nova
@@ -394,6 +420,9 @@ def main():
             prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
             abertas = {**abertas, **pendentes(agora)}                  # 30/11: ordem a caminho conta como posição (passou de 3 com 4)
             papel("analista", f"lendo em paralelo: {', '.join(c['nome'] for c in cands)}")
+            st["lendo"] = [{"base": c["base"], "nome": c["nome"]} for c in cands]
+            if cands:
+                st["foco"] = {"t": time.time(), "base": cands[0]["base"], "nome": cands[0]["nome"], "acao": "Lendo " + cands[0]["nome"]}
             salvar(True)
             from concurrent.futures import ThreadPoolExecutor
 
@@ -419,6 +448,10 @@ def main():
                                              "forca": round(d["forca"], 2), "livro": round(d["livro"], 2), "sup": d.get("sup"), "res": d.get("res"),
                                              "barreiras": d["barreiras"], "atr15": d.get("atr15")}
                 papel("analista", resumo)
+                st["candidato"] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"],
+                                   "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
+                st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
+                              "acao": (("Comprando " if d["lado"] == "compra" else "Vendendo ") if d["lado"] else "Lendo ") + c["nome"]}
                 if not d["lado"]:
                     continue
                 evento("analista", resumo, "achado")
