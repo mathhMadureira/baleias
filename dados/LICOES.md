@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 12:08 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 12:11 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,9 +64,9 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 66.7% das moedas subindo em 24 h, 22.8% em 4 h · BTC 24 h 0.5%, 4 h -0.53%.
+- **Amplitude:** 67.3% das moedas subindo em 24 h, 23.0% em 4 h · BTC 24 h 0.5%, 4 h -0.53%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 3.4%/ano · {'BTC': -8.5, 'ETH': 11.0, 'SOL': -5.3} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 4.5%/ano · {'BTC': -9.3, 'ETH': 11.0, 'SOL': -3.9} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 17.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** MUBARAK estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · APT ombro-cabeça-ombro (baixa, formado) · APT OCO invertido (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado)
 - 📰 30/11 12:02 UTC · Cointelegraph: WLFI crash puts World Liberty’s Dolomite borrowing under scrutiny
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 73580 apostas conferidas ao vivo, acerto 54.0%; prevê 113 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 73580 apostas conferidas ao vivo, acerto 54.0%; prevê 112 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
