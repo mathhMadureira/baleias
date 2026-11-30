@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 00:14 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 00:17 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 53.0% das moedas subindo em 24 h, 16.2% em 4 h · BTC 24 h 1.08%, 4 h -0.74%.
+- **Amplitude:** 59.8% das moedas subindo em 24 h, 23.9% em 4 h · BTC 24 h 1.3%, 4 h -0.43%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.5%/ano · {'BTC': 11.0, 'ETH': 10.2, 'SOL': 8.8} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 8.0%/ano · {'BTC': 11.0, 'ETH': 10.0, 'SOL': 6.6} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 2.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** ATOM topo duplo (baixa, formado) · AVAX topo duplo (baixa, formado) · BCH fundo duplo (alta, formado) · ENA topo duplo (baixa, formado) · NEAR topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QNT topo duplo (baixa, formado) · WLD topo duplo (baixa, formado) · WLD fundo duplo (alta, formado)
+- **Padrões gráficos em 1 h:** ATOM topo duplo (baixa, formado) · AVA fundo duplo (alta, formado) · AVAX topo duplo (baixa, formado) · BCH fundo duplo (alta, formado) · ENA topo duplo (baixa, formado) · NEAR topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QNT topo duplo (baixa, formado) · WLD topo duplo (baixa, formado) · WLD fundo duplo (alta, formado)
 - 📰 29/11 23:10 UTC · Cointelegraph: Anthropic lattice ‘breakthrough’ report, but many rumors ‘wrong’: Hodler’s Digest
 - 📰 29/11 22:37 UTC · CoinDesk: Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says
 - 📰 29/11 22:22 UTC · CoinDesk: Prediction market court moves will take some time: State of Crypto
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -121.02): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 71500 apostas conferidas ao vivo, acerto 54.0%; prevê 116 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 71573 apostas conferidas ao vivo, acerto 54.0%; prevê 116 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
