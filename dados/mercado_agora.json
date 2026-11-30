@@ -1,21 +1,21 @@
 {
- "t": 1796009543,
- "hora_utc": "2026-11-30 03:32 UTC",
+ "t": 1796009718,
+ "hora_utc": "2026-11-30 03:35 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 119,
-  "subindo_pct": 73.1,
-  "mediana_pct": 0.45
+  "moedas": 118,
+  "subindo_pct": 72.9,
+  "mediana_pct": 0.44
  },
  "mercado_4h": {
-  "moedas": 119,
-  "subindo_pct": 79.8,
-  "mediana_pct": 1.77
+  "moedas": 118,
+  "subindo_pct": 79.7,
+  "mediana_pct": 1.76
  },
  "mercado_24h": {
-  "moedas": 119,
-  "subindo_pct": 58.8,
-  "mediana_pct": 0.78
+  "moedas": 118,
+  "subindo_pct": 59.3,
+  "mediana_pct": 0.81
  },
  "btc": {
   "1h": 0.32,
@@ -172,10 +172,10 @@
   0.29,
   -0.44,
   0.83,
-  -0.12
+  -0.11
  ],
  "contexto": {
-  "t": 1796009544,
+  "t": 1796009719,
   "noticias": [
    {
     "fonte": "Cointelegraph",
@@ -262,7 +262,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": -5.5,
+   "media_top20_anual_pct": -4.8,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
@@ -791,12 +791,12 @@
   "z_contra_lab": -0.45,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4981,
-    "n": 22622
+    "acerto": 0.4983,
+    "n": 22572
    },
    "segue_maioria_24h": {
-    "acerto": 0.4915,
-    "n": 28785
+    "acerto": 0.493,
+    "n": 28675
    }
   },
   "referencia_ganha": [],
