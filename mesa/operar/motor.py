@@ -73,6 +73,11 @@ def acordar(agente, motivo, chave=None):
     """27/11 (dono: "por evento"): acorda o agente certo quando algo acontece, em vez de rotina de relógio."""
     if not ACORDAR_LIGADO:
         return False
+    try:                                                  # 30/11 (dono: "um único agente operando"): com a mesa cirúrgica ligada,
+        if json.loads((EQUIPE / "mesa_cmd.json").read_text()).get("ligada"):   # quem cuida das posições é o Vigia da mesa;
+            return False                                  # não acorda agentes de IA de fora (o Risco fechou a JTO sozinho)
+    except (OSError, ValueError):
+        pass
     try:
         import importlib.util
         spec = importlib.util.spec_from_file_location("acordar_m", SHARED / "acordar.py")

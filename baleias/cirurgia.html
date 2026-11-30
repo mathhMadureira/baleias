@@ -62,6 +62,7 @@
  </div>
  <div class="lowr">
   <div class="card cand" id="cand"></div>
+  <div class="card jr" style="grid-column:1/-1"><div style="display:flex;justify-content:space-between"><b>🧪 Avaliação em sombra (H97)</b><span class="mu" id="sbn"></span></div><div id="sb"></div></div>
   <div class="card jr"><div style="display:flex;justify-content:space-between"><b>📓 Diário</b><span class="mu" id="jrn"></span></div><div id="jr"></div></div>
  </div>
 </div>
@@ -75,6 +76,13 @@ $('cur').innerHTML=AG.map(g=>`<div class="cu" id="c_${g.id}"><svg width="18" hei
 function mover(id,x,y,click){const e=$('c_'+id);if(!e||x==null)return;e.style.transform=`translate(${x}px,${y}px)`;if(click){e.classList.remove('click');void e.offsetWidth;e.classList.add('click')}}
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();return[r.left+r.width*fx,r.top+r.height*fy]}
 let D=null,sel=null,velas=[],chart,cs,m20,eqc,eqs,linhas=[],lastOrd=0,tick=0,seguir=true,ultBase=null;
+function sombra(d){const s=d.sombra;if(!s){$('sb').innerHTML='<div class="mu" style="padding:8px 0">Juntando casos: cada leitura do Analista vira um caso e é rotulada com o resultado real 60 min depois.</div>';return}
+ const f=x=>x&&x.media!=null?`<span class="num ${x.media>=0?'up':'dn'}">${x.media>0?'+':''}${x.media.toFixed(3)}%</span> <span class="mu">n ${x.n}${x.t!=null?' · t '+x.t:''}</span>`:'<span class="mu">—</span>';
+ $('sbn').textContent=`${s.rotulados} casos rotulados · ${s.com_lado} com lado da mesa`;
+ const seg=(s.por||{}).mercado||{},fl=(s.por||{}).fluxo||{};
+ $('sb').innerHTML=`<div class="row" style="grid-template-columns:1fr 1fr 1fr 1fr"><span><div class="mu" style="font-size:11px">MESA</div>${f(s.mesa)}</span><span><div class="mu" style="font-size:11px">MOEDA AO AR</div>${f(s.moeda_ao_ar)}</span><span><div class="mu" style="font-size:11px">SEGUE AS 24 H</div>${f(s.segue_24h)}</span><span><div class="mu" style="font-size:11px">MESA − MOEDA</div>${f(s.mesa_menos_moeda)}</span></div>
+ <div class="row" style="grid-template-columns:1fr 1fr"><span><div class="mu" style="font-size:11px">POR MERCADO</div>${Object.entries(seg).map(([k,v])=>`${k}: ${f(v)}`).join('<br>')||'—'}</span><span><div class="mu" style="font-size:11px">POR VOTO DE FLUXO</div>${Object.entries(fl).map(([k,v])=>`${k}: ${f(v)}`).join('<br>')||'—'}</span></div>
+ <div class="mu" style="font-size:11px;padding-top:6px">Por operação, líquido de custo (0,12%), plano simétrico: stop 1,2 ATR, alvo 2×, até 60 min. Passa com ≥ 200 casos, t ≥ 2 contra a moeda ao ar e as duas metades a favor.</div>`}
 function init(){chart=LightweightCharts.createChart($('chart'),{autoSize:true,layout:{background:{color:'#07080b'},textColor:'#6f7a87',fontSize:11},grid:{vertLines:{color:'#0e1116'},horzLines:{color:'#0e1116'}},
  rightPriceScale:{borderColor:'#1a1f27'},timeScale:{borderColor:'#1a1f27',timeVisible:true},crosshair:{mode:0}});
  cs=chart.addSeries(LightweightCharts.CandlestickSeries,{upColor:'#22c55e',downColor:'#ef4444',borderVisible:false,wickUpColor:'#22c55e',wickDownColor:'#ef4444'});
@@ -82,11 +90,17 @@ function init(){chart=LightweightCharts.createChart($('chart'),{autoSize:true,la
  eqc=LightweightCharts.createChart($('eqc'),{autoSize:true,layout:{background:{color:'transparent'},textColor:'#6f7a87',fontSize:10},grid:{vertLines:{visible:false},horzLines:{visible:false}},rightPriceScale:{visible:false},timeScale:{visible:false},handleScroll:false,handleScale:false,crosshair:{mode:2}});
  eqs=eqc.addSeries(LightweightCharts.AreaSeries,{lineColor:'#22c55e',topColor:'#22c55e44',bottomColor:'#22c55e00',lineWidth:2,priceLineVisible:false});}
 const sma=(v,n)=>{const o=[];let s=0;for(let i=0;i<v.length;i++){s+=v[i].close;if(i>=n)s-=v[i-n].close;if(i>=n-1)o.push({time:v[i].time,value:s/n})}return o};
-async function velasDe(b){try{const r=await (await fetch(`/api/candles?par=${b}USDT&int=5m`,{cache:'no-store'})).json();if(!Array.isArray(r))return;velas=r.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]}));cs.setData(velas);m20.setData(sma(velas,20));chart.timeScale().fitContent();const u=velas.at(-1);if(u)$('cp').textContent=fx(u.close);niveis()}catch(e){}}
+async function velasDe(b){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);try{const rr=await fetch(`/api/candles?par=${b}USDT&int=5m`,{cache:'no-store',signal:ac.signal});if(!rr.ok)return;const r=await rr.json();if(!Array.isArray(r)||b!==sel)return;velas=r.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]}));cs.setData(velas);m20.setData(sma(velas,20));chart.timeScale().fitContent();const u=velas.at(-1);if(u)$('cp').textContent=fx(u.close);niveis()}catch(e){}finally{clearTimeout(to)}}
 function niveis(){linhas.forEach(l=>cs.removePriceLine(l));linhas=[];if(!D||!sel)return;const a=(D.analises||[]).find(x=>x.base===sel);const add=(p,c,t)=>{if(p)linhas.push(cs.createPriceLine({price:+p,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))};
  if(a){add(a.sup,'#22c55e','suporte');add(a.res,'#ef4444','resistência')}const p=((D.carteira||{}).abertas||[]).find(x=>x.base===sel);if(p){add(p.entrada,'#60a5fa','entrada');add(p.stop,'#ef4444','stop');add(p.alvo,'#22c55e','alvo')}}
-async function ciclo(){try{D=await (await fetch('/api/cirurgia',{cache:'no-store'})).json();desenhar();receberAcoes(D)}catch(e){}setTimeout(ciclo,1500)}
-function desenhar(){const d=D;if(!d||d.erro)return;const c=d.carteira||{},cap=+c.capital||10,pat=+c.patrimonio||cap;
+// 30/11 (REA + livro FastAPI cap. 6): eventos do servidor em vez de perguntar a cada 1,5 s; se o SSE cair, volta a perguntar a cada 3 s.
+function aplicar(d){if(!d||d.erro)return;D=d;desenhar();receberAcoes(D)}
+async function ciclo(){if(window._sseVivo){setTimeout(ciclo,3000);return}
+ const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);
+ try{const r=await fetch('/api/cirurgia',{cache:'no-store',signal:ac.signal});if(r.ok)aplicar(await r.json())}catch(e){}finally{clearTimeout(to)}setTimeout(ciclo,3000)}
+function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()=>{window._sseVivo=true};
+ es.onmessage=ev=>{try{aplicar(JSON.parse(ev.data))}catch(e){}};es.onerror=()=>{window._sseVivo=false}}catch(e){window._sseVivo=false}}
+function desenhar(){sombra(D||{});const d=D;if(!d||d.erro)return;const c=d.carteira||{},cap=+c.capital||10,pat=+c.patrimonio||cap;
  const vivo=d.ligada&&Date.now()/1e3-d.t<20;$('wk').className='wk '+(vivo?'on':'');$('wkt').textContent=(vivo?'Trabalhando ':d.ligada?'Sem sinal ':'Desligada ')+new Date().toLocaleTimeString('pt-BR');
  const [i,f]=pat.toFixed(2).split('.');$('bal').innerHTML=`$${i}<span class="c">.${f}</span>`;
  let n=0,g=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}
@@ -132,5 +146,5 @@ function tocar(a,clique){const g=AG.find(x=>x.id===a.papel);const [x,y]=alvoDaAc
  const lb=$('c_'+a.papel)?.querySelector('.lb');if(lb&&g){lb.textContent=`${g.a} ${g.n} · ${a.texto.slice(0,46)}`;clearTimeout(lb._t);lb._t=setTimeout(()=>lb.textContent=`${g.a} ${g.n}`,3500)}
  if(a.tipo==='clicar'){const b=a.lado==='venda'?$('bS'):$('bB');b.classList.add('clk');setTimeout(()=>b.classList.remove('clk'),300)}}
 function tocador(){const a=fila.shift();if(a)tocar(a,a.tipo==='clicar'||a.tipo==='vetar'||a.tipo==='aprovar'||a.tipo==='sair');setTimeout(tocador,fila.length>12?150:450)}
-init();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),8000);
+init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),8000);
 </script></body></html>

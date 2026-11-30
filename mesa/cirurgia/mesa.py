@@ -345,6 +345,8 @@ def main():
     chk = _mod("checagem_m", SHARED / "checagem.py")
     prot = _mod("protecoes_m", SHARED / "wealth" / "protecoes.py")
     livro = _mod("livro_m", SHARED / "wealth" / "livro_razao.py")
+    sombra = _mod("sombra_m", SHARED / "cirurgia" / "sombra.py")   # H97: avaliação em sombra com referência
+    ult_sombra = [0.0]
     if SECO:
         livro.registrar = lambda *a, **k: None
     st = {"papeis": {p["id"]: {**p, "agora": "parada", "t": 0} for p in PAPEIS}, "feed": [], "analises": {}, "voltas": 0, "inicio": time.time()}
@@ -478,6 +480,15 @@ def main():
                                              "forca": round(d["forca"], 2), "livro": round(d["livro"], 2), "sup": d.get("sup"), "res": d.get("res"),
                                              "barreiras": d["barreiras"], "atr15": d.get("atr15")}
                 papel("analista", resumo)
+                if not SECO:
+                    vt = d.get("votos") or {}
+                    fl = next((i for i in vt.get("itens", []) if i.get("nome") == "Fluxo"), {})
+                    try:
+                        sombra.registrar({"t": time.time(), "base": c["base"], "seg": c["seg"], "preco": d["preco"], "atr15": d.get("atr15"),
+                                          "var24h": c["var24h"], "lado": d["lado"], "modo": d.get("modo"), "estado": v2.get("estado"),
+                                          "votos": vt.get("passaram"), "fluxo_ok": fl.get("ok") if fl and "sem dados" not in str(fl.get("motivo")) else None})
+                    except OSError:
+                        pass
                 acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
                 st["candidato"] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"],
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
@@ -525,6 +536,16 @@ def main():
                 pl = st["placar"]
                 papel("juiz", "placar desde que a mesa ligou: " + (", ".join(f"{k} {v['n']} op, {v['ganhas']} ganhas, {v['resultado']:+.4f} US$"
                                                                              for k, v in pl.items()) or "nenhuma operação fechada ainda"))
+            if not SECO and agora - ult_sombra[0] > 60:              # ⚖️ Juiz: rotula casos vencidos e refaz o placar da sombra
+                ult_sombra[0] = agora
+                try:
+                    n_rot = sombra.rotular(max_n=12)
+                    st["sombra"] = sombra.relatorio()
+                    if n_rot:
+                        rs = st["sombra"]
+                        acao("juiz", "registrar", f"rotulou {n_rot} casos da sombra ({rs['rotulados']} no total)")
+                except Exception as ex_s:
+                    print(f"sombra: {type(ex_s).__name__}: {ex_s}", flush=True)
         except Exception as ex:
             evento("radar", f"erro na volta: {type(ex).__name__}: {str(ex)[:120]}", "erro")
             traceback.print_exc()

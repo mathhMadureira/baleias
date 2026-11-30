@@ -3541,3 +3541,30 @@ class FluxoOrdens(unittest.TestCase):
         negs.append({"t": 90000, "preco": 100.0, "qtd": 0.1, "lado": "compra"})   # abre a janela seguinte e fecha a 8ª
         a = F.absorcao(sorted(negs, key=lambda x: x["t"]), 0.1)
         self.assertTrue(any(x["lado"] == "compra" and abs(x["preco"] - 100.0) < 1e-9 for x in a), a)
+
+
+class Sombra(unittest.TestCase):
+    """30/11 (H97): avaliação em sombra — simulação conservadora e comparação com a moeda ao ar."""
+
+    def _s(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("sombra_t", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "sombra.py")
+        S = _iu.module_from_spec(spec); spec.loader.exec_module(S)
+        return S
+
+    def test_simular_e_relatorio(self):
+        import tempfile
+        S = self._s()
+        sobe = [[i, 100, 100 + 0.1 * i, 99.95 + 0.1 * i, 100 + 0.1 * i] for i in range(40)]
+        self.assertAlmostEqual(S.simular(sobe, 100, "compra", 0.01, 0.02), 0.02 - S.CUSTO)
+        self.assertAlmostEqual(S.simular(sobe, 100, "venda", 0.01, 0.02), -0.01 - S.CUSTO)
+        ambos = [[0, 100, 103, 98, 100]]                                 # stop e alvo na mesma vela = stop
+        self.assertAlmostEqual(S.simular(ambos, 100, "compra", 0.01, 0.02), -0.01 - S.CUSTO)
+        with tempfile.TemporaryDirectory() as d:
+            arq = pathlib.Path(d) / "s.jsonl"
+            S.registrar({"t": 0, "base": "X", "seg": "cripto", "preco": 100.0, "atr15": 0.5, "var24h": 5, "lado": "compra"}, arq)
+            n = S.rotular(agora=10_000, arq=arq, buscar=lambda b, t: sobe)
+            self.assertEqual(n, 1)
+            r = S.relatorio(S.ler(arq))
+            self.assertEqual(r["com_lado"], 1)
+            self.assertGreater(r["mesa"]["media"], r["moeda_ao_ar"]["media"])

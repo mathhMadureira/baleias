@@ -209,6 +209,36 @@ class Manipulador(BaseHTTPRequestHandler):
             else:
                 corpo = {"moedas": [], "log": []}
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
+        elif self.path.startswith("/api/cirurgia/stream"):    # 30/11: eventos do servidor (SSE; livro FastAPI cap. 6) — empurra cada gravação
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Connection", "keep-alive")
+            self.end_headers()
+            visto, ini, ult_env = 0.0, time.time(), time.time()
+            try:
+                while time.time() - ini < 600:                    # 10 min por conexão; o navegador reconecta sozinho
+                    try:
+                        m = ESTADO_MESA.stat().st_mtime
+                    except OSError:
+                        m = 0.0
+                    if m != visto:
+                        visto = m
+                        try:
+                            corpo = ESTADO_MESA.read_text()
+                            json.loads(corpo)                     # só envia JSON completo (gravação atômica, mas confere)
+                            self.wfile.write(b"data: " + corpo.replace("\n", " ").encode("utf-8") + b"\n\n")
+                            self.wfile.flush()
+                            ult_env = time.time()
+                        except (OSError, ValueError):
+                            pass
+                    elif time.time() - ult_env > 15:
+                        self.wfile.write(b": batimento\n\n")
+                        self.wfile.flush()
+                        ult_env = time.time()
+                    time.sleep(0.4)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
         elif self.path.startswith("/api/cirurgia"):
             try:
                 corpo = json.loads(ESTADO_MESA.read_text())
