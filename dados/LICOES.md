@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 05:14 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 05:17 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,10 +64,10 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 59.0% das moedas subindo em 24 h, 63.2% em 4 h · BTC 24 h 1.69%, 4 h 0.25%.
+- **Amplitude:** 60.7% das moedas subindo em 24 h, 46.2% em 4 h · BTC 24 h 1.66%, 4 h 0.22%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 22.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 10.7} · neutro.
-- **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 15.0% das moedas acima da MM50.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 21.0%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 9.4} · neutro.
+- **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 12.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** AERO OCO invertido (alta, formado) · ALGO ombro-cabeça-ombro (baixa, formado) · BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · HYPE OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · OPG fundo duplo (alta, formado) · PEPE OCO invertido (alta, formado) · PLUME topo duplo (baixa, formado)
 - 📰 30/11 05:13 UTC · CoinDesk: Ripple's lending system wins enough votes to bring interest payments to XRP Ledger
 - 📰 30/11 04:44 UTC · Cointelegraph: Buda says hacker accessed 190K customers’ data by guessing a password
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ❌ Errou (sobe). Peso reduzido de: rede_neural. Rede neural corrigida.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 72502 apostas conferidas ao vivo, acerto 54.0%; prevê 116 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 72523 apostas conferidas ao vivo, acerto 54.0%; prevê 116 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
