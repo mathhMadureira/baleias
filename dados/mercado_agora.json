@@ -1,6 +1,6 @@
 {
- "t": 1796057339,
- "hora_utc": "2026-11-30 16:48 UTC",
+ "t": 1796057525,
+ "hora_utc": "2026-11-30 16:52 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 125,
@@ -172,11 +172,17 @@
   -0.74,
   -0.12,
   -0.35,
-  -0.18
+  -0.04
  ],
  "contexto": {
-  "t": 1796057340,
+  "t": 1796057526,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1796057400,
+    "hora_utc": "30/11 16:50",
+    "titulo": "Trump-backed World Liberty owed $100 million to a pool where it held 54% of deposits"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1796057232,
@@ -260,12 +266,6 @@
     "t": 1796042546,
     "hora_utc": "30/11 12:42",
     "titulo": "Coinbase CEO Says Bitcoin Has 'Probably' Bottomed as It Heads for Worst Month Since 2022"
-   },
-   {
-    "fonte": "CoinDesk",
-    "t": 1796042267,
-    "hora_utc": "30/11 12:37",
-    "titulo": "Strategy’s MSCI index exit may weigh on bitcoin’s price"
    }
   ],
   "medo_ganancia": {
@@ -274,9 +274,9 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 7.0,
+   "media_top20_anual_pct": 6.8,
    "principais_anual_pct": {
-    "BTC": 6.0,
+    "BTC": 5.8,
     "ETH": 11.0,
     "SOL": 11.0
    },
