@@ -3371,3 +3371,17 @@ class MetodoVelez(unittest.TestCase):
                        [229, 102.1, 102.8, 101.9, 102.7, 1], [230, 102.6, 102.7, 101.8, 101.9, 1]]   # 4 máximas ascendentes e falha
         self.assertEqual(V.leitura_v2(w)["lei4"], "venda")
         self.assertIn(("troca de cor", "venda"), V.leitura_v2(w)["eventos"])
+
+
+class AtivoDeFoco(unittest.TestCase):
+    """30/11 (dono: "quero que você e os agentes foquem nela", ouro): o radar lê o ativo de foco; sem arquivo, radar normal."""
+
+    def test_ativos_foco(self):
+        import importlib.util as _iu, tempfile, json as _j
+        spec = _iu.spec_from_file_location("radar_t", pathlib.Path(__file__).parent.parent / "mesa" / "radar_rapido.py")
+        R = _iu.module_from_spec(spec); spec.loader.exec_module(R)
+        with tempfile.TemporaryDirectory() as d:
+            R.FOCO_ATIVO = pathlib.Path(d) / "ativo_foco.json"
+            self.assertEqual(R.ativos_foco(), [])
+            R.FOCO_ATIVO.write_text(_j.dumps({"ativos": ["nccogold2usd"]}))
+            self.assertEqual(R.ativos_foco(), ["NCCOGOLD2USD"])

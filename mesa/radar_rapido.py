@@ -23,6 +23,15 @@ MEMES = {"DOGE", "1000PEPE", "PEPE", "WIF", "BONK", "1000BONK", "SHIB", "1000SHI
 FORA = {"XAUT", "PAXG", "USDC", "FDUSD", "TUSD", "USDE", "DAI"}        # ouro e moedas estáveis: não são cripto que anda
 LIQ_MIN = 5_000_000            # US$ de volume em 24 h
 TOP = 45
+FOCO_ATIVO = SAIDA.parent / "ativo_foco.json"   # 30/11 (dono: "quero que você e os agentes foquem nela", ouro XAUUSD): {"ativos": ["NCCOGOLD2USD"]}
+
+
+def ativos_foco():
+    """Ativos em foco do dono (base do símbolo BingX, ex.: NCCOGOLD2USD). Vazio = radar normal das 45 cripto."""
+    try:
+        return [str(a).upper() for a in json.loads(FOCO_ATIVO.read_text()).get("ativos") or []]
+    except (OSError, ValueError, AttributeError):
+        return []
 
 
 def _get(url, timeout=12):
@@ -78,17 +87,22 @@ def avaliar(t, k):
 
 def radar(n=8):
     t0 = time.time()
-    tk = [t for t in _get(f"{BASE}/v2/quote/ticker") if t["symbol"].endswith("-USDT") and float(t.get("quoteVolume") or 0) >= LIQ_MIN
-          and not t["symbol"].startswith("NC") and t["symbol"].split("-")[0] not in FORA]
-    tk.sort(key=lambda t: -float(t["quoteVolume"]) * (1 + abs(float(t.get("priceChangePercent") or 0)) / 10))
-    tk = tk[:TOP]
+    foco = ativos_foco()
+    todos = _get(f"{BASE}/v2/quote/ticker")
+    if foco:                                                    # foco do dono: só esses ativos, sem filtro de cripto/liquidez
+        tk = [t for t in todos if t["symbol"].split("-")[0] in foco]
+    else:
+        tk = [t for t in todos if t["symbol"].endswith("-USDT") and float(t.get("quoteVolume") or 0) >= LIQ_MIN
+              and not t["symbol"].startswith("NC") and t["symbol"].split("-")[0] not in FORA]
+        tk.sort(key=lambda t: -float(t["quoteVolume"]) * (1 + abs(float(t.get("priceChangePercent") or 0)) / 10))
+        tk = tk[:TOP]
     por = {t["symbol"]: t for t in tk}
     with ThreadPoolExecutor(12) as ex:
         res = [avaliar(por[s], k) for s, k in ex.map(velas, por) if k]
     res = [r for r in res if r]
-    boas = sorted((r for r in res if not r["descarte"]), key=lambda r: -r["nota"])[:n]
+    boas = sorted((r for r in res if not r["descarte"] or foco), key=lambda r: -r["nota"])[:n]   # em foco: sempre visível (descarte vira aviso)
     fora = sorted((r for r in res if r["descarte"] in ("esticada", "contra no 15 min")), key=lambda r: -abs(r["v1h"]))[:6]
-    out = {"t": time.time(), "segundos": round(time.time() - t0, 1), "lidas": len(res), "entradas": boas, "descartes": fora}
+    out = {"foco": foco, "t": time.time(), "segundos": round(time.time() - t0, 1), "lidas": len(res), "entradas": boas, "descartes": fora}
     try:
         SAIDA.parent.mkdir(parents=True, exist_ok=True)
         SAIDA.write_text(json.dumps(out, ensure_ascii=False))
