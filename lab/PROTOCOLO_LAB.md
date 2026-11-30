@@ -1975,3 +1975,10 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **Previsões:** "follow-through bem abaixo de 70%" REPROVADA no número cru (~70%), mas CONFIRMADA na essência (não supera uma barra qualquer; fechar na direção ~47%); "PBS e Lei 4 os melhores" metade certa (Lei 4 venda 1 h sim, PBS não); "G2 melhora quase todos" REPROVADA (melhor em 22 de 51); "nenhum passa no 5 min" CONFIRMADA.
 - **Viés do período:** venda média > compra média em todos os tempos (1 h: venda +0,08%, compra −0,27%): o mês foi de queda; parte do resultado da venda é o mercado, não o setup.
 - **Uso:** o livro v2 ensina o vocabulário e a leitura do Velez (estado, evento × local, 3–5 barras, 50%, combos) e mostra estes números; a checagem mostra o estado (estreito/tendência/largo), o evento da última vela e a Lei 4 do 1 h com o rótulo CANDIDATO. Nenhuma regra automática nova.
+
+## H92 (30/11/2026, pedido do dono: projetos de agentes de trading do GitHub) — PRÉ-REGISTRO: o Kronos prevê a direção?
+- **O quê:** Kronos-small (24,7M parâmetros, código e pesos abertos MIT, `NeoQuasar/Kronos-small` + `Kronos-Tokenizer-base`), modelo "de base" treinado em velas de 45+ corretoras. Sem ajuste fino.
+- **Teste:** ouro (NCCOGOLD2USD) e BTC na BingX, velas de 15 min. Em 150 pontos de corte espaçados no tempo (os mais recentes ~3.000 velas), contexto = 400 velas, previsão de 4 velas (1 h), `T=1.0, top_p=0.9, sample_count=5`. Sinal = sinal de (fechamento previsto da 4ª vela − último fechamento).
+- **Medidas:** acerto de direção contra o real; retorno de seguir o sinal por 1 h com custo 0,12% ida e volta; comparação com a regra ingênua "repete a direção da última hora" (momento) e com 50%.
+- **Critério:** passa se acerto ≥ 55% com p < 0,05 (binomial) nos dois ativos juntos E retorno líquido médio > 0. Senão, o Kronos não entra na mesa.
+- **Previsão registrada:** acerto entre 49% e 54%; não passa depois do custo (1 h é curto para o custo de 0,12%).
