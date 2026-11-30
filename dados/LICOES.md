@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 22:55 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 22:58 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -69,7 +69,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 2.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** CELO triângulo ascendente (alta, CONFIRMOU) · JST bandeira de alta (alta, CONFIRMOU) · REZ estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · CELO fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · JST topo duplo (baixa, formado) · JUP topo duplo (baixa, formado) · MANTRA fundo duplo (alta, formado) · MET OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado)
-- 📰 30/11 22:50 UTC · Cointelegraph: Here’s what happened in crypto today
+- 📰 30/11 22:54 UTC · Cointelegraph: Here’s what happened in crypto today
 - 📰 30/11 22:46 UTC · Decrypt: This AI Chatbot Can Process Encrypted Prompts—But Don't Share Your Secrets With It Just Yet
 - 📰 30/11 22:42 UTC · Cointelegraph: USD1 recovered its peg, but can Gate’s customers get their tokens back on time?
 - 📰 30/11 22:37 UTC · Cointelegraph: Mercado Bitcoin restores more trading services after $49M hack
