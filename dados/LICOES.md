@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 09:50 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 09:54 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 68.7% das moedas subindo em 24 h, 20.0% em 4 h · BTC 24 h 1.17%, 4 h -1.44%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 1.9%/ano · {'BTC': -11.4, 'ETH': 11.0, 'SOL': -0.6} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 2.0%/ano · {'BTC': -11.4, 'ETH': 11.0, 'SOL': -1.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 15.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** FF estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · GTC fundo duplo (alta, CONFIRMOU) · HAEDAL bandeira de baixa (baixa, CONFIRMOU) · SKY OCO invertido (alta, CONFIRMOU) · APT ombro-cabeça-ombro (baixa, formado) · APT OCO invertido (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado)
 - 📰 30/11 09:09 UTC · Cointelegraph: Bitcoin ETFs near $6B in outflows before November’s final session
