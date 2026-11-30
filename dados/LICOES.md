@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 23:24 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 23:27 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -69,16 +69,16 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 11.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 2.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** ADA triângulo ascendente (alta, CONFIRMOU) · GRAM estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · NEAR fundo duplo (alta, CONFIRMOU) · PENGU triângulo ascendente (alta, CONFIRMOU) · PUMP fundo duplo (alta, CONFIRMOU) · TAO estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · VIRTUAL fundo duplo (alta, CONFIRMOU) · ETH fundo duplo (alta, formado) · MANTRA fundo duplo (alta, formado) · MET OCO invertido (alta, formado)
+- 📰 30/11 23:26 UTC · Decrypt: Bitcoin Researchers Propose Quantum-Resistant Signatures That Preserve Wallet Features
 - 📰 30/11 23:14 UTC · CoinDesk: U.S. Senate committee advances CFTC nominees to final vote
 - 📰 30/11 22:54 UTC · Cointelegraph: Here’s what happened in crypto today
 - 📰 30/11 22:46 UTC · Decrypt: This AI Chatbot Can Process Encrypted Prompts—But Don't Share Your Secrets With It Just Yet
 - 📰 30/11 22:42 UTC · Cointelegraph: USD1 recovered its peg, but can Gate’s customers get their tokens back on time?
 - 📰 30/11 22:37 UTC · Cointelegraph: Mercado Bitcoin restores more trading services after $49M hack
-- 📰 30/11 22:19 UTC · Decrypt: Jensen Huang Survived His Affair Scandal. Nvidia’s Board May Not Be So Lucky
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
-- ⚠️ **Rotina parada:** sem decisão há 147.0 h.
+- ⚠️ **Rotina parada:** sem decisão há 147.1 h.
 - 24/11 20:22 UTC · **fora do mercado** · Universo NAO lido: universo.py estourou 175-180 s duas vezes sem saida (DNS da maquina instavel: falhas intermitentes de resolucao de nomes). Retrato 20:09 UTC:
 - 24/11 03:19 UTC · **DOGE venda, TRUMP venda** · Universo 128 moedas (vela do v4 03:00 UTC); virada para queda: 6,2% de 129 moedas sobem em 1 h (mediana -0,99%), 51,9% em 4 h, 69,0% em 24 h; BTC 1h -1,66%, 4h 
 - 23/11 23:38 UTC · **SENT compra** · Universo 124 moedas (vela do v4 23:30 UTC); regime alta: 85,6% subindo em 1 h (mediana +0,69%), 71,0% em 24 h, 16,9% em 4 h; BTC 1h +0,54%. v4 com confianca: 0 
