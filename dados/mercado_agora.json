@@ -1,6 +1,6 @@
 {
- "t": 1796053937,
- "hora_utc": "2026-11-30 15:52 UTC",
+ "t": 1796054129,
+ "hora_utc": "2026-11-30 15:55 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 125,
@@ -172,11 +172,17 @@
   0.39,
   -0.74,
   -0.12,
-  -0.29
+  -0.4
  ],
  "contexto": {
-  "t": 1796053938,
+  "t": 1796054130,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1796054027,
+    "hora_utc": "30/11 15:53",
+    "titulo": "DATs are attracting activist investors. Here’s what shareholders can expect"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1796052316,
@@ -260,12 +266,6 @@
     "t": 1796038200,
     "hora_utc": "30/11 11:30",
     "titulo": "Bitcoin on course to close worst month since June 2022"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1796037399,
-    "hora_utc": "30/11 11:16",
-    "titulo": "YZi Labs invested more in robotics than crypto in 2025 and 2026"
    }
   ],
   "medo_ganancia": {
@@ -274,7 +274,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.8,
+   "media_top20_anual_pct": 7.1,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
