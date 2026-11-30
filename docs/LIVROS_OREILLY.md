@@ -46,3 +46,19 @@ Nenhum dos 10 é de trading ou de análise técnica. Quatro servem ao projeto; s
 
 - **p-hacking:** "teste hipóteses suficientes e uma vai parecer significativa". O protocolo já conta tentativas e corrige (Bonferroni, Sharpe
   deflacionado). A H46 nasceu dos dados ao vivo, por isso só pode ser julgada com apostas novas, de 16 a 22/11.
+
+## 30/11/2026 — segunda leitura, com o REA (extração dos EPUB) e aplicada na mesa cirúrgica
+Os EPUB foram abertos com o REA (`rea extract-artifact`, sem executar nada) e convertidos em texto; o PDF com `pdftotext`. Lidos por inteiro os
+capítulos que tocam os problemas atuais da mesa:
+
+| livro, capítulo | lição | no projeto |
+|---|---|---|
+| ML for High-Risk Applications, cap. 3 | "se o sistema não ganha de uma referência simples, volte à prancheta"; resíduos por segmento; monitorar com referência ao vivo; botão de desligar | **H97, avaliação em sombra** (`mesa/cirurgia/sombra.py`): cada leitura do Analista vira caso rotulado com o resultado real em 60 min, comparado com moeda ao ar e segue 24 h, por mercado e por voto de fluxo; cartão no painel |
+| Learning LangChain, cap. 10 | conjunto de casos vindo dos registros da aplicação; avaliar resposta, passo e trajetória do agente; teste de regressão antes de mudar | a mesma sombra é o conjunto de casos; mudança de regra só entra se a sombra não piorar (regressão) |
+| Learning LangChain, caps. 6–7 | um agente com uma função e um supervisor; sem dois atores no mesmo recurso | **um único executor**: com a mesa ligada, o motor não acorda mais agentes de IA de fora (o Risco tinha fechado a JTO sozinho) |
+| Building Generative AI Services with FastAPI, cap. 6 | eventos do servidor (SSE) em vez de perguntar sem parar; reconexão automática | **painel por SSE** (`/api/cirurgia/stream`), com volta a perguntar a cada 3 s se cair |
+| Analytical Skills, cap. 6 | valor esperado e incerteza: decidir pelo resultado médio, não pelo caso que deu certo | a sombra mede valor esperado por operação com t e metades; o modo faixa foi desligado por 0 de 5 |
+| Data Science from Scratch, cap. 7 | p-hacking, intervalo de confiança, poder do teste | critério da H97 fixado antes (≥ 200 casos, t ≥ 2, metades); H95/H96 julgadas só com amostra suficiente |
+
+**REA no painel:** `analyze_javascript_application` no JavaScript do painel achou 4 requisições e 5 temporizadores; conferidos à mão: sem tempo limite,
+sem checar `res.ok`, e resposta antiga do gráfico podendo sobrescrever o ativo novo. Os três foram corrigidos.
