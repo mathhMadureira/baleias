@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 11:22 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 11:25 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,17 +64,17 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 71.4% das moedas subindo em 24 h, 23.2% em 4 h · BTC 24 h 1.72%, 4 h -0.55%.
+- **Amplitude:** 70.8% das moedas subindo em 24 h, 23.0% em 4 h · BTC 24 h 1.72%, 4 h -0.55%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 4.9%/ano · {'BTC': -1.1, 'ETH': 11.0, 'SOL': -6.6} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.1%/ano · {'BTC': -1.3, 'ETH': 11.0, 'SOL': -6.4} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 15.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** APT ombro-cabeça-ombro (baixa, formado) · APT OCO invertido (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado) · DOGE OCO invertido (alta, formado)
+- 📰 30/11 11:16 UTC · Cointelegraph: YZi Labs invested more in robotics than crypto in 2025 and 2026
 - 📰 30/11 10:29 UTC · Decrypt: What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge
 - 📰 30/11 10:19 UTC · Cointelegraph: Worst November since 2018: Three things to know in Bitcoin this week
 - 📰 30/11 09:59 UTC · CoinDesk: U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead
 - 📰 30/11 09:56 UTC · Cointelegraph: French Senate advances 2027 budget with higher proposed crypto fines
 - 📰 30/11 09:09 UTC · Cointelegraph: Bitcoin ETFs near $6B in outflows before November’s final session
-- 📰 30/11 06:00 UTC · Cointelegraph: Here’s what happened in crypto today
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ❌ Errou (desce). Peso reduzido de: rede_neural, tres_soldados. Rede neural corrigida.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 73440 apostas conferidas ao vivo, acerto 54.0%; prevê 111 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 73440 apostas conferidas ao vivo, acerto 54.0%; prevê 112 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
