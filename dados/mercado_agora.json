@@ -1,6 +1,6 @@
 {
- "t": 1795997816,
- "hora_utc": "2026-11-30 00:16 UTC",
+ "t": 1795998005,
+ "hora_utc": "2026-11-30 00:20 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 117,
@@ -172,16 +172,16 @@
   -1.22,
   -0.18,
   1.03,
-  0.06
+  0.09
  ],
  "contexto": {
-  "t": 1795997817,
+  "t": 1795998006,
   "noticias": [
    {
     "fonte": "Cointelegraph",
     "t": 1795993847,
     "hora_utc": "29/11 23:10",
-    "titulo": "Anthropic lattice ‘breakthrough’ report, but many rumors ‘wrong’: Hodler’s Digest"
+    "titulo": "Anthropic lattice ‘breakthrough’ report, K-shaped crypto recovery: Hodler’s Digest"
    },
    {
     "fonte": "CoinDesk",
@@ -256,11 +256,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 8.0,
+   "media_top20_anual_pct": 8.3,
    "principais_anual_pct": {
     "BTC": 11.0,
-    "ETH": 10.0,
-    "SOL": 6.6
+    "ETH": 10.3,
+    "SOL": 5.1
    },
    "leitura": "neutro"
   },
