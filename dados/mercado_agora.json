@@ -1,28 +1,28 @@
 {
- "t": 1796066987,
- "hora_utc": "2026-11-30 19:29 UTC",
+ "t": 1796067178,
+ "hora_utc": "2026-11-30 19:32 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 125,
-  "subindo_pct": 36.8,
-  "mediana_pct": -0.14
+  "subindo_pct": 28.0,
+  "mediana_pct": -0.17
  },
  "mercado_4h": {
   "moedas": 125,
-  "subindo_pct": 60.0,
-  "mediana_pct": 0.53
+  "subindo_pct": 65.6,
+  "mediana_pct": 0.7
  },
  "mercado_24h": {
   "moedas": 125,
   "subindo_pct": 27.2,
-  "mediana_pct": -2.12
+  "mediana_pct": -1.8
  },
  "btc": {
   "1h": -0.41,
-  "4h": -0.93,
-  "24h": -3.77,
-  "preco": 58325.13,
-  "vol_4h_vs_media": 1.3
+  "4h": -0.79,
+  "24h": -3.63,
+  "preco": 58198.38,
+  "vol_4h_vs_media": 1.22
  },
  "maiores_quedas_4h": [
   {
@@ -33,119 +33,119 @@
   },
   {
    "moeda": "VANA",
-   "4h": -12.05,
-   "24h": 25.05,
-   "vol": 1.14
+   "4h": -11.62,
+   "24h": 21.92,
+   "vol": 1.03
   },
   {
    "moeda": "ACT",
-   "4h": -7.19,
-   "24h": -27.02,
-   "vol": 2.95
-  },
-  {
-   "moeda": "GNS",
-   "4h": -4.93,
-   "24h": 9.89,
-   "vol": 0.48
+   "4h": -9.82,
+   "24h": -28.08,
+   "vol": 2.86
   },
   {
    "moeda": "BEAMX",
-   "4h": -4.36,
-   "24h": 7.09,
-   "vol": 1.9
+   "4h": -5.73,
+   "24h": 6.96,
+   "vol": 1.6
   },
   {
-   "moeda": "BABY",
-   "4h": -3.14,
-   "24h": -12.7,
-   "vol": 0.46
+   "moeda": "EUL",
+   "4h": -3.84,
+   "24h": 79.48,
+   "vol": 0.64
+  },
+  {
+   "moeda": "GNS",
+   "4h": -3.31,
+   "24h": 11.45,
+   "vol": 0.45
   },
   {
    "moeda": "LISTA",
-   "4h": -3.13,
-   "24h": 3.13,
-   "vol": 0.64
+   "4h": -2.56,
+   "24h": 3.56,
+   "vol": 0.62
   },
   {
-   "moeda": "BERA",
-   "4h": -2.9,
-   "24h": 1.66,
-   "vol": 0.48
+   "moeda": "BABY",
+   "4h": -2.24,
+   "24h": -12.71,
+   "vol": 0.44
   },
   {
    "moeda": "ATOM",
-   "4h": -2.35,
-   "24h": -0.77,
-   "vol": 0.64
+   "4h": -2.12,
+   "24h": -0.6,
+   "vol": 0.65
   },
   {
-   "moeda": "SYRUP",
-   "4h": -2.23,
-   "24h": -0.14,
-   "vol": 1.03
+   "moeda": "LUNC",
+   "4h": -2.06,
+   "24h": -1.46,
+   "vol": 0.96
   }
  ],
  "maiores_altas_4h": [
   {
    "moeda": "REZ",
-   "4h": 13.99,
-   "24h": 16.04,
-   "vol": 4.82
+   "4h": 10.87,
+   "24h": 13.28,
+   "vol": 4.88
   },
   {
    "moeda": "TRUMP",
-   "4h": 8.27,
-   "24h": 2.61,
-   "vol": 2.55
+   "4h": 6.78,
+   "24h": 1.23,
+   "vol": 2.52
   },
   {
    "moeda": "FF",
-   "4h": 7.2,
-   "24h": -2.89,
-   "vol": 1.48
-  },
-  {
-   "moeda": "KAITO",
-   "4h": 3.98,
-   "24h": 6.46,
-   "vol": 1.86
-  },
-  {
-   "moeda": "ZEC",
-   "4h": 3.32,
-   "24h": 1.79,
-   "vol": 1.34
-  },
-  {
-   "moeda": "ESP",
-   "4h": 3.28,
-   "24h": 5.69,
-   "vol": 0.65
+   "4h": 6.73,
+   "24h": -1.96,
+   "vol": 1.5
   },
   {
    "moeda": "INJ",
-   "4h": 3.25,
-   "24h": -5.58,
-   "vol": 1.67
-  },
-  {
-   "moeda": "DEXE",
-   "4h": 2.91,
-   "24h": 5.8,
-   "vol": 1.14
-  },
-  {
-   "moeda": "MARSCOIN",
-   "4h": 2.84,
-   "24h": 3.16,
-   "vol": 0.38
+   "4h": 3.81,
+   "24h": -4.83,
+   "vol": 1.68
   },
   {
    "moeda": "MET",
-   "4h": 2.77,
-   "24h": 4.37,
-   "vol": 0.97
+   "4h": 3.37,
+   "24h": 3.3,
+   "vol": 0.96
+  },
+  {
+   "moeda": "KAITO",
+   "4h": 3.32,
+   "24h": 5.93,
+   "vol": 1.84
+  },
+  {
+   "moeda": "DEXE",
+   "4h": 2.92,
+   "24h": 6.31,
+   "vol": 1.11
+  },
+  {
+   "moeda": "DODO",
+   "4h": 2.82,
+   "24h": -1.06,
+   "vol": 3.93
+  },
+  {
+   "moeda": "2Z",
+   "4h": 2.76,
+   "24h": 7.28,
+   "vol": 3.7
+  },
+  {
+   "moeda": "ZRO",
+   "4h": 2.62,
+   "24h": -4.03,
+   "vol": 0.85
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,11 +172,17 @@
   0.09,
   -0.05,
   -1.06,
-  -0.15
+  -0.34
  ],
  "contexto": {
-  "t": 1796066988,
+  "t": 1796067178,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1796066805,
+    "hora_utc": "30/11 19:26",
+    "titulo": "XRP Ledger’s tokenized fund market posts 10x annual growth, led by credit funds"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1796065771,
@@ -260,12 +266,6 @@
     "t": 1796047200,
     "hora_utc": "30/11 14:00",
     "titulo": "Here’s what happened in crypto today"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1796046964,
-    "hora_utc": "30/11 13:56",
-    "titulo": "Core Scientific secures $1.125B loan for AI data center expansion"
    }
   ],
   "medo_ganancia": {
@@ -274,10 +274,10 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.2,
+   "media_top20_anual_pct": 6.5,
    "principais_anual_pct": {
     "BTC": -2.6,
-    "ETH": 10.7,
+    "ETH": 11.0,
     "SOL": 11.0
    },
    "leitura": "neutro"
@@ -323,6 +323,13 @@
     "sentido": "baixa",
     "confirmado": false,
     "nivel": 0.598
+   },
+   {
+    "moeda": "CELO",
+    "padrao": "fundo duplo",
+    "sentido": "alta",
+    "confirmado": false,
+    "nivel": 0.05893
    },
    {
     "moeda": "CHIP",
@@ -450,9 +457,9 @@
  },
  "v4": {
   "vela": "05:30 UTC",
-  "apostas": 101,
-  "compras": 40,
-  "vendas": 61,
+  "apostas": 94,
+  "compras": 48,
+  "vendas": 46,
   "mais_confiantes_venda": [
    {
     "moeda": "SOPH",
@@ -461,6 +468,10 @@
    {
     "moeda": "JUV",
     "prob_subir": 0.363
+   },
+   {
+    "moeda": "ERA",
+    "prob_subir": 0.374
    },
    {
     "moeda": "SLP",
@@ -475,16 +486,12 @@
     "prob_subir": 0.386
    },
    {
-    "moeda": "FOGO",
-    "prob_subir": 0.388
+    "moeda": "LSK",
+    "prob_subir": 0.402
    },
    {
     "moeda": "AR",
     "prob_subir": 0.406
-   },
-   {
-    "moeda": "SOXSB",
-    "prob_subir": 0.418
    }
   ],
   "mais_confiantes_compra": [
@@ -497,12 +504,12 @@
     "prob_subir": 0.645
    },
    {
-    "moeda": "ENS",
-    "prob_subir": 0.614
+    "moeda": "HUMA",
+    "prob_subir": 0.636
    },
    {
-    "moeda": "U",
-    "prob_subir": 0.613
+    "moeda": "ENS",
+    "prob_subir": 0.614
    },
    {
     "moeda": "RWUSD",
@@ -513,12 +520,12 @@
     "prob_subir": 0.604
    },
    {
-    "moeda": "BABY",
-    "prob_subir": 0.594
+    "moeda": "THE",
+    "prob_subir": 0.603
    },
    {
-    "moeda": "ME",
-    "prob_subir": 0.574
+    "moeda": "AXS",
+    "prob_subir": 0.602
    }
   ],
   "lembrete": "acerto do v4 ao vivo ≈ 54%; no perpétuo as apostas de 15 min não pagam o custo sozinhas (H30, H31, H36, H38, H40, H42)"
@@ -782,38 +789,38 @@
   "vereditos": []
  },
  "vigia_v4": {
-  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.5% em 29840 apostas (631 velas, 23/11 19:30–30/11 18:45 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
-  "acerto_ao_vivo": 0.5352,
+  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.4% em 29784 apostas (631 velas, 23/11 21:45–30/11 19:00 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
+  "acerto_ao_vivo": 0.5342,
   "acerto_lab": 0.5346,
   "veredito": "dentro do esperado pelo laboratório",
-  "z_contra_lab": 0.08,
+  "z_contra_lab": -0.05,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4996,
-    "n": 23713
+    "acerto": 0.4987,
+    "n": 23674
    },
    "segue_maioria_24h": {
-    "acerto": 0.4934,
-    "n": 29787
+    "acerto": 0.4924,
+    "n": 29731
    }
   },
   "referencia_ganha": [],
   "segmentos": {
    "confianca:0,05–0,08": {
-    "acerto": 0.5401,
-    "n": 8837
+    "acerto": 0.5397,
+    "n": 8831
    },
    "confianca:0,08–0,12": {
-    "acerto": 0.571,
+    "acerto": 0.5707,
     "n": 2977
    },
    "confianca:<0,05": {
-    "acerto": 0.5211,
-    "n": 17077
+    "acerto": 0.5196,
+    "n": 17029
    },
    "confianca:≥0,12": {
-    "acerto": 0.6312,
-    "n": 949
+    "acerto": 0.6304,
+    "n": 947
    },
    "horario_utc:00–06 h": {
     "acerto": 0.5304,
@@ -828,16 +835,16 @@
     "n": 8118
    },
    "horario_utc:18–24 h": {
-    "acerto": 0.5064,
-    "n": 6740
+    "acerto": 0.5016,
+    "n": 6684
    },
    "lado:compra": {
-    "acerto": 0.5241,
-    "n": 12576
+    "acerto": 0.5212,
+    "n": 12500
    },
    "lado:venda": {
-    "acerto": 0.5433,
-    "n": 17264
+    "acerto": 0.5436,
+    "n": 17284
    }
   }
  },
