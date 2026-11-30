@@ -41,6 +41,7 @@ POR_SEGMENTO = {"cripto": 4, "memecoins": 2, "forex": 2}   # candidatos analisad
 REANALISE_S, VIGIA_S, PAUSA_S = 90, 60, 3
 FIXOS = ["NCCOGOLD2USD"]                                   # 30/11: o dono acompanha o ouro; entra em toda volta
 PARALELO = 4
+FAIXA_LIGADA = False                                         # H95 desligada (dono 30/11, depois de 5 perdas seguidas)
 MAX_POS, RISCO, STOP_MAX = 3, 0.02, 0.04
 STOP_MIN = {"cripto": 0.005, "memecoins": 0.006, "forex": 0.0012}   # 30/11: ouro/forex oscila ~0,3% por vela de 15 min; 0,5% vetava tudo
 
@@ -135,7 +136,7 @@ def analisar(chk, base):
         if ev and v2.get("local") and v2.get("estado") != "largo" and cont < 3:
             lado, d["evento"] = l, ev[0]
     d["modo"] = "principal" if lado else None
-    if not lado:                                                 # H95: modo faixa — compra no suporte / vende na resistência com vela a favor
+    if not lado and FAIXA_LIGADA:                                # H95: modo faixa — DESLIGADO pelo dono em 30/11 (0 de 5, −US$ 0,96)
         lado, sinal = faixa(d)
         if lado:
             d["modo"], d["evento"] = "faixa", sinal

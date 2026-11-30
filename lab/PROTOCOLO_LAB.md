@@ -2019,3 +2019,6 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **Uso agora:** 6º voto ("Fluxo") no painel do Analista, **só informativo**: não muda nenhuma entrada da mesa.
 - **Medida:** o Juiz guarda o voto de fluxo de cada entrada da mesa. Depois de 40 operações fechadas, comparar o resultado das entradas com fluxo a favor × contra. **Critério para virar filtro:** diferença de resultado médio ≥ 0,15% por operação a favor do "fluxo a favor" e as duas metades no mesmo sentido.
 - **Previsão registrada:** a diferença existe mas é pequena (< 0,15%); no ouro o fluxo da BingX é fino (pouca quantidade por negócio) e diz pouco.
+
+### Resultado parcial da H95 (30/11/2026): DESLIGADA pelo dono
+- 5 operações fechadas, 0 ganhas, −US$ 0,962 (todas vendas na resistência em cripto; 3 no stop, 2 saídas do Vigia). A proteção StoplossGuard travou a mesa por 4 h. O dono mandou desligar. Amostra pequena (5 de 40 previstas): a regra não foi reprovada nem aprovada; não volta sem nova hipótese.
