@@ -1,6 +1,6 @@
 {
- "t": 1796056585,
- "hora_utc": "2026-11-30 16:36 UTC",
+ "t": 1796056774,
+ "hora_utc": "2026-11-30 16:39 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 125,
@@ -172,11 +172,17 @@
   -0.74,
   -0.12,
   -0.35,
-  -0.08
+  -0.15
  ],
  "contexto": {
-  "t": 1796056585,
+  "t": 1796056775,
   "noticias": [
+   {
+    "fonte": "Decrypt",
+    "t": 1796056587,
+    "hora_utc": "30/11 16:36",
+    "titulo": "Anthropic’s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says"
+   },
    {
     "fonte": "Decrypt",
     "t": 1796054837,
@@ -260,12 +266,6 @@
     "t": 1796040174,
     "hora_utc": "30/11 12:02",
     "titulo": "WLFI crash puts World Liberty’s Dolomite borrowing under scrutiny"
-   },
-   {
-    "fonte": "Decrypt",
-    "t": 1796038453,
-    "hora_utc": "30/11 11:34",
-    "titulo": "Lagging Governments Risk Becoming 'Part of the Threat' on Crypto Crime: RUSI"
    }
   ],
   "medo_ganancia": {
@@ -274,9 +274,9 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 7.4,
+   "media_top20_anual_pct": 7.2,
    "principais_anual_pct": {
-    "BTC": 6.8,
+    "BTC": 6.5,
     "ETH": 11.0,
     "SOL": 11.0
    },
