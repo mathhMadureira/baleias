@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 22:08 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 22:11 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 66.1% das moedas subindo em 24 h, 69.3% em 4 h · BTC 24 h -0.83%, 4 h 0.16%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.2%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 2.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** REZ estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · VANA estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · ETH fundo duplo (alta, formado) · MANTRA fundo duplo (alta, formado) · MET OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PUMP topo duplo (baixa, formado) · PUMP fundo duplo (alta, formado) · QNT topo duplo (baixa, formado) · QNT fundo duplo (alta, formado)
 - 📰 30/11 21:26 UTC · Decrypt: Anthropic Delays Its Next AI Model’s Training, Puts Speed Limit on Self-Improving AI
