@@ -4,14 +4,14 @@ Atualizado a cada vela de 15 min do BTC. Comprovado = ≥150 previsões e limite
 
 | Método | Classe | Acerto | Previsões | IC 95% | Definição |
 |---|---|---|---|---|---|
-| tres_soldados | comprovado | 56.4% | 351 | 51.2%–61.5% | H6: três soldados → desce (efeito pequeno) |
-| rede_neural | comprovado | 52.9% | 2955 | 51.1%–54.7% | rede neural 16→12→1, aprende a cada vela |
+| tres_soldados | comprovado | 56.2% | 352 | 51.0%–61.3% | H6: três soldados → desce (efeito pequeno) |
+| rede_neural | comprovado | 52.9% | 2956 | 51.1%–54.7% | rede neural 16→12→1, aprende a cada vela |
 | velez_espaco_duplo_alto | promissor | 66.7% | 3 | 20.8%–93.9% | Velez: preço >3% acima das médias 20 e 200 (espaço duplo) → devolve. H23: passou no binário (BTC 58–64%, moedas 57%) |
 | connors_8020_baixa | promissor | 66.7% | 18 | 43.7%–83.7% | Connors/Raschke, barra 80-20: furou a mínima/máxima da barra de reversão e voltou. H33, em observação (lado da baixa) |
 | reversao_alta | promissor | 66.0% | 50 | 52.2%–77.6% | física: alta anormal de 1 h → devolve |
 | demark_td9_baixa | promissor | 65.0% | 40 | 49.5%–77.9% | DeMark, TD Setup 9: 9 fechamentos seguidos abaixo/acima do de 4 velas antes → exaustão. H33, em observação (lado da baixa) |
 | raschke_sopa_baixa | promissor | 64.3% | 28 | 45.8%–79.3% | Raschke/Connors, Turtle Soup: falso rompimento de 20 velas → reversão. H33, em observação (lado da baixa) |
-| williams_wr_baixa | promissor | 61.1% | 18 | 38.6%–79.7% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da baixa) |
+| williams_wr_baixa | promissor | 57.9% | 19 | 36.3%–76.9% | Williams %R(10) com espera de 5 velas: saiu do extremo → reversão. H33, em observação (lado da baixa) |
 | raschke_graal_baixa | promissor | 57.1% | 119 | 48.2%–65.7% | Raschke, Holy Grail: ADX>30 e recuo até a EMA20 → retomada da tendência. H33, em observação (lado da baixa) |
 | velez_espaco_duplo_baixo | promissor | 55.6% | 9 | 26.7%–81.1% | Velez: preço >3% abaixo das médias 20 e 200 (espaço duplo) → volta. H23: passou no binário |
 | tres_corvos | promissor | 52.4% | 500 | 48.0%–56.7% | H6: três corvos → sobe (efeito pequeno) |
