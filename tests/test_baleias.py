@@ -3422,3 +3422,18 @@ class WealthOperator(unittest.TestCase):
             self.assertEqual(R.verificar(arq), (False, 1))
             with self.assertRaises(ValueError):
                 R.registrar("saque", "x", arq=arq)
+
+
+class Oportunidades(unittest.TestCase):
+    """30/11 (agente pessoal de investimentos): medidas do scanner com série sintética."""
+
+    def test_medir(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("op_t", pathlib.Path(__file__).parent.parent / "mesa" / "wealth" / "oportunidades.py")
+        O = _iu.module_from_spec(spec); spec.loader.exec_module(O)
+        cl = [100 * 1.001 ** i for i in range(300)]
+        r = O.medir("X", cl, "ação")
+        self.assertEqual(r["tendencia"], "alta")
+        self.assertAlmostEqual(r["momento_12_1"], 1.001 ** 231 - 1, places=3)
+        self.assertEqual(r["queda_max_12m"], 0.0)
+        self.assertIsNone(O.medir("Y", cl[:100], "ação"))

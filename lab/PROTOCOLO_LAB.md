@@ -1994,3 +1994,15 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **Referências:** (a) as 40 com pesos iguais, rebalanceadas todo mês; (b) BOVA11 (Ibovespa); (c) CDI acumulado no mesmo período (Banco Central, série 4391 mensal).
 - **Critério:** passa se o retorno anual da carteira 5-melhores for maior que (a) e (b), com índice de Sharpe (sobre o CDI) maior que o de (a), e for maior que (a) nas duas metades do período.
 - **Previsão registrada:** passa contra BOVA11, mas ganha de (a) por pouco e não nas duas metades; queda máxima maior que a de (a).
+
+### Resultado da H94 (30/11/2026, `lab/h94_momento_b3.py`): PASSA pelo critério, com ressalvas fortes
+| carteira (140 meses, 2014–2026) | ret. anual | Sharpe s/ CDI | queda máx. |
+|---|---|---|---|
+| Top 5 por momento 12-1 | 23,5% | 0,59 | 42% |
+| 35 ações, pesos iguais | 16,7% | 0,38 | 34% |
+| BOVA11 | 10,8% | 0,15 | 38% |
+| CDI | 10,0% | — | — |
+- Metades: 1ª 40,6% × 28,0% (pesos iguais); **2ª 8,4% × 6,5% — abaixo do CDI do período.** A vantagem está concentrada na 1ª metade.
+- 5 ações sem dados no Yahoo (ELET3, EMBR3, JBSS3, CPLE6, BRFS3); usadas 35. **Viés de sobrevivência grande:** pesos iguais das sobreviventes (16,7%) ganha muito do Ibovespa (10,8%) só por elas terem sobrevivido.
+- Previsões: "passa contra BOVA11" CERTA; "não passa nas duas metades" ERRADA (passou, por pouco na 2ª); "queda maior" CERTA (42% × 34%).
+- **Uso:** o ranking de momento entra no agente pessoal como **um** critério para a parte de ações do perfil arrojado, com a queda de 42% e a 2ª metade fraca mostradas ao dono em cada proposta. Não é garantia; renda fixa a 13,65% (CDI) é a régua mínima.
