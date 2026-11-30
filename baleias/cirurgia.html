@@ -1,69 +1,105 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baleias · mesa de day trade</title>
+<title>Baleias · Mesa de Day Trade</title>
+<script src="/static/lightweight-charts-5.0.8.js"></script>
 <style>
-:root{--f:#0b0f14;--c:#121821;--b:#1f2a37;--t:#e6edf3;--m:#8b98a5;--v:#2ea043;--r:#f85149;--a:#d29922;--z:#58a6ff}
-*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
-header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--b);flex-wrap:wrap}
-h1{font-size:18px;margin:0}.pill{padding:3px 10px;border-radius:99px;font-weight:600;font-size:12px}
-.on{background:#123d1c;color:#7ee787}.off{background:#3d1212;color:#ffa198}.k{color:var(--m);font-size:12px}
-.kpi{display:flex;gap:18px;margin-left:auto}.kpi b{font-size:16px}
-main{padding:12px 16px;display:grid;gap:12px}
-.time{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.ag{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;position:relative;min-height:132px}
-.ag.vivo{border-color:#2ea04388;box-shadow:0 0 0 1px #2ea04333 inset}
-.av{font-size:30px;line-height:1}.nm{font-weight:700;font-size:15px;margin-top:4px}.fn{color:var(--m);font-size:12px}
-.ag .now{margin-top:8px;font-size:12.5px;color:#c9d1d9;word-break:break-word}
-.dot{position:absolute;top:12px;right:12px;width:9px;height:9px;border-radius:50%;background:#30363d}
-.vivo .dot{background:var(--v);animation:p 1.2s infinite}@keyframes p{50%{opacity:.35}}
-.seta{color:var(--m);text-align:center;font-size:12px;margin-top:-4px}
-.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
-.box{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px 12px;min-height:120px}
-.tt{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:flex;justify-content:space-between}
-table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}
-th{color:var(--m);font-weight:500}.c{color:var(--v)}.vd{color:var(--r)}.am{color:var(--a)}
-.feed{max-height:330px;overflow:auto}.it{padding:5px 0;border-bottom:1px solid var(--b);font-size:12.5px}.h{color:var(--m);margin-right:6px}
-.seg{font-size:11px;padding:1px 6px;border-radius:6px;background:#1f2a37;color:#c9d1d9}
-.vazio{color:var(--m);font-size:12.5px}
-@media(max-width:900px){.time{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.kpi{margin-left:0}}
-</style></head><body>
-<header><h1>🐋 Mesa de day trade</h1><span id="st" class="pill off">…</span><span class="k" id="conta"></span>
-<div class="kpi"><div><span class="k">patrimônio</span><br><b id="pat">—</b></div><div><span class="k">abertas</span><br><b id="nab">—</b></div>
-<div><span class="k">placar da mesa</span><br><b id="plc">—</b></div><div><span class="k">volta</span><br><b id="vol">—</b></div></div></header>
-<main>
-<div class="time" id="time"></div>
-<div class="seta">Radar → Analista → Risco → Operador → Vigia → Juiz · cada um só faz a sua parte · dados da BingX nesta volta</div>
-<div class="g2">
- <div class="box"><div class="tt">Leituras do Analista (ao vivo) <span id="nan"></span></div><table><thead><tr><th>ativo</th><th>mercado</th><th>preço</th><th>24 h</th><th>leitura</th><th>o que barrou</th><th>há</th></tr></thead><tbody id="an"></tbody></table></div>
- <div class="box"><div class="tt">Mesa ao vivo</div><div class="feed" id="fd"></div></div>
+:root{--bg:#07090d;--p1:#0d1117;--p2:#111821;--ln:#1c2633;--tx:#d7dee7;--mu:#7d8a99;--up:#16c784;--dn:#ea3943;--am:#f0b90b;--ac:#3b82f6}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.35 Inter,system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+.num{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}.am{color:var(--am)}
+#app{display:grid;grid-template-rows:52px minmax(0,1fr) 200px;height:100vh}
+header{display:flex;align-items:center;gap:22px;padding:0 16px;border-bottom:1px solid var(--ln);background:var(--p1)}
+.brand{font-weight:700;font-size:15px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.st{display:flex;align-items:center;gap:7px;font-weight:600;font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid var(--ln)}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--mu)}.st.on i{background:var(--up);box-shadow:0 0 8px var(--up);animation:pl 1.4s infinite}.st.on{color:var(--up)}.st.off{color:var(--dn)}
+@keyframes pl{50%{opacity:.35}}
+.kp{display:flex;gap:22px;margin-left:auto}.kp div{display:flex;flex-direction:column;align-items:flex-end}.kp small{color:var(--mu);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}.kp b{font-size:14px}
+.mid{display:grid;grid-template-columns:330px minmax(0,1fr) 320px;min-height:0;overflow:hidden}
+.pane{background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--ln);font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.07em}
+.sc{overflow-y:auto;overflow-x:hidden;min-height:0;flex:1}
+table{width:100%;border-collapse:collapse}th{position:sticky;top:0;background:var(--p1);color:var(--mu);font-weight:500;font-size:11px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--ln)}
+th:first-child,td:first-child{text-align:left}td{padding:6px 8px;border-bottom:1px solid #121a24;text-align:right;white-space:nowrap}
+tr.w{cursor:pointer}tr.w:hover{background:var(--p2)}tr.sel{background:#13233a}
+.tag{font-size:10px;padding:1px 5px;border-radius:4px;background:#1a2431;color:#9fb0c3;margin-left:6px}
+.sig{font-weight:700;font-size:11px;padding:1px 6px;border-radius:4px}.sig.c{background:#0f3324;color:var(--up)}.sig.v{background:#3a1216;color:var(--dn)}
+.cht{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border-right:1px solid var(--ln)}
+.cbar{display:flex;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid var(--ln);background:var(--p1)}
+.cbar h2{margin:0;font-size:16px}.cbar .px{font-size:18px;font-weight:700}
+.tf button{background:transparent;border:1px solid var(--ln);color:var(--mu);padding:3px 9px;border-radius:5px;cursor:pointer;font-size:12px}.tf button.on{color:var(--tx);border-color:var(--ac);background:#0f1b2e}
+#chart{flex:1;min-height:0}
+.leg{display:flex;gap:12px;font-size:11px;color:var(--mu);margin-left:auto}.leg span:before{content:"";display:inline-block;width:10px;height:2px;margin-right:5px;vertical-align:middle;background:currentColor}
+.read{padding:7px 12px;border-top:1px solid var(--ln);background:var(--p1);font-size:12px;max-height:64px;overflow:auto;flex:none}
+.ag{display:grid;grid-template-columns:42px 1fr;gap:10px;padding:9px 12px;border-bottom:1px solid var(--ln);position:relative}
+.ag .av{width:42px;height:42px;border-radius:10px;background:var(--p2);display:grid;place-items:center;font-size:22px;border:1px solid var(--ln)}
+.ag.vivo .av{border-color:#16c78466;box-shadow:0 0 0 3px #16c78414}
+.ag .nm{font-weight:700;font-size:13px;display:flex;justify-content:space-between}.ag .fn{color:var(--mu);font-size:11px}
+.ag .now{font-size:12px;margin-top:4px;color:#c3ccd7;word-break:break-word}.ag .t{font-size:10.5px;color:var(--mu)}
+.ag .d{width:7px;height:7px;border-radius:50%;background:#2b3644;display:inline-block;margin-left:6px}.ag.vivo .d{background:var(--up);animation:pl 1.4s infinite}
+.bot{display:grid;grid-template-columns:1.25fr 1fr .8fr;border-top:1px solid var(--ln);min-height:0;overflow:hidden}
+.bot .pane:last-child,.mid .pane:last-child{border-right:0}
+.ev{padding:6px 12px;border-bottom:1px solid #121a24;font-size:12px;display:grid;grid-template-columns:62px 22px 1fr;gap:6px}
+.vz{color:var(--mu);padding:12px;font-size:12px}
+@media(max-width:1100px){body{overflow:auto}#app{height:auto;grid-template-rows:auto}.mid,.bot{grid-template-columns:1fr}#chart{height:420px}.pane{max-height:420px}}
+</style></head><body><div id="app">
+<header>
+ <div class="brand">🐋 BALEIAS <span class="mu" style="font-weight:500">· mesa de day trade</span></div>
+ <div id="st" class="st"><i></i><span>…</span></div><span class="mu" id="conta"></span>
+ <div class="kp"><div><small>Patrimônio</small><b class="num" id="pat">—</b></div><div><small>Resultado da mesa</small><b class="num" id="res">—</b></div>
+ <div><small>Operações</small><b class="num" id="ops">—</b></div><div><small>Abertas</small><b class="num" id="nab">—</b></div>
+ <div><small>Dados</small><b class="num" id="lat">—</b></div></div>
+</header>
+<div class="mid">
+ <section class="pane"><div class="ph"><span>Mercado · leituras ao vivo</span><span id="nlid" class="num"></span></div>
+  <div class="sc"><table><thead><tr><th>Ativo</th><th>Preço</th><th>24 h</th><th>Sinal</th></tr></thead><tbody id="wl"></tbody></table></div></section>
+ <section class="cht"><div class="cbar"><h2 id="cn">—</h2><span class="px num" id="cp">—</span><span id="cv" class="num"></span>
+   <div class="tf" id="tf"><button data-i="5m">5m</button><button data-i="15m" class="on">15m</button><button data-i="1h">1h</button></div>
+   <div class="leg"><span style="color:#f0b90b">MMA20</span><span style="color:#8b5cf6">MMA200</span><span style="color:#16c784">suporte</span><span style="color:#ea3943">resistência</span></div></div>
+  <div id="chart"></div><div class="read" id="rd">—</div></section>
+ <section class="pane"><div class="ph"><span>Equipe</span><span class="mu">uma função cada</span></div><div class="sc" id="eq"></div></section>
 </div>
-<div class="g2">
- <div class="box"><div class="tt">Posições abertas (na corretora)</div><table><thead><tr><th>ativo</th><th>lado</th><th>entrada</th><th>agora</th><th>stop</th><th>alvo</th><th>resultado</th></tr></thead><tbody id="ps"></tbody></table></div>
- <div class="box"><div class="tt">Placar por mercado (desde que ligou)</div><table><thead><tr><th>mercado</th><th>operações</th><th>ganhas</th><th>resultado</th></tr></thead><tbody id="pl"></tbody></table></div>
-</div>
-</main>
+<div class="bot">
+ <section class="pane"><div class="ph"><span>Posições na corretora</span><span id="npos" class="num"></span></div><div class="sc"><table><thead><tr><th>Ativo</th><th>Lado</th><th>Entrada</th><th>Agora</th><th>Stop</th><th>Alvo</th><th>Resultado</th></tr></thead><tbody id="ps"></tbody></table></div></section>
+ <section class="pane"><div class="ph"><span>Decisões da mesa</span><span class="mu">achados · vetos · ordens · saídas</span></div><div class="sc" id="fd"></div></section>
+ <section class="pane"><div class="ph"><span>Placar por mercado</span><span class="mu">desde que ligou</span></div><div class="sc"><table><thead><tr><th>Mercado</th><th>Ops</th><th>Ganhas</th><th>Resultado</th></tr></thead><tbody id="pl"></tbody></table></div></section>
+</div></div>
 <script>
-const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ha=t=>{if(!t)return'—';const s=Math.max(0,Date.now()/1000-t);return s<60?Math.round(s)+' s':s<3600?Math.round(s/60)+' min':Math.round(s/3600)+' h'};
-const hm=t=>new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-const n=(v,d=4)=>v==null||isNaN(v)?'—':(+v).toFixed(d);const usd=v=>v==null?'—':(v<0?'−':'')+'$'+Math.abs(v).toFixed(4);
-const nomes={radar:'Radar',analista:'Analista',risco:'Risco',operador:'Operador',vigia:'Vigia',juiz:'Juiz'};
-async function ciclo(){try{const d=await (await fetch('/api/cirurgia',{cache:'no-store'})).json();desenhar(d)}catch(e){}setTimeout(ciclo,2000)}
-function desenhar(d){
- if(d.erro){$('st').textContent='mesa sem dados: '+d.erro;return}
- const vivo=Date.now()/1000-(d.t||0)<30;
- $('st').className='pill '+(d.ligada&&vivo?'on':'off');$('st').textContent=d.ligada?(vivo?'LIGADA':'LIGADA, sem sinal há '+ha(d.t)):'DESLIGADA';
- $('conta').textContent='conta: '+(d.conta||'—');
- const c=d.carteira||{};$('pat').textContent=usd(c.patrimonio);$('nab').textContent=(c.abertas||[]).length;$('vol').textContent=d.voltas??'—';
- const pl=d.placar||{};let tn=0,tg=0,tr=0;for(const k in pl){tn+=pl[k].n;tg+=pl[k].ganhas;tr+=pl[k].resultado}
- $('plc').innerHTML=tn?`${tg}/${tn} · <span class="${tr>=0?'c':'vd'}">${usd(tr)}</span>`:'0 op';
- $('time').innerHTML=(d.papeis||[]).map(p=>{const at=d.ligada&&p.t&&Date.now()/1000-p.t<45;return `<div class="ag ${at?'vivo':''}"><span class="dot"></span><div class="av">${p.avatar}</div><div class="nm">${esc(p.nome)}</div><div class="fn">${esc(p.funcao)}</div><div class="now">${esc(p.agora)}</div><div class="k" style="margin-top:6px">${p.t?'há '+ha(p.t):''}</div></div>`}).join('');
- const an=d.analises||[];$('nan').textContent=an.length?an.length+' ativos lidos':'';
- $('an').innerHTML=an.length?an.map(a=>{const bar=a.lado?'':Object.entries(a.barreiras||{}).map(([l,v])=>`${l}: ${(v||[]).join('; ')}`).join(' | ');
-  return `<tr><td><b>${esc(a.nome)}</b></td><td><span class="seg">${a.seg}</span></td><td>${a.preco}</td><td class="${a.var24h>=0?'c':'vd'}">${(+a.var24h).toFixed(2)}%</td><td>${a.lado?`<b class="${a.lado==='compra'?'c':'vd'}">${a.lado.toUpperCase()}</b> · ${esc(a.evento)}`:`<span class="k">${esc(a.estado||'')} · força ${a.forca}× · livro ${a.livro}×</span>`}</td><td class="k">${esc(bar).slice(0,160)}</td><td class="k">${ha(a.t)}</td></tr>`}).join(''):'<tr><td colspan="7" class="vazio">Nenhuma leitura ainda.</td></tr>';
- const f=d.feed||[];$('fd').innerHTML=f.length?f.map(x=>{const p=(d.papeis||[]).find(p=>p.id===x.papel)||{};const cl=x.tipo==='veto'||x.tipo==='erro'?'vd':x.tipo==='ordem'||x.tipo==='aprova'?'c':x.tipo==='saida'?'am':'';return `<div class="it"><span class="h">${hm(x.t)}</span>${p.avatar||''} <b>${esc(p.nome||x.papel)}</b> <span class="${cl}">${esc(x.texto)}</span></div>`}).join(''):'<div class="vazio">Sem eventos ainda: só aparecem achados, vetos, ordens e saídas.</div>';
- const ps=c.abertas||[];$('ps').innerHTML=ps.length?ps.map(p=>`<tr><td><b>${esc(p.nome)}</b></td><td class="${p.lado==='compra'?'c':'vd'}">${p.lado||''}</td><td>${p.entrada??'—'}</td><td>${p.preco??'—'}</td><td>${p.stop??'—'}</td><td>${p.alvo??'—'}</td><td class="${(p.resultado||0)>=0?'c':'vd'}">${usd(p.resultado)}</td></tr>`).join(''):'<tr><td colspan="7" class="vazio">Nenhuma posição aberta.</td></tr>';
- const ks=Object.keys(pl);$('pl').innerHTML=ks.length?ks.map(k=>`<tr><td>${k}</td><td>${pl[k].n}</td><td>${pl[k].ganhas}</td><td class="${pl[k].resultado>=0?'c':'vd'}">${usd(pl[k].resultado)}</td></tr>`).join(''):'<tr><td colspan="4" class="vazio">Nenhuma operação fechada desde que a mesa ligou.</td></tr>';
-}
-ciclo();
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ago=t=>{if(!t)return'—';const s=Math.max(0,Date.now()/1e3-t);return s<60?Math.round(s)+'s':s<3600?Math.round(s/60)+'min':Math.round(s/3600)+'h'};
+const hms=t=>new Date(t*1e3).toLocaleTimeString('pt-BR');const fx=v=>v==null||isNaN(v)?'—':(+v).toPrecision(6).replace(/\.?0+$/,'');
+const usd=v=>v==null||isNaN(v)?'—':(v<0?'−$':'$')+Math.abs(v).toFixed(4);const pc=v=>v==null?'—':(v>=0?'+':'')+(+v).toFixed(2)+'%';
+let D=null,sel='NCCOGOLD2USD',tf='15m',velas=[],chart,cs,m20,m200,linhas=[];
+function initChart(){const el=$('chart');chart=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{color:'#07090d'},textColor:'#7d8a99',fontSize:11},
+ grid:{vertLines:{color:'#111821'},horzLines:{color:'#111821'}},rightPriceScale:{borderColor:'#1c2633'},timeScale:{borderColor:'#1c2633',timeVisible:true,secondsVisible:false},crosshair:{mode:0}});
+ cs=chart.addSeries(LightweightCharts.CandlestickSeries,{upColor:'#16c784',downColor:'#ea3943',borderVisible:false,wickUpColor:'#16c784',wickDownColor:'#ea3943'});
+ m20=chart.addSeries(LightweightCharts.LineSeries,{color:'#f0b90b',lineWidth:1,priceLineVisible:false,lastValueVisible:false});
+ m200=chart.addSeries(LightweightCharts.LineSeries,{color:'#8b5cf6',lineWidth:1,priceLineVisible:false,lastValueVisible:false});}
+const sma=(v,n)=>{const o=[];let s=0;for(let i=0;i<v.length;i++){s+=v[i].close;if(i>=n)s-=v[i-n].close;if(i>=n-1)o.push({time:v[i].time,value:s/n})}return o};
+async function carregarVelas(){try{const r=await (await fetch(`/api/candles?par=${sel}USDT&int=${tf}`,{cache:'no-store'})).json();if(!Array.isArray(r))return;
+ velas=r.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]}));cs.setData(velas);m20.setData(sma(velas,20));m200.setData(sma(velas,200));
+ const u=velas[velas.length-1];if(u){$('cp').textContent=fx(u.close)}niveis()}catch(e){}}
+function niveis(){linhas.forEach(l=>cs.removePriceLine(l));linhas=[];if(!D)return;const a=(D.analises||[]).find(x=>x.base===sel);const add=(p,c,t,s=2)=>{if(p)linhas.push(cs.createPriceLine({price:+p,color:c,lineWidth:1,lineStyle:s,axisLabelVisible:true,title:t}))};
+ if(a){add(a.sup,'#16c784','suporte');add(a.res,'#ea3943','resistência')}
+ const p=((D.carteira||{}).abertas||[]).find(x=>x.base===sel);if(p){add(p.entrada,'#3b82f6','entrada',0);add(p.stop,'#ea3943','stop',0);add(p.alvo,'#16c784','alvo',0)}}
+function escolher(b){sel=b;carregarVelas();desenhar()}
+$('tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.i;[...$('tf').children].forEach(x=>x.classList.toggle('on',x===b));carregarVelas()};
+async function ciclo(){try{D=await (await fetch('/api/cirurgia',{cache:'no-store'})).json();desenhar()}catch(e){}setTimeout(ciclo,2000)}
+function desenhar(){const d=D;if(!d)return;if(d.erro){$('st').className='st off';$('st').lastChild.textContent=d.erro;return}
+ const fresco=Date.now()/1e3-(d.t||0)<20;$('st').className='st '+(d.ligada&&fresco?'on':'off');$('st').lastChild.textContent=d.ligada?(fresco?'OPERANDO':'SEM SINAL'):'DESLIGADA';
+ $('conta').textContent=d.conta||'';$('lat').textContent=ago(d.t);const c=d.carteira||{};$('pat').textContent=usd(c.patrimonio);$('nab').textContent=(c.abertas||[]).length;
+ let n=0,g=0,r=0;const pl=d.placar||{};for(const k in pl){n+=pl[k].n;g+=pl[k].ganhas;r+=pl[k].resultado}$('ops').textContent=n?`${g}/${n}`:'0';$('res').innerHTML=`<span class="${r>=0?'up':'dn'}">${usd(r)}</span>`;
+ const an=(d.analises||[]).slice().sort((a,b)=>(b.base===sel)-(a.base===sel)||(!!b.lado)-(!!a.lado)||b.t-a.t);$('nlid').textContent=an.length+' ativos';
+ $('wl').innerHTML=an.map(a=>`<tr class="w ${a.base===sel?'sel':''}" data-b="${a.base}"><td><b>${esc(a.nome)}</b><span class="tag">${a.seg}</span></td><td class="num">${fx(a.preco)}</td><td class="num ${a.var24h>=0?'up':'dn'}">${pc(a.var24h)}</td><td>${a.lado?`<span class="sig ${a.lado==='compra'?'c':'v'}">${a.lado==='compra'?'COMPRA':'VENDA'}</span>`:`<span class="mu">${ago(a.t)}</span>`}</td></tr>`).join('')||'<tr><td colspan="4" class="vz">Sem leituras ainda.</td></tr>';
+ [...$('wl').querySelectorAll('tr.w')].forEach(t=>t.onclick=()=>escolher(t.dataset.b));
+ const a=(d.analises||[]).find(x=>x.base===sel);$('cn').textContent=a?a.nome:(sel==='NCCOGOLD2USD'?'OURO (XAU/USD)':sel);if(a){$('cv').innerHTML=`<span class="${a.var24h>=0?'up':'dn'}">${pc(a.var24h)} 24h</span>`;
+  const bar=Object.entries(a.barreiras||{}).map(([l,v])=>v&&v.length?`<b>${l}</b>: ${esc(v.join('; '))}`:`<b class="up">${l}: passa</b>`).join(' &nbsp;·&nbsp; ');
+  $('rd').innerHTML=`<span class="mu">Analista há ${ago(a.t)}:</span> estado <b>${esc(a.estado||'—')}</b> · força ${a.forca}× · livro ${a.livro}× · suporte <span class="num up">${fx(a.sup)}</span> · resistência <span class="num dn">${fx(a.res)}</span>${a.lado?` · <b class="${a.lado==='compra'?'up':'dn'}">${a.lado.toUpperCase()} (${esc(a.evento)})</b>`:''}<br>${bar}`}
+ niveis();
+ $('eq').innerHTML=(d.papeis||[]).map(p=>{const v=d.ligada&&p.t&&Date.now()/1e3-p.t<45;return `<div class="ag ${v?'vivo':''}"><div class="av">${p.avatar}</div><div><div class="nm"><span>${esc(p.nome)}<span class="d"></span></span><span class="t">${p.t?ago(p.t):''}</span></div><div class="fn">${esc(p.funcao)}</div><div class="now">${esc(p.agora)}</div></div></div>`}).join('');
+ const ps=c.abertas||[];$('npos').textContent=ps.length;$('ps').innerHTML=ps.map(p=>`<tr class="w" data-b="${p.base}"><td><b>${esc(p.nome)}</b></td><td class="${p.lado==='compra'?'up':'dn'}">${p.lado==='compra'?'COMPRA':'VENDA'}</td><td class="num">${fx(p.entrada)}</td><td class="num">${fx(p.preco)}</td><td class="num dn">${fx(p.stop)}</td><td class="num up">${fx(p.alvo)}</td><td class="num ${(p.resultado||0)>=0?'up':'dn'}">${usd(p.resultado)}</td></tr>`).join('')||'<tr><td colspan="7" class="vz">Nenhuma posição aberta.</td></tr>';
+ [...$('ps').querySelectorAll('tr.w')].forEach(t=>t.onclick=()=>escolher(t.dataset.b));
+ const P=Object.fromEntries((d.papeis||[]).map(p=>[p.id,p]));const cor={veto:'dn',erro:'dn',ordem:'up',aprova:'up',saida:'am',achado:''};
+ $('fd').innerHTML=(d.feed||[]).map(x=>`<div class="ev"><span class="mu num">${hms(x.t)}</span><span>${(P[x.papel]||{}).avatar||''}</span><span class="${cor[x.tipo]||''}">${esc(x.texto)}</span></div>`).join('')||'<div class="vz">Nenhuma decisão ainda: aqui entram só achados, vetos, ordens e saídas.</div>';
+ const ks=Object.keys(pl);$('pl').innerHTML=ks.map(k=>`<tr><td>${k}</td><td class="num">${pl[k].n}</td><td class="num">${pl[k].ganhas}</td><td class="num ${pl[k].resultado>=0?'up':'dn'}">${usd(pl[k].resultado)}</td></tr>`).join('')||'<tr><td colspan="4" class="vz">Nenhuma operação fechada.</td></tr>';}
+initChart();carregarVelas();setInterval(carregarVelas,10000);ciclo();
 </script></body></html>

@@ -38,8 +38,11 @@ MEMES = {"DOGE", "1000PEPE", "PEPE", "WIF", "BONK", "1000BONK", "SHIB", "1000SHI
 FORA = {"XAUT", "PAXG", "USDC", "FDUSD", "TUSD", "USDE", "DAI"}
 LIQ_MIN = 5_000_000
 POR_SEGMENTO = {"cripto": 4, "memecoins": 2, "forex": 2}   # candidatos analisados por volta
-REANALISE_S, VIGIA_S, PAUSA_S = 90, 60, 5
-MAX_POS, RISCO, STOP_MIN, STOP_MAX = 3, 0.02, 0.005, 0.04
+REANALISE_S, VIGIA_S, PAUSA_S = 90, 60, 3
+FIXOS = ["NCCOGOLD2USD"]                                   # 30/11: o dono acompanha o ouro; entra em toda volta
+PARALELO = 4
+MAX_POS, RISCO, STOP_MAX = 3, 0.02, 0.04
+STOP_MIN = {"cripto": 0.005, "memecoins": 0.006, "forex": 0.0012}   # 30/11: ouro/forex oscila ~0,3% por vela de 15 min; 0,5% vetava tudo
 
 PAPEIS = [
     {"id": "radar", "nome": "Radar", "avatar": "🔭", "funcao": "varre cripto, memecoins e forex"},
@@ -108,8 +111,9 @@ def radar(tickers, analisados, agora):
         nota = abs(ch) * (math.log10(max(vol, 10)) if seg != "forex" else 6)
         por[seg].append({"base": base, "seg": seg, "nome": nome_curto(base), "preco": float(t.get("lastPrice") or 0), "var24h": ch,
                          "vol24h": vol, "nota": round(nota, 2)})
-    escolhidos = []
+    escolhidos = [x for xs in por.values() for x in xs if x["base"] in FIXOS and agora - analisados.get(x["base"], 0) >= 30]
     for seg, xs in por.items():
+        xs = [x for x in xs if x["base"] not in FIXOS]
         xs.sort(key=lambda x: -x["nota"])
         frescos = [x for x in xs if agora - analisados.get(x["base"], 0) >= REANALISE_S]
         escolhidos += frescos[:POR_SEGMENTO[seg]]
@@ -119,8 +123,8 @@ def radar(tickers, analisados, agora):
 # ---------------------------------------------------------------- 📐 Analista
 def analisar(chk, base):
     """checagem.py ao vivo: devolve o lado que passa E tem evento de Velez a favor num local (ou None) e a leitura em números."""
-    texto, ver = chk.checar(base)
-    d = dict(chk.checar.ultimo)
+    d = {}
+    texto, ver = chk.checar(base, d)
     v2 = (d.get("v2") or {}).get("15m") or {}
     lado = None
     for l in ("compra", "venda"):
@@ -140,6 +144,7 @@ def risco(d, abertas, protecoes):
     """Aprova com stop/alvo da estrutura ou veta com o motivo em números."""
     px, a, lado = d["preco"], d["atr15"], d["lado"]
     par = d["moeda"] + "USDT"
+    smin = STOP_MIN.get(segmento(d["moeda"]) or "cripto", 0.005)
     if not protecoes.get("pode_operar", True):
         return None, "proteção: " + "; ".join(t["motivo"] for t in protecoes.get("travas", []))
     if par in abertas:
@@ -150,12 +155,12 @@ def risco(d, abertas, protecoes):
         return None, "sem ATR ou preço"
     if lado == "compra":
         base_stop = d["sup"] - 0.25 * a if d.get("sup") and 0 < px - d["sup"] <= 2 * a else px - 1.2 * a
-        stop = max(STOP_MIN, (px - base_stop) / px)
+        stop = max(smin, (px - base_stop) / px)
         nivel = d.get("res")
         espaco = (nivel - px) / px if nivel and nivel > px else None
     else:
         base_stop = d["res"] + 0.25 * a if d.get("res") and 0 < d["res"] - px <= 2 * a else px + 1.2 * a
-        stop = max(STOP_MIN, (base_stop - px) / px)
+        stop = max(smin, (base_stop - px) / px)
         nivel = d.get("sup")
         espaco = (px - nivel) / px if nivel and nivel < px else None
     if stop > STOP_MAX:
@@ -200,8 +205,8 @@ def vigiar(chk, abertas, ultimo_vigia, agora):
             continue
         ultimo_vigia[par] = agora
         try:
-            chk.checar(base)
-            d = chk.checar.ultimo
+            d = {}
+            chk.checar(base, d)
         except Exception as ex:
             leituras.append(f"{nome_curto(base)}: leitura falhou ({type(ex).__name__})")
             continue
@@ -278,7 +283,7 @@ def main():
         del st["feed"][80:]
 
     def salvar(ligada):
-        out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(st["analises"].values(), key=lambda x: -x["t"])[:24],
+        out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(st["analises"].values(), key=lambda x: (x.get("base") not in FIXOS, -x["t"]))[:30],
                "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)"}
         tmp = (ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO).with_suffix(".tmp")
         tmp.write_text(json.dumps(out, ensure_ascii=False))
@@ -290,7 +295,7 @@ def main():
         conta = _json(CONTA, {}) or {}
         abertas, fechadas = conta.get("abertas") or {}, conta.get("fechadas") or []
         st["carteira"] = {"patrimonio": conta.get("patrimonio"), "capital": conta.get("capital_inicial"), "caixa": conta.get("caixa"),
-                          "abertas": [{"par": k, "nome": nome_curto(k[:-4]), "lado": v.get("lado"), "entrada": v.get("entrada"),
+                          "abertas": [{"par": k, "base": k[:-4], "nome": nome_curto(k[:-4]), "lado": v.get("lado"), "entrada": v.get("entrada"),
                                        "stop": (v.get("stop") or {}).get("preco"), "alvo": (v.get("alvo") or {}).get("preco"),
                                        "resultado": v.get("resultado_aberto"), "preco": v.get("preco_corretora")} for k, v in abertas.items()]}
         st["placar"] = placar(fechadas, st["inicio"])
@@ -316,24 +321,31 @@ def main():
             papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
                            f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
             prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
-            for c in cands:
+            papel("analista", f"lendo em paralelo: {', '.join(c['nome'] for c in cands)}")
+            salvar(True)
+            from concurrent.futures import ThreadPoolExecutor
+
+            def _ler(c):
+                try:
+                    return c, analisar(chk, c["base"]), None
+                except Exception as ex:
+                    return c, None, ex
+            with ThreadPoolExecutor(PARALELO) as ex_:
+                lidos = list(ex_.map(_ler, cands))
+            for c, d, erro in lidos:
                 if not ler_cmd().get("ligada"):
                     break
                 analisados[c["base"]] = time.time()
-                papel("analista", f"lendo {c['nome']} ({c['seg']})…")
-                salvar(True)
-                try:
-                    d = analisar(chk, c["base"])
-                except Exception as ex:
-                    papel("analista", f"{c['nome']}: leitura falhou ({type(ex).__name__})")
+                if erro or not d:
+                    papel("analista", f"{c['nome']}: leitura falhou ({type(erro).__name__})")
                     continue
                 v2 = (d.get("v2") or {}).get("15m") or {}
                 resumo = (f"{c['nome']} {d['preco']:g}: " + (f"{d['lado'].upper()} com {d['evento']}" if d["lado"] else "sem entrada") +
                           f" | estado {v2.get('estado', '?')}, força {d['forca']:.2f}×, livro {d['livro']:.2f}×")
-                st["analises"][c["base"]] = {"t": time.time(), "nome": c["nome"], "seg": c["seg"], "preco": d["preco"], "var24h": c["var24h"],
+                st["analises"][c["base"]] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"], "var24h": c["var24h"],
                                              "lado": d["lado"], "evento": d.get("evento"), "estado": v2.get("estado"), "local": v2.get("local"),
                                              "forca": round(d["forca"], 2), "livro": round(d["livro"], 2), "sup": d.get("sup"), "res": d.get("res"),
-                                             "barreiras": d["barreiras"]}
+                                             "barreiras": d["barreiras"], "atr15": d.get("atr15")}
                 papel("analista", resumo)
                 if not d["lado"]:
                     continue

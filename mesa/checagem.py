@@ -112,7 +112,7 @@ def livro(m, c, faixa=0.005):
     return bid, ask
 
 
-def checar(m):
+def checar(m, saida=None):
     m = m.upper().replace("USDT", "").replace("-", "")
     v15, v5, v1h = velas(m, "15m", 300), velas(m, "5m", 60), velas(m, "1h", 300)
     try:                                                       # 28/11 (H90): método Velez — estado 20/200 (MMA) e setup do momento
@@ -204,6 +204,8 @@ def checar(m):
     checar.ultimo = {"moeda": m, "preco": c, "atr15": a, "sup": sup[0] if sup else None, "sup_toques": sup[1] if sup else 0,  # 30/11: mesa cirúrgica
                      "res": res[0] if res else None, "res_toques": res[1] if res else 0, "forca": fc / max(fv, 1), "livro": lb / max(la, 1),
                      "v2": vz2, "veredito": veredito}
+    if saida is not None:                               # 30/11: a mesa lê vários ativos em paralelo (sem disputar checar.ultimo)
+        saida.update(checar.ultimo)
     return "\n".join(L), veredito
 
 
