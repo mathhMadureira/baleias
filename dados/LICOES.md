@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 17:20 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 17:23 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 36.0% das moedas subindo em 24 h, 47.2% em 4 h · BTC 24 h -1.7%, 4 h -0.93%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.4%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.3%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 7.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** TRUMP fundo duplo (alta, CONFIRMOU) · TRUMP triângulo descendente (alta, CONFIRMOU) · 2Z topo duplo (baixa, formado) · DODO topo duplo (baixa, formado) · FET topo duplo (baixa, formado) · GTC topo duplo (baixa, formado) · JST topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QTUM topo duplo (baixa, formado) · TRUMP topo duplo (baixa, formado)
 - 📰 30/11 17:12 UTC · Cointelegraph: Bitcoin misses tech rally as Anthropic reclaims $100
