@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 21:08 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 21:11 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,9 +64,9 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 29.4% das moedas subindo em 24 h, 44.4% em 4 h · BTC 24 h -3.19%, 4 h -1.07%.
+- **Amplitude:** 29.8% das moedas subindo em 24 h, 45.2% em 4 h · BTC 24 h -3.19%, 4 h -1.07%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 10.0%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 7.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** PENGU estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · AXS topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · CELO triângulo ascendente (alta, formado) · ETH fundo duplo (alta, formado) · JST topo duplo (baixa, formado) · KAITO fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · PENGU triângulo ascendente (alta, formado) · PUMP topo duplo (baixa, formado)
 - 📰 30/11 20:38 UTC · CoinDesk: Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 75375 apostas conferidas ao vivo, acerto 54.1%; prevê 125 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 75375 apostas conferidas ao vivo, acerto 54.1%; prevê 123 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
