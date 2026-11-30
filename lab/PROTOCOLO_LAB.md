@@ -2006,3 +2006,10 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - 5 ações sem dados no Yahoo (ELET3, EMBR3, JBSS3, CPLE6, BRFS3); usadas 35. **Viés de sobrevivência grande:** pesos iguais das sobreviventes (16,7%) ganha muito do Ibovespa (10,8%) só por elas terem sobrevivido.
 - Previsões: "passa contra BOVA11" CERTA; "não passa nas duas metades" ERRADA (passou, por pouco na 2ª); "queda maior" CERTA (42% × 34%).
 - **Uso:** o ranking de momento entra no agente pessoal como **um** critério para a parte de ações do perfil arrojado, com a queda de 42% e a 2ª metade fraca mostradas ao dono em cada proposta. Não é garantia; renda fixa a 13,65% (CDI) é a régua mínima.
+
+## H95 (30/11/2026, dono aprovou: "Liberar modo faixa") — PRÉ-REGISTRO: modo faixa da mesa cirúrgica (só demo)
+- **Quando:** a regra principal (checagem PASSA + evento de Velez num local) não dá lado. Vale para todos os mercados da mesa (ouro incluído).
+- **Compra na faixa:** preço até 0,6 ATR (15 min) acima do suporte da checagem; sinal de alta nas últimas velas (martelo ou engolfo de alta no 5 min ou 15 min, OU pavio inferior recente no 5 min); força compradora/vendedora ≥ 0,67; resistência acima. **Venda:** espelho na resistência (estrela cadente ou engolfo de baixa, ou pavio superior; força ≤ 1,5).
+- **Stop/alvo (Risco, igual à mesa):** stop 0,25 ATR além do nível (mínimo 0,12% forex/ouro, 0,5% cripto, 0,6% memecoins); alvo = nível oposto; veta se o espaço até o nível oposto for < 1,5× o stop.
+- **Medida:** placar separado ("faixa") pelo Juiz, nas operações da conta demo, a partir de 30/11 21:30. **Critério:** depois de 40 operações, mantém se resultado líquido > 0 e acerto × (ganho médio/perda média) > 1; senão, desliga.
+- **Previsão registrada:** acerto 45–55%, resultado perto de zero depois das taxas; melhor no ouro/forex (faixas mais limpas) que em memecoins.
