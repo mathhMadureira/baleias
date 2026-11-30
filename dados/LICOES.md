@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 04:57 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 05:00 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 59.3% das moedas subindo em 24 h, 65.3% em 4 h · BTC 24 h 1.75%, 4 h 0.44%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 12.2%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': -0.1} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 12.4%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 0.2} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** AERO OCO invertido (alta, CONFIRMOU) · FF bandeira de baixa (baixa, CONFIRMOU) · HYPE OCO invertido (alta, CONFIRMOU) · QNT topo duplo (baixa, CONFIRMOU) · ARB fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · CRV fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · FF topo duplo (baixa, formado)
 - 📰 30/11 04:44 UTC · Cointelegraph: Buda says hacker accessed 190K customers’ data by guessing a password
