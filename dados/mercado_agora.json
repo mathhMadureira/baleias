@@ -1,21 +1,21 @@
 {
- "t": 1796051297,
- "hora_utc": "2026-11-30 15:08 UTC",
+ "t": 1796051489,
+ "hora_utc": "2026-11-30 15:11 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 122,
-  "subindo_pct": 57.4,
+  "moedas": 123,
+  "subindo_pct": 57.7,
   "mediana_pct": 0.14
  },
  "mercado_4h": {
-  "moedas": 122,
-  "subindo_pct": 16.4,
+  "moedas": 123,
+  "subindo_pct": 17.1,
   "mediana_pct": -1.6
  },
  "mercado_24h": {
-  "moedas": 122,
-  "subindo_pct": 34.4,
-  "mediana_pct": -1.03
+  "moedas": 123,
+  "subindo_pct": 35.0,
+  "mediana_pct": -1.02
  },
  "btc": {
   "1h": -0.12,
@@ -175,8 +175,14 @@
   -0.21
  ],
  "contexto": {
-  "t": 1796051298,
+  "t": 1796051490,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1796051291,
+    "hora_utc": "30/11 15:08",
+    "titulo": "Crypto powers daily payments across Latin America, frequently without users knowing"
+   },
    {
     "fonte": "Cointelegraph",
     "t": 1796046964,
@@ -260,12 +266,6 @@
     "t": 1796034596,
     "hora_utc": "30/11 10:29",
     "titulo": "What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1796033997,
-    "hora_utc": "30/11 10:19",
-    "titulo": "Worst November since 2018: Three things to know in Bitcoin this week"
    }
   ],
   "medo_ganancia": {
@@ -274,7 +274,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.7,
+   "media_top20_anual_pct": 6.9,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
@@ -358,20 +358,6 @@
     "sentido": "alta",
     "confirmado": false,
     "nivel": 1681.43
-   },
-   {
-    "moeda": "FET",
-    "padrao": "topo duplo",
-    "sentido": "baixa",
-    "confirmado": false,
-    "nivel": 0.1201
-   },
-   {
-    "moeda": "FET",
-    "padrao": "OCO invertido",
-    "sentido": "alta",
-    "confirmado": false,
-    "nivel": 0.1263
    },
    {
     "moeda": "GTC",
@@ -838,12 +824,12 @@
   "z_contra_lab": -0.1,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4969,
-    "n": 23305
+    "acerto": 0.4971,
+    "n": 23356
    },
    "segue_maioria_24h": {
-    "acerto": 0.4907,
-    "n": 29573
+    "acerto": 0.4921,
+    "n": 29479
    }
   },
   "referencia_ganha": [],
