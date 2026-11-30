@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 19:52 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 19:55 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 28.2% das moedas subindo em 24 h, 45.2% em 4 h · BTC 24 h -3.74%, 4 h -1.29%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.6%/ano · {'BTC': 0.6, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.8%/ano · {'BTC': 1.4, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 7.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** KAITO fundo duplo (alta, CONFIRMOU) · 2Z topo duplo (baixa, formado) · AERO topo duplo (baixa, formado) · AXS topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · CHIP fundo duplo (alta, formado) · DODO topo duplo (baixa, formado) · ETH fundo duplo (alta, formado) · FET topo duplo (baixa, formado) · JST topo duplo (baixa, formado)
 - 📰 30/11 19:36 UTC · Decrypt: This AI System Automatically Finds Ways to Beat Nation-State Internet Censorship
