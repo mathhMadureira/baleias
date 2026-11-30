@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 20:14 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 20:17 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 25.6% das moedas subindo em 24 h, 47.2% em 4 h · BTC 24 h -3.9%, 4 h -1.34%.
+- **Amplitude:** 26.2% das moedas subindo em 24 h, 24.6% em 4 h · BTC 24 h -3.8%, 4 h -1.92%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.5%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 7.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** ACE estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · AERO topo duplo (baixa, formado) · AXS topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · CHIP fundo duplo (alta, formado) · DODO topo duplo (baixa, formado) · ETH fundo duplo (alta, formado) · JST topo duplo (baixa, formado) · KAITO fundo duplo (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado)
+- **Padrões gráficos em 1 h:** ACE estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · SOPH ombro-cabeça-ombro (baixa, CONFIRMOU) · AXS topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · CHIP fundo duplo (alta, formado) · DODO topo duplo (baixa, formado) · ETH fundo duplo (alta, formado) · JST topo duplo (baixa, formado) · KAITO fundo duplo (alta, formado) · LINK triângulo descendente (baixa, formado)
 - 📰 30/11 19:36 UTC · Decrypt: This AI System Automatically Finds Ways to Beat Nation-State Internet Censorship
 - 📰 30/11 19:26 UTC · Cointelegraph: XRP Ledger’s tokenized fund market posts 10x annual growth, led by credit funds
 - 📰 30/11 19:09 UTC · CoinDesk: AI shopping agents reached half of Black Friday merchants but handled under 1% of orders
@@ -89,12 +89,12 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 ## 🧠 O que os cérebros aprenderam (sinapses promovidas e podadas)
 
 **v3:**
-- ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, vortice_invertido, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, tres_corvos. Rede neural corrigida.
+- ❌ Errou (sobe). Peso reduzido de: rede_neural, vortice_invertido, tres_corvos. Rede neural corrigida.
   (v3: 7 sinapses votando, 28 em observação, 4 podadas)
 **v2:**
 - 😴 Sono: reencenei 2400 episódios guardados e renormalizei os pesos das sinapses.
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 75111 apostas conferidas ao vivo, acerto 54.0%; prevê 124 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 75145 apostas conferidas ao vivo, acerto 54.0%; prevê 125 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
