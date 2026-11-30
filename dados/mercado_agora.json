@@ -1,21 +1,21 @@
 {
- "t": 1796079126,
- "hora_utc": "2026-11-30 22:52 UTC",
+ "t": 1796079322,
+ "hora_utc": "2026-11-30 22:55 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 127,
-  "subindo_pct": 77.2,
-  "mediana_pct": 0.7
+  "moedas": 128,
+  "subindo_pct": 77.3,
+  "mediana_pct": 0.71
  },
  "mercado_4h": {
-  "moedas": 127,
-  "subindo_pct": 77.2,
-  "mediana_pct": 1.2
+  "moedas": 128,
+  "subindo_pct": 77.3,
+  "mediana_pct": 1.22
  },
  "mercado_24h": {
-  "moedas": 127,
-  "subindo_pct": 76.4,
-  "mediana_pct": 2.41
+  "moedas": 128,
+  "subindo_pct": 76.6,
+  "mediana_pct": 2.4
  },
  "btc": {
   "1h": 0.18,
@@ -172,11 +172,17 @@
   -0.32,
   0.36,
   1.19,
-  0.2
+  0.28
  ],
  "contexto": {
-  "t": 1796079126,
+  "t": 1796079323,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1796079055,
+    "hora_utc": "30/11 22:50",
+    "titulo": "Here’s what happened in crypto today"
+   },
    {
     "fonte": "Decrypt",
     "t": 1796078763,
@@ -260,12 +266,6 @@
     "t": 1796060762,
     "hora_utc": "30/11 17:46",
     "titulo": "Tom Lee’s Bitmine Adds $12.5M in Ethereum, Citing Fears Encryption May Be Cracked"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1796058752,
-    "hora_utc": "30/11 17:12",
-    "titulo": "Bitcoin misses tech rally as Anthropic reclaims $100"
    }
   ],
   "medo_ganancia": {
@@ -274,7 +274,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 9.9,
+   "media_top20_anual_pct": 10.1,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
@@ -464,9 +464,9 @@
  },
  "v4": {
   "vela": "10:30 UTC",
-  "apostas": 128,
+  "apostas": 129,
   "compras": 43,
-  "vendas": 85,
+  "vendas": 86,
   "mais_confiantes_venda": [
    {
     "moeda": "JUV",
@@ -803,12 +803,12 @@
   "z_contra_lab": 0.56,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4985,
-    "n": 24213
+    "acerto": 0.4981,
+    "n": 24384
    },
    "segue_maioria_24h": {
-    "acerto": 0.4937,
-    "n": 30105
+    "acerto": 0.4942,
+    "n": 30076
    }
   },
   "referencia_ganha": [],
