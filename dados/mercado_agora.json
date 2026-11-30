@@ -1,6 +1,6 @@
 {
- "t": 1796052241,
- "hora_utc": "2026-11-30 15:24 UTC",
+ "t": 1796052428,
+ "hora_utc": "2026-11-30 15:27 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 124,
@@ -172,11 +172,17 @@
   0.39,
   -0.74,
   -0.12,
-  -0.27
+  -0.58
  ],
  "contexto": {
-  "t": 1796052242,
+  "t": 1796052429,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1796052316,
+    "hora_utc": "30/11 15:25",
+    "titulo": "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1796051291,
@@ -260,12 +266,6 @@
     "t": 1796037399,
     "hora_utc": "30/11 11:16",
     "titulo": "YZi Labs invested more in robotics than crypto in 2025 and 2026"
-   },
-   {
-    "fonte": "Decrypt",
-    "t": 1796034596,
-    "hora_utc": "30/11 10:29",
-    "titulo": "What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge"
    }
   ],
   "medo_ganancia": {
@@ -274,7 +274,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.5,
+   "media_top20_anual_pct": 6.0,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
