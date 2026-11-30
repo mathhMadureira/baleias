@@ -76,3 +76,37 @@ sem checar `res.ok`, e resposta antiga do gráfico podendo sobrescrever o ativo 
 | Agentes de IA (Operador, Radar, Risco, Juiz) | um executor e supervisor (LangChain 6–7); credencial mínima (LangChain 9) | o motor não acorda mais esses agentes com a mesa ligada; a chave da corretora já não tem permissão de transferência |
 
 **Fora desta rodada, e por quê:** robô diário em papel (H79) e julgamento da H79 — pausados pelo "pare tudo" e sem crédito na conta DeepSeek; pump.fun (Memes) — pausado, carteira sem saldo; Tesouro e Engenheiro — rotinas pausadas pelo "pare tudo", sem decisão de dinheiro; fluxos da nuvem no GitHub — desligados. Nenhum deles opera hoje; voltam a ser revistos quando o dono religar.
+
+### O que foi lido por inteiro e o que foi só varrido (30/11/2026, 3ª passada)
+**Lidos por inteiro (texto corrido, sem os blocos de código):** *Learning LangChain* caps. 6, 7 e 10; *ML for High-Risk Applications* caps. 3 e 12;
+*Analytical Skills* cap. 6; *Data Science from Scratch* cap. 7; *Generative AI Services with FastAPI* cap. 6.
+
+**Só varridos** (títulos de seção + todas as frases de recomendação de cada capítulo, em `/tmp/livros_notas/`): *Learning LangChain* caps. 1–5, 8, 9, 11;
+*ML High-Risk* caps. 1, 2, 4–11 (o cap. 5, segurança, e o cap. 8, depuração de XGBoost, ficaram só varridos); *Analytical Skills* caps. 1–5, 7, 8;
+*Data Science from Scratch* todos menos o 7; *FastAPI* caps. 1–5 e 7–12; *The AI Organization* inteiro; e os 4 livros sem aplicação (celular, Swift,
+AutoML e Google Cloud).
+
+**O que a leitura integral mudou nesta passada:**
+- *ML High-Risk* cap. 3 ("dados duplicados", erros não independentes): a sombra (H97) contava o mesmo ativo em janelas de 60 min sobrepostas; agora só
+  conta casos independentes (emenda registrada antes de qualquer caso rotulado).
+- *ML High-Risk* caps. 3 e 12 (enumerar incidentes previsíveis, plano de resposta, botão de desligar, limites manuais): `docs/INCIDENTES_MESA.md`; e o
+  veto de **mercado parado** (sem negócio há 10 min), um incidente previsível que não tinha controle.
+- *ML High-Risk* cap. 12 (desconfiar de resultado publicado por quem vende; limitar dependências): o servidor de fluxo de ordens foi clonado, não
+  instalado; promessas de vídeos (Grok Bot "39×") entram como hipótese a medir.
+- *Analytical Skills* cap. 6 (decisão ex-ante × "first-best" ex-post): o oráculo entra na sombra só como teto de referência.
+- *FastAPI* cap. 6: o servidor sugere o intervalo de reconexão (`retry`) do painel.
+- *LangChain* caps. 6–7 (arquitetura de agentes: fluxo customizado com partes determinísticas; reflexão ancorada em informação externa): a mesa já é
+  esse desenho — Radar→Analista→Risco→Operador em código, e o Risco é a crítica ancorada na checagem ao vivo. Nada a mudar.
+- *Data Science* cap. 7 (poder do teste, p-hacking): o critério da H97 já foi fixado antes; com ≥ 200 casos independentes o teste t é razoável.
+
+### Áreas e agentes do projeto: revisado ou fora, e por quê
+| área / agente | situação |
+|---|---|
+| Mesa cirúrgica (Radar, Analista, Risco, Operador, Vigia, Juiz) | revisada: sombra, ataque aleatório, mercado parado, executor único, plano de incidentes |
+| Painel | revisado: SSE com retry, correções do REA, segurança conferida |
+| Wealth Operator (corretor pessoal) | revisado: carteira no papel contra BOVA11 e CDI |
+| Agentes de IA Operador, Radar, Risco, Juiz, Engenheiro, Tesouro | fora: rotinas pausadas desde o "pare tudo" e substituídos na operação pela mesa em código; revisar quando o dono religar |
+| Memes / pump.fun | fora: pausado e carteira sem saldo |
+| Robô diário em papel (H79) e julgamento da H79 | fora: pausados e a conta DeepSeek sem crédito |
+| Fluxos da nuvem (GitHub Actions) | fora: desligados desde o "pare tudo" |
+| Laboratório (`lab/`) | já segue o método dos livros (pré-registro, metades, custo); sem mudança |

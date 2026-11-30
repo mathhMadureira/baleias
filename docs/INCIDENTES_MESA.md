@@ -9,7 +9,7 @@ geral vai para "parado"; posições abertas seguem com stop e alvo **na corretor
 | incidente previsível | controle que existe | onde | o que fazer |
 |---|---|---|---|
 | Sequência de perdas | StoplossGuard (3 stops em 6 h → 4 h sem entrar), MaxDrawdown (15% em 48 h → 12 h) | `wealth/protecoes.py`, Risco | esperar a trava; revisar a regra na sombra (H97) |
-| Posição sem stop na corretora | o motor repõe o stop; se a corretora recusar, fecha a posição | `operar/motor.py` (conciliar) | conferir o log do baleias-motor |
+| Posição sem stop na corretora | o motor repõe o stop; se a corretora recusar, fecha a posição | `operar/corretora.py` (conciliar) | conferir o log do baleias-motor |
 | Máquina dorme / VirtualBox pausa | stop e alvo ficam na corretora, não na máquina | motor | nada; ao voltar, o motor concilia e avisa "a máquina dormiu" |
 | Corretora fora do ar ou devolvendo lixo | leitura falha = sem entrada; dado quebrado = veto (ataque aleatório testado) | Analista, Risco | nada; a mesa volta sozinha |
 | Mercado parado (forex no fim de semana) | sem negócio há 10 min = veto "mercado parado" | Risco + `fluxo.py` | nada |
