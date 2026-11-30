@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 10:30 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 10:33 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,21 +64,21 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 69.8% das moedas subindo em 24 h, 25.9% em 4 h · BTC 24 h 1.53%, 4 h -0.87%.
+- **Amplitude:** 69.8% das moedas subindo em 24 h, 40.5% em 4 h · BTC 24 h 2.03%, 4 h -0.75%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 2.3%/ano · {'BTC': -4.7, 'ETH': 11.0, 'SOL': -2.2} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 2.2%/ano · {'BTC': -4.2, 'ETH': 11.0, 'SOL': -2.6} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 15.0% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** ONE topo duplo (baixa, CONFIRMOU) · SKY estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · APT ombro-cabeça-ombro (baixa, formado) · APT OCO invertido (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO topo duplo (baixa, formado) · CELO fundo duplo (alta, formado)
+- **Padrões gráficos em 1 h:** ONE topo duplo (baixa, CONFIRMOU) · SKY estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · APT ombro-cabeça-ombro (baixa, formado) · APT OCO invertido (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado) · DOGE OCO invertido (alta, formado)
+- 📰 30/11 10:29 UTC · Decrypt: What Happened to WLFI? Trump-Backed Token Halves in Weekend Plunge
+- 📰 30/11 10:19 UTC · Cointelegraph: Worst November since 2018: Three things to know in Bitcoin this week
 - 📰 30/11 09:59 UTC · CoinDesk: U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead
 - 📰 30/11 09:56 UTC · Cointelegraph: French Senate advances 2027 budget with higher proposed crypto fines
 - 📰 30/11 09:09 UTC · Cointelegraph: Bitcoin ETFs near $6B in outflows before November’s final session
 - 📰 30/11 06:00 UTC · Cointelegraph: Here’s what happened in crypto today
-- 📰 30/11 05:13 UTC · CoinDesk: Ripple's lending system wins enough votes to bring interest payments to XRP Ledger
-- 📰 30/11 04:44 UTC · Cointelegraph: Buda says hacker accessed 190K customers’ data by guessing a password
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
-- ⚠️ **Rotina parada:** sem decisão há 134.1 h.
+- ⚠️ **Rotina parada:** sem decisão há 134.2 h.
 - 24/11 20:22 UTC · **fora do mercado** · Universo NAO lido: universo.py estourou 175-180 s duas vezes sem saida (DNS da maquina instavel: falhas intermitentes de resolucao de nomes). Retrato 20:09 UTC:
 - 24/11 03:19 UTC · **DOGE venda, TRUMP venda** · Universo 128 moedas (vela do v4 03:00 UTC); virada para queda: 6,2% de 129 moedas sobem em 1 h (mediana -0,99%), 51,9% em 4 h, 69,0% em 24 h; BTC 1h -1,66%, 4h 
 - 23/11 23:38 UTC · **SENT compra** · Universo 124 moedas (vela do v4 23:30 UTC); regime alta: 85,6% subindo em 1 h (mediana +0,69%), 71,0% em 24 h, 16,9% em 4 h; BTC 1h +0,54%. v4 com confianca: 0 
@@ -97,12 +97,12 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, vortice_invertido, tres_corvos. Rede neural corrigida.
   (v3: 7 sinapses votando, 28 em observação, 4 podadas)
 **v2:**
-- 😴 Sono: reencenei 2304 episódios guardados e renormalizei os pesos das sinapses.
 - 😴 Sono: reencenei 2400 episódios guardados e renormalizei os pesos das sinapses.
 - 😴 Sono: reencenei 2496 episódios guardados e renormalizei os pesos das sinapses.
 - ⏸ Revivi 31 velas em sequência desde a última vez (pausa ou intervalo da nuvem).
 - 😴 Sono: reencenei 2592 episódios guardados e renormalizei os pesos das sinapses.
 - 😴 Sono: reencenei 2688 episódios guardados e renormalizei os pesos das sinapses.
+- 😴 Sono: reencenei 2784 episódios guardados e renormalizei os pesos das sinapses.
   (v2: 7 sinapses votando, 17 em observação, 1 podadas)
 **v1:**
 - ❌ Errou (sobe). Peso reduzido de: rede_neural, vortice_invertido, tres_corvos. Rede neural corrigida.
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - ❌ Errou (sobe). Peso reduzido de: rede_neural. Rede neural corrigida.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 73125 apostas conferidas ao vivo, acerto 54.1%; prevê 13 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 73193 apostas conferidas ao vivo, acerto 54.0%; prevê 115 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
