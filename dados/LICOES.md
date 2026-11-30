@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 08:55 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 08:58 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 71.6% das moedas subindo em 24 h, 28.4% em 4 h · BTC 24 h 1.25%, 4 h -1.32%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 2.5%/ano · {'BTC': -16.4, 'ETH': 11.0, 'SOL': 8.7} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 2.5%/ano · {'BTC': -16.0, 'ETH': 11.0, 'SOL': 8.1} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 17.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** HAEDAL bandeira de baixa (baixa, CONFIRMOU) · OPG estrutura de baixa (topos e fundos descendentes) (baixa, CONFIRMOU) · AERO OCO invertido (alta, formado) · ARB fundo duplo (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · DOT fundo duplo (alta, formado) · ETH fundo duplo (alta, formado)
 - 📰 30/11 06:00 UTC · Cointelegraph: Here’s what happened in crypto today
