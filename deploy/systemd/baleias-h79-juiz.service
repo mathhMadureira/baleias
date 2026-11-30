@@ -1,0 +1,8 @@
+[Unit]
+Description=Baleias: juiz da H79 (recalcula das velas diárias e aplica o critério pré-registrado) e avisa no canal
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/servidor-de-producao/baleias
+ExecStart=/bin/sh -c 'timeout 600 .venv-ml/bin/python -m lab.h79_papel > /tmp/h79_juiz.txt 2>&1; /usr/bin/python3 -I /home/servidor-de-producao/OpenBot/Shared/baleias/canal.py falar baleias todos info "JUIZ H79: $(tail -c 600 /tmp/h79_juiz.txt)"'

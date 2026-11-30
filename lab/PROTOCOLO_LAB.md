@@ -2036,3 +2036,11 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **O quê:** refazer só os dois candidatos vivos — **H86** (estrela da tarde, venda, contra a tendência, 1 h) e **H91** (Lei 4, venda, 1 h, stop de estrutura G2) — com as mesmas moedas, regras e custo, e calcular o t sobre a **média de cada dia** (UTC), e também sobre a média de cada hora.
 - **Critério:** o candidato continua candidato se o t por dia for ≥ 2 e a média por dia > 0 nas duas metades; senão, deixa de ser candidato (não se ajusta nada).
 - **Previsão registrada:** os dois caem para t < 2 por dia (amostras de ~40 dias, sinais concentrados em poucos dias de queda).
+
+### Resultado da H98 (30/11/2026, `lab/h98_independencia.py`): os dois candidatos CAEM
+| candidato | por sinal (como antes) | por hora | por dia (critério) |
+|---|---|---|---|
+| H86 estrela da tarde, venda, contra, 1 h | n 115, +0,60%, t 2,10, metades +1,21 / −0,00 | n 89, +0,19%, t 0,63 | n 30, +0,74%, t **1,69** |
+| H91 Lei 4, venda, 1 h, G2 | n 302, +0,53%, t 2,61 | n 189, −0,02%, t −0,06 | n 33, +0,57%, t **1,47** |
+- Com os erros agrupados por dia, nenhum chega a t ≥ 2: **deixam de ser candidatos** (previsão confirmada). O "t por sinal" contava várias moedas no mesmo movimento do mercado como provas independentes. (Velas de hoje: a janela da H86 andou ~3 dias; o t por sinal foi recalculado nos mesmos dados.)
+- **Regra nova do laboratório (vale daqui em diante):** todo teste com várias moedas informa também o t por dia; o critério de passar usa o t por dia.

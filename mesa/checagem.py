@@ -161,7 +161,7 @@ def checar(m, saida=None):
                  f"{abs(cont)} {'máximas' if cont >= 0 else 'mínimas'} seguidas" + (" (3–5: hora de realizar, não de entrar)" if abs(cont) >= 3 else "")
                  + f" | {r['longe_mma20_atr']:+.1f} ATR da MMA20")
         if r["lei4"]:
-            L.append(f"Velez v2 {tf}: Lei 4 ({r['lei4']})" + (" — CANDIDATO H91 (único que passou: venda 1 h, stop ≥ 1 ATR, alvo 2R; confirmar fora da amostra)"
+            L.append(f"Velez v2 {tf}: Lei 4 ({r['lei4']})" + (" — passou na H91 por sinal, mas CAIU na H98 (t por dia 1,47): não é gatilho"
                      if tf == "1h" and r["lei4"] == "venda" else " — medido e PERDE neste tempo/lado (H91); não use como gatilho"))
     est1h = vz.get("1h", (None,))[0] if "1h" in vz else None
     veredito = {}

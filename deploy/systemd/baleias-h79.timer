@@ -1,0 +1,10 @@
+[Unit]
+Description=Baleias: robô H79 uma vez por dia às 00:10 UTC (vela diária fechada); repete ao ligar se perdeu o horário
+
+[Timer]
+OnCalendar=*-*-* 00:10:00 UTC
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

@@ -11,6 +11,7 @@ import pandas as pd
 from lab import livro151 as L
 
 INICIO = pd.Timestamp("2026-11-25", tz="UTC")
+FIM = pd.Timestamp("2027-02-22", tz="UTC")          # fim do período pré-registrado (juiz em 23/02/2027)
 SAIDA = Path(__file__).resolve().parent.parent / "dados" / "lab" / "h79_papel.json"
 
 
@@ -33,13 +34,17 @@ def main():
     W = pd.DataFrame({m: 0.5 * L.sinal_ma(np.log(P[m]), 5, 60) for m in ("BTC", "ETH")})
     x = L.carteira(W, R, F)
     bh = L.carteira(pd.DataFrame(0.5, index=P.index, columns=["BTC", "ETH"]), R, F)
-    x, bh = x[x.index >= INICIO], bh[bh.index >= INICIO]
+    x, bh = x[(x.index >= INICIO) & (x.index <= FIM)], bh[(bh.index >= INICIO) & (bh.index <= FIM)]
     meio = x.index[len(x) // 2] if len(x) else None
     out = {"dias": len(x), "de": str(x.index[0].date()) if len(x) else None, "ate": str(x.index[-1].date()) if len(x) else None,
            "media_dia_%": float(x.mean() * 100) if len(x) else None, "acumulado_%": float(((1 + x).prod() - 1) * 100) if len(x) else None,
            "sharpe": L.sharpe(x), "sharpe_comprar_segurar": L.sharpe(bh), "queda_max": L.queda(x) if len(x) else None,
            "metades_%": [float(x[x.index < meio].mean() * 100), float(x[x.index >= meio].mean() * 100)] if len(x) > 3 else None,
            "posicao_agora": W.iloc[-1].to_dict() if len(W) else None}
+    if len(x) > 3:                                    # juiz pré-registrado (H79): (a) média > 0, (b) Sharpe > comprar e segurar, (c) média > 0 nas duas metades
+        a, b, c = out["media_dia_%"] > 0, (out["sharpe"] or -9) > (out["sharpe_comprar_segurar"] or 9), all(m > 0 for m in out["metades_%"])
+        out["juiz"] = {"media_positiva": a, "sharpe_maior_que_segurar": b, "metades_positivas": c, "aprovada": a and b and c,
+                       "periodo_completo": bool(len(x) and x.index[-1] >= FIM - pd.Timedelta(days=1))}
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(json.dumps(out, ensure_ascii=False))

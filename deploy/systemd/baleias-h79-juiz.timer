@@ -1,0 +1,9 @@
+[Unit]
+Description=Baleias: juiz da H79 em 23/02/2027 09:00 (Belém); repete ao ligar se perdeu o horário
+
+[Timer]
+OnCalendar=2027-02-23 12:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
