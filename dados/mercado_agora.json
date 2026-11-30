@@ -1,6 +1,6 @@
 {
- "t": 1796042385,
- "hora_utc": "2026-11-30 12:39 UTC",
+ "t": 1796042575,
+ "hora_utc": "2026-11-30 12:42 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 119,
@@ -172,11 +172,17 @@
   -0.48,
   0.72,
   -0.53,
-  0.03
+  0.06
  ],
  "contexto": {
-  "t": 1796042386,
+  "t": 1796042576,
   "noticias": [
+   {
+    "fonte": "Decrypt",
+    "t": 1796042546,
+    "hora_utc": "30/11 12:42",
+    "titulo": "Coinbase CEO Says Bitcoin Has 'Probably' Bottomed as It Heads for Worst Month Since 2022"
+   },
    {
     "fonte": "CoinDesk",
     "t": 1796042267,
@@ -260,12 +266,6 @@
     "t": 1796013894,
     "hora_utc": "30/11 04:44",
     "titulo": "Buda says hacker accessed 190K customers’ data by guessing a password"
-   },
-   {
-    "fonte": "CoinDesk",
-    "t": 1796012123,
-    "hora_utc": "30/11 04:15",
-    "titulo": "Bitcoin drops to $59,000 as AI rebound lifts Asian stocks"
    }
   ],
   "medo_ganancia": {
@@ -274,11 +274,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.2,
+   "media_top20_anual_pct": 6.4,
    "principais_anual_pct": {
-    "BTC": 2.1,
+    "BTC": 3.6,
     "ETH": 11.0,
-    "SOL": -0.4
+    "SOL": -0.1
    },
    "leitura": "neutro"
   },
