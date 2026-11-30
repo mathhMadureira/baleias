@@ -134,9 +134,31 @@ def analisar(chk, base):
         cont = v2.get("maximas_seguidas", 0) if l == "compra" else v2.get("minimas_seguidas", 0)
         if ev and v2.get("local") and v2.get("estado") != "largo" and cont < 3:
             lado, d["evento"] = l, ev[0]
+    d["modo"] = "principal" if lado else None
+    if not lado:                                                 # H95: modo faixa — compra no suporte / vende na resistência com vela a favor
+        lado, sinal = faixa(d)
+        if lado:
+            d["modo"], d["evento"] = "faixa", sinal
     d["lado"] = lado
     d["barreiras"] = {k: v[:2] for k, v in ver.items()}
     return d
+
+
+def faixa(d):
+    """H95 (pré-registrada): preço até 0,6 ATR do suporte (resistência) + vela de alta (baixa) recente + força não contra."""
+    px, a = d.get("preco"), d.get("atr15")
+    if not px or not a:
+        return None, None
+    rev, pv, fc = d.get("rev") or [], d.get("pavios") or [], float(d.get("forca") or 1)
+    if d.get("sup") and d.get("res") and 0 <= px - d["sup"] <= 0.6 * a and fc >= 0.67:
+        alta = [n for n, s in rev if s == "compra"] + (["pavio inferior"] if "inferior" in pv else [])
+        if alta:
+            return "compra", f"faixa: {alta[0]} no suporte {d['sup']:g}"
+    if d.get("sup") and d.get("res") and 0 <= d["res"] - px <= 0.6 * a and fc <= 1.5:
+        baixa = [n for n, s in rev if s == "venda"] + (["pavio superior"] if "superior" in pv else [])
+        if baixa:
+            return "venda", f"faixa: {baixa[0]} na resistência {d['res']:g}"
+    return None, None
 
 
 # ---------------------------------------------------------------- 🛡️ Risco
@@ -175,11 +197,11 @@ def risco(d, abertas, protecoes):
 def executar(d, plano, agora):
     """Grava a ordem para o motor da corretora (mesmo formato do ordem_bingx.py); o motor executa em até 30 s e põe stop e alvo."""
     m = d["moeda"] + "USDT"
-    tese = (f"{d['evento']} ({d['lado']}) no 15m, {', '.join((d.get('v2') or {}).get('15m', {}).get('local', []))}; checagem PASSA; "
+    tese = (f"[{d.get('modo')}] {d['evento']} ({d['lado']}) no 15m, {', '.join((d.get('v2') or {}).get('15m', {}).get('local', []))}; "
             f"suporte {d.get('sup')} / resistência {d.get('res')}; força {d['forca']:.2f}×; livro {d['livro']:.2f}×")
     o = {"id": uuid.uuid4().hex[:8], "t": agora, "tipo": "abrir", "moeda": m, "lado": d["lado"], "preco_ref": d["preco"], "stop_pct": plano["stop"],
          "alvo_pct": plano["alvo"], "prazo_min": 240, "movel_arma": None, "movel_guarda": 0.6, "risco_pct": RISCO, "teto": 0.003, "validade_min": 3,
-         "conf": "média", "por": "mesa", "tese": tese[:300], "avisos": [], "ciente": "", "cetico": False}
+         "conf": "faixa" if d.get("modo") == "faixa" else "média", "por": "mesa", "tese": tese[:300], "avisos": [], "ciente": "", "cetico": False}
     import fcntl
     with open(ORDENS.with_suffix(".lock"), "w") as t:
         fcntl.flock(t, fcntl.LOCK_EX)
@@ -229,7 +251,7 @@ def placar(fechadas, desde):
     for f in fechadas:
         if float(f.get("entrada_t") or 0) < desde or f.get("por") != "mesa":
             continue
-        seg = segmento(f["moeda"][:-4]) or "outros"
+        seg = (segmento(f["moeda"][:-4]) or "outros") + (" · faixa" if f.get("conf") == "faixa" else "")
         s = out.setdefault(seg, {"n": 0, "ganhas": 0, "resultado": 0.0})
         r = float(f.get("resultado_usd") or 0)
         s["n"] += 1
@@ -343,7 +365,7 @@ def main():
                 resumo = (f"{c['nome']} {d['preco']:g}: " + (f"{d['lado'].upper()} com {d['evento']}" if d["lado"] else "sem entrada") +
                           f" | estado {v2.get('estado', '?')}, força {d['forca']:.2f}×, livro {d['livro']:.2f}×")
                 st["analises"][c["base"]] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"], "var24h": c["var24h"],
-                                             "lado": d["lado"], "evento": d.get("evento"), "estado": v2.get("estado"), "local": v2.get("local"),
+                                             "lado": d["lado"], "evento": d.get("evento"), "modo": d.get("modo"), "estado": v2.get("estado"), "local": v2.get("local"),
                                              "forca": round(d["forca"], 2), "livro": round(d["livro"], 2), "sup": d.get("sup"), "res": d.get("res"),
                                              "barreiras": d["barreiras"], "atr15": d.get("atr15")}
                 papel("analista", resumo)

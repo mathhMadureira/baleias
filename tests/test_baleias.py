@@ -3491,3 +3491,12 @@ class MesaCirurgica(unittest.TestCase):
         self.assertIn("pouco espaço", M.risco(d2, {}, {"pode_operar": True})[1])
         self.assertIn("já há posição", M.risco(d, {"BTCUSDT": {}}, {"pode_operar": True})[1])
         self.assertIn("proteção", M.risco(d, {}, {"pode_operar": False, "travas": [{"motivo": "3 stops em 6 h"}]})[1])
+
+    def test_modo_faixa(self):
+        """H95: compra no suporte com vela de alta; venda na resistência com vela de baixa; nada no meio."""
+        M = self._m()
+        base = {"atr15": 6.0, "sup": 3630.0, "res": 3642.0, "forca": 1.0, "pavios": [None, None, None], "rev": []}
+        self.assertEqual(M.faixa({**base, "preco": 3632.0, "rev": [("martelo", "compra")]})[0], "compra")
+        self.assertEqual(M.faixa({**base, "preco": 3640.0, "pavios": ["superior"]})[0], "venda")
+        self.assertIsNone(M.faixa({**base, "preco": 3636.0, "rev": [("martelo", "compra")]})[0])          # meio da faixa
+        self.assertIsNone(M.faixa({**base, "preco": 3632.0, "rev": [("martelo", "compra")], "forca": 0.5})[0])  # força contra

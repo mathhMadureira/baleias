@@ -202,7 +202,7 @@ def checar(m, saida=None):
         veredito[lado] = b
         L.append(f"{lado.upper()}: " + ("PASSA" if not b else "BARRADA — " + "; ".join(b)))
     checar.ultimo = {"moeda": m, "preco": c, "atr15": a, "sup": sup[0] if sup else None, "sup_toques": sup[1] if sup else 0,  # 30/11: mesa cirúrgica
-                     "res": res[0] if res else None, "res_toques": res[1] if res else 0, "forca": fc / max(fv, 1), "livro": lb / max(la, 1),
+                     "res": res[0] if res else None, "res_toques": res[1] if res else 0, "forca": fc / max(fv, 1), "livro": lb / max(la, 1), "pavios": pv, "rev": rv5 + rv15,
                      "v2": vz2, "veredito": veredito}
     if saida is not None:                               # 30/11: a mesa lê vários ativos em paralelo (sem disputar checar.ultimo)
         saida.update(checar.ultimo)
