@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 14:01 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 14:04 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,15 +66,15 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 35.8% das moedas subindo em 24 h, 32.5% em 4 h · BTC 24 h -0.85%, 4 h -0.17%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -1.1%/ano · {'BTC': 10.4, 'ETH': 11.0, 'SOL': 1.1} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -3.7%/ano · {'BTC': 11.0, 'ETH': 8.0, 'SOL': -3.5} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 12.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** KAITO estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · 1000CAT OCO invertido (alta, formado) · BERA fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO fundo duplo (alta, formado) · ESP topo duplo (baixa, formado) · ETH topo duplo (baixa, formado) · ETH fundo duplo (alta, formado)
+- 📰 30/11 13:56 UTC · Cointelegraph: Core Scientific secures $1.125B loan for AI data center expansion
 - 📰 30/11 13:37 UTC · Decrypt: Strategy Buys $71.5M in Bitcoin as It Faces Removal From MSCI Stock Indexes
 - 📰 30/11 13:21 UTC · Cointelegraph: Strategy buys 1,195 Bitcoin ahead of MSCI index removal
 - 📰 30/11 13:11 UTC · CoinDesk: Binance's emergency fund is out of bitcoin, months after buying 15,000 BTC
 - 📰 30/11 13:07 UTC · Cointelegraph: Binance add trading in over 1,000 Hong Kong-listed stocks and ETFs
 - 📰 30/11 13:05 UTC · Decrypt: Morning Minute: AI Encryption Panic—Real or FUD?
-- 📰 30/11 12:42 UTC · Decrypt: Coinbase CEO Says Bitcoin Has 'Probably' Bottomed as It Heads for Worst Month Since 2022
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
