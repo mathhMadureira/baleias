@@ -142,7 +142,23 @@ def analisar(chk, base):
     d["lado"] = lado
     d["barreiras"] = {k: v[:2] for k, v in ver.items()}
     d["votos"] = votos(d, ver, v2)
+    try:                                                         # H96: fluxo de ordens (clone do order-flow-mcp) — voto só informativo
+        flx = _fluxo().ler(base)
+        fv = _fluxo().voto(flx, d["votos"]["lado"])
+        d["fluxo"] = {k: flx.get(k) for k in ("compra_pct", "delta", "cvd", "z_volume", "livro", "absorcao", "empilhados", "divergencia", "perfil", "oi", "financiamento")}
+        d["votos"]["itens"].append({"nome": "Fluxo", "ok": bool(fv["ok"]), "motivo": fv["motivo"], "informativo": True})
+    except Exception as ex:
+        d["votos"]["itens"].append({"nome": "Fluxo", "ok": False, "motivo": f"sem dados ({type(ex).__name__})", "informativo": True})
     return d
+
+
+_FLX = {}
+
+
+def _fluxo():
+    if "m" not in _FLX:
+        _FLX["m"] = _mod("fluxo_m", SHARED / "fluxo.py")
+    return _FLX["m"]
 
 
 CATEGORIAS = [("Estrutura", ("SUPORTE", "RESISTÊNCIA")), ("Velas", ("pavio", "reversão", "repique")), ("Força", ("força",)),

@@ -3500,3 +3500,44 @@ class MesaCirurgica(unittest.TestCase):
         self.assertEqual(M.faixa({**base, "preco": 3640.0, "pavios": ["superior"]})[0], "venda")
         self.assertIsNone(M.faixa({**base, "preco": 3636.0, "rev": [("martelo", "compra")]})[0])          # meio da faixa
         self.assertIsNone(M.faixa({**base, "preco": 3632.0, "rev": [("martelo", "compra")], "forca": 0.5})[0])  # força contra
+
+
+class FluxoOrdens(unittest.TestCase):
+    """30/11 (H96): clone das análises do order-flow-mcp — mesmos resultados das regras originais em casos simples."""
+
+    def _f(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("fluxo_t", pathlib.Path(__file__).parent.parent / "mesa" / "fluxo.py")
+        F = _iu.module_from_spec(spec); spec.loader.exec_module(F)
+        return F
+
+    def test_regras(self):
+        F = self._f()
+        self.assertEqual(F.tick_auto(58900), 100)           # getAutoTickSize: 58,9 → 5,89 > 5 → 100
+        self.assertEqual(F.tick_auto(3635), 5)
+        n = [{"t": 1000 * i, "preco": 100 + 0.1 * (i % 3), "qtd": 1.0, "lado": "compra"} for i in range(9)]
+        n += [{"t": 1000 * i, "preco": 100 + 0.1 * (i % 3), "qtd": 0.2, "lado": "venda"} for i in range(3)]
+        v = F.pegada(sorted(n, key=lambda x: x["t"]), 0.1)
+        self.assertEqual(len(v), 1)
+        self.assertEqual(F.empilhados(v[0])[0]["lado"], "compra")                  # 3 níveis com compra ≥ 3× venda
+        self.assertAlmostEqual(v[0]["delta"], 9 - 0.6)
+        self.assertEqual(F.regime_oi(0.001, 0.002), "compras novas")
+        self.assertEqual(F.regime_oi(-0.001, -0.002), "comprados saindo")
+        self.assertEqual(F.regime_oi(0.0001, 0.01), "neutro")
+        p = F.perfil(v)
+        self.assertIn(p["poc"], v[0]["niveis"])
+        self.assertAlmostEqual(F.obi({"bids": [["99", "3"]], "asks": [["101", "1"]]})["obi"], 0.5)
+        d = F.divergencia([{"close": 1, "delta": 5, "t": 0}, {"close": 2, "delta": 1, "t": 1}])
+        self.assertEqual(d[0]["tipo"], "preço sobe, delta cai")
+
+    def test_absorcao(self):
+        F = self._f()
+        negs = []
+        for w in range(8):                                   # 7 janelas normais de 10 s, a 8ª com venda pesada que não rompe 100
+            for k in range(5):
+                negs.append({"t": w * 10000 + k * 100, "preco": 100.0 + (0.1 if k % 2 else 0), "qtd": 1.0, "lado": "compra" if k % 2 else "venda"})
+        for k in range(10):
+            negs.append({"t": 70000 + 2000 + k * 10, "preco": 100.0, "qtd": 3.0, "lado": "venda"})
+        negs.append({"t": 90000, "preco": 100.0, "qtd": 0.1, "lado": "compra"})   # abre a janela seguinte e fecha a 8ª
+        a = F.absorcao(sorted(negs, key=lambda x: x["t"]), 0.1)
+        self.assertTrue(any(x["lado"] == "compra" and abs(x["preco"] - 100.0) < 1e-9 for x in a), a)

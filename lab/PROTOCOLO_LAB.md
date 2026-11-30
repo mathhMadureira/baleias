@@ -2013,3 +2013,9 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **Stop/alvo (Risco, igual à mesa):** stop 0,25 ATR além do nível (mínimo 0,12% forex/ouro, 0,5% cripto, 0,6% memecoins); alvo = nível oposto; veta se o espaço até o nível oposto for < 1,5× o stop.
 - **Medida:** placar separado ("faixa") pelo Juiz, nas operações da conta demo, a partir de 30/11 21:30. **Critério:** depois de 40 operações, mantém se resultado líquido > 0 e acerto × (ganho médio/perda média) > 1; senão, desliga.
 - **Previsão registrada:** acerto 45–55%, resultado perto de zero depois das taxas; melhor no ouro/forex (faixas mais limpas) que em memecoins.
+
+## H96 (30/11/2026) — Fluxo de ordens clonado do order-flow-mcp (só leitura, depois medir) — PRÉ-REGISTRO
+- **O quê:** `mesa/fluxo.py` reescreve em Python (sem instalar nada; código lido e analisado com o REA) as análises do order-flow-mcp (zadescoxp, commit 559c370, Apache-2.0): pegada por nível (footprint), CVD, desequilíbrio 3× e empilhado de 3 níveis, divergência de delta, perfil de volume (POC e área de valor de 70%), desequilíbrio do livro, absorção (janelas de 10 s, aquecimento 6, ≥ média e ≥ 50% do lado, folga 1 tick) e regime de contratos em aberto (preço 0,05%, OI 0,1%). Única adaptação: tick = preço ÷ 10000 (a BingX dá ~3 min de negócios; o original usa ÷ 1000 na sessão inteira).
+- **Uso agora:** 6º voto ("Fluxo") no painel do Analista, **só informativo**: não muda nenhuma entrada da mesa.
+- **Medida:** o Juiz guarda o voto de fluxo de cada entrada da mesa. Depois de 40 operações fechadas, comparar o resultado das entradas com fluxo a favor × contra. **Critério para virar filtro:** diferença de resultado médio ≥ 0,15% por operação a favor do "fluxo a favor" e as duas metades no mesmo sentido.
+- **Previsão registrada:** a diferença existe mas é pequena (< 0,15%); no ouro o fluxo da BingX é fino (pouca quantidade por negócio) e diz pouco.
