@@ -25,3 +25,18 @@ Plano de incidentes: `docs/INCIDENTES_MESA.md`. Desligar a mesa: `python3 -I /ho
 | baleias (monitor de carteiras da Hyperliquid) | só leitura, sistema antigo; nada na mesa o consome |
 | Nuvem: cerebro, radar, testnet, robo-diario, retreino | robôs no papel e na testnet são outros executores; o radar foi substituído pelo Radar da mesa; o v4 agora roda local (baleias-v4); o retreino muda o modelo e só volta com pré-registro (o v4 é julgado fixo, H99) |
 | Rotinas de IA (Operador, Radar, Risco, Juiz, Engenheiro, Tesouro, Memes, Wealth) | pausadas: o dono não quer rotinas de relógio; os perfis foram atualizados para "não executa" e o trabalho de cada um é sob pedido |
+
+## Habilidades dos agentes (revisadas em 30/11/2026)
+Todas reescritas para o desenho atual: só a mesa cirúrgica executa, os agentes de IA trabalham sob pedido, sem rotina de relógio.
+| Habilidade | Papel agora |
+|---|---|
+| Equipe Baleias (coletiva) | um executor; fonte única `mesa_estado.json`, sombra, livro-razão; mudança só com pré-registro e t por dia |
+| Chefe | liga e desliga a mesa a pedido do dono; código, testes, inventário |
+| Radar | estudo, hipótese pré-registrada e medida |
+| Risco | auditoria contra o plano de incidentes e ataque aleatório |
+| Operador | revisa as decisões da mesa; não executa |
+| Juiz | julga a sombra (H97), hipóteses e livro-razão pelo critério escrito antes |
+| Engenheiro | serviços, agendamentos, saúde, cópia, testes, segredos |
+| Memes | análise e golpe; não compra nem vende |
+| Tesouro | ganhos grátis, sob pedido, nunca conecta carteira |
+| Publicar propostas de caça | aposentada |
