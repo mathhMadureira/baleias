@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 19:14 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 19:17 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,11 +64,11 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 26.2% das moedas subindo em 24 h, 55.6% em 4 h · BTC 24 h -3.87%, 4 h -1.37%.
+- **Amplitude:** 27.0% das moedas subindo em 24 h, 60.3% em 4 h · BTC 24 h -3.77%, 4 h -0.93%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.8%/ano · {'BTC': 1.4, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.1%/ano · {'BTC': 0.4, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 7.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** KAITO fundo duplo (alta, CONFIRMOU) · NEAR estrutura de alta (topos e fundos ascendentes) (alta, CONFIRMOU) · 2Z topo duplo (baixa, formado) · AERO topo duplo (baixa, formado) · AXS topo duplo (baixa, formado) · CHIP fundo duplo (alta, formado) · DODO topo duplo (baixa, formado) · ETH fundo duplo (alta, formado) · FET topo duplo (baixa, formado) · JST topo duplo (baixa, formado)
+- **Padrões gráficos em 1 h:** KAITO fundo duplo (alta, CONFIRMOU) · 2Z topo duplo (baixa, formado) · AERO topo duplo (baixa, formado) · AXS topo duplo (baixa, formado) · CHIP fundo duplo (alta, formado) · DODO topo duplo (baixa, formado) · ETH fundo duplo (alta, formado) · FET topo duplo (baixa, formado) · JST topo duplo (baixa, formado) · LINK triângulo descendente (baixa, formado)
 - 📰 30/11 19:09 UTC · CoinDesk: AI shopping agents reached half of Black Friday merchants but handled under 1% of orders
 - 📰 30/11 18:48 UTC · Decrypt: SpaceX-Tesla Merger Is Getting Closer—And With It, a $1.8 Billion Bitcoin Pile
 - 📰 30/11 17:46 UTC · Decrypt: Tom Lee’s Bitmine Adds $12.5M in Ethereum, Citing Fears Encryption May Be Cracked
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 74951 apostas conferidas ao vivo, acerto 54.1%; prevê 125 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 75006 apostas conferidas ao vivo, acerto 54.1%; prevê 125 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
