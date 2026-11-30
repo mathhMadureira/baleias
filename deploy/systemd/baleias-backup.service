@@ -1,0 +1,6 @@
+[Unit]
+Description=Baleias: cópia diária do estado da mesa (sombra, livro-razão, carteiras, canal, protocolo) — guarda 14 dias
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'mkdir -p /home/servidor-de-producao/backups/baleias && tar --exclude="__pycache__" --exclude="*.lock" -czf /home/servidor-de-producao/backups/baleias/estado_$(date +%%Y%%m%%d).tar.gz -C /home/servidor-de-producao/OpenBot/Shared baleias/equipe baleias/wealth baleias/operar/corretoras baleias/pump/estado.json baleias/FOCO.json -C /home/servidor-de-producao/baleias dados/robo_ma_5x60.json dados/lab lab/PROTOCOLO_LAB.md && find /home/servidor-de-producao/backups/baleias -name "estado_*.tar.gz" -mtime +14 -delete'

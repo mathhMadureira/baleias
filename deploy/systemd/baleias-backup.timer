@@ -1,0 +1,9 @@
+[Unit]
+Description=Baleias: cópia diária do estado às 03:30 (Belém); repete ao ligar se perdeu o horário
+
+[Timer]
+OnCalendar=*-*-* 06:30:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

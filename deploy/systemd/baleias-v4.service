@@ -1,0 +1,13 @@
+[Unit]
+Description=Baleias: cérebro v4 local (modelo fixo LightGBM) — previsões a cada vela de 15 min para o voto informativo da mesa (H99), sem IA e sem ordem
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/servidor-de-producao/baleias
+ExecStart=/home/servidor-de-producao/baleias/.venv-ml/bin/python -u -m mesa.cirurgia.v4_local
+Restart=always
+RestartSec=30
+Nice=10
+
+[Install]
+WantedBy=default.target

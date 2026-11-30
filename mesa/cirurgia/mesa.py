@@ -151,6 +151,15 @@ def analisar(chk, base):
         d["votos"]["itens"].append({"nome": "Fluxo", "ok": bool(fv["ok"]), "motivo": fv["motivo"], "informativo": True})
     except Exception as ex:
         d["votos"]["itens"].append({"nome": "Fluxo", "ok": False, "motivo": f"sem dados ({type(ex).__name__})", "informativo": True})
+    v4 = (_json(EQUIPE / "v4_previsoes.json", {}) or {})               # H99: cérebro v4 (modelo fixo, 53,7% ao vivo) — voto só informativo
+    pv = (v4.get("previsoes") or {}).get(base.replace("1000", ""))
+    if pv and time.time() - float(v4.get("t") or 0) < 2400:
+        p, lado_v = pv["p_sobe"], d["votos"]["lado"]
+        d["v4_p"] = p
+        favor = (p >= 0.53 and lado_v == "compra") or (p <= 0.47 and lado_v == "venda")
+        contra = (p >= 0.53 and lado_v == "venda") or (p <= 0.47 and lado_v == "compra")
+        d["votos"]["itens"].append({"nome": "v4", "ok": favor, "informativo": True,
+                                    "motivo": f"p de subir {p:.3f} " + ("a favor" if favor else "contra" if contra else "(neutro, entre 0,47 e 0,53)")})
     return d
 
 
@@ -426,6 +435,7 @@ def main():
                                        "stop": (v.get("stop") or {}).get("preco"), "alvo": (v.get("alvo") or {}).get("preco"),
                                        "resultado": v.get("resultado_aberto"), "preco": v.get("preco_corretora")} for k, v in abertas.items()]}
         st["placar"] = placar(fechadas, st["inicio"])
+        st["saude"] = _json(EQUIPE / "saude.json", {}) or {}            # vigia de saúde (timer baleias-vigia, sem IA)
         eq, curva = float(conta.get("capital_inicial") or 10), []
         for f in sorted((f for f in fechadas if float(f.get("saida_t") or 0) >= st["inicio"]), key=lambda f: f["saida_t"]):
             eq += float(f.get("resultado_usd") or 0)
@@ -495,7 +505,7 @@ def main():
                     try:
                         sombra.registrar({"t": time.time(), "base": c["base"], "seg": c["seg"], "preco": d["preco"], "atr15": d.get("atr15"),
                                           "var24h": c["var24h"], "lado": d["lado"], "modo": d.get("modo"), "estado": v2.get("estado"),
-                                          "votos": vt.get("passaram"), "fluxo_ok": fl.get("ok") if fl and "sem dados" not in str(fl.get("motivo")) else None})
+                                          "votos": vt.get("passaram"), "v4_p": d.get("v4_p"), "fluxo_ok": fl.get("ok") if fl and "sem dados" not in str(fl.get("motivo")) else None})
                     except OSError:
                         pass
                 acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])

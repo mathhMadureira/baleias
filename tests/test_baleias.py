@@ -3613,3 +3613,12 @@ class AtaqueAleatorio(unittest.TestCase):
             self.assertTrue(_m.isfinite(M.patrimonio(e, px)))
             M.sair(e, px, 1e9)
             self.assertTrue(_m.isfinite(e["caixa"]))
+
+
+class VigiaSaude(unittest.TestCase):
+    """30/11: o vigia de saúde da mesa grava o resultado e nunca acorda agente de IA."""
+
+    def test_sem_acordar(self):
+        texto = (pathlib.Path(__file__).parent.parent / "mesa" / "vigia_saude.py").read_text()
+        self.assertNotIn("acordar(", texto)
+        self.assertIn("saude.json", texto)

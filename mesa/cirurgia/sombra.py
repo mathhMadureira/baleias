@@ -129,7 +129,9 @@ def relatorio(casos=None):
     seg = {}
     for chave, f in (("mercado", lambda c: c.get("seg")), ("modo", lambda c: c.get("modo")),
                      ("fluxo", lambda c: {True: "fluxo a favor", False: "fluxo contra"}.get(c.get("fluxo_ok"), "fluxo neutro")),
-                     ("votos", lambda c: f"{c.get('votos')} de 5")):
+                     ("votos", lambda c: f"{c.get('votos')} de 5"),
+                     ("v4", lambda c: "sem v4" if c.get("v4_p") is None else ("v4 a favor" if (c["v4_p"] >= 0.53) == (c.get("lado") == "compra") and not 0.47 < c["v4_p"] < 0.53
+                                                                         else "v4 neutro" if 0.47 < c["v4_p"] < 0.53 else "v4 contra"))):
         g = {}
         for c in com:
             g.setdefault(str(f(c)), []).append(r(c, c["lado"]))

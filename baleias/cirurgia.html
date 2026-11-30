@@ -44,6 +44,7 @@
 </style></head><body>
 <div id="cur"></div>
 <div class="wrap">
+ <div id="alerta" style="display:none;background:#3a1114;border:1px solid #ef4444;color:#fecaca;border-radius:10px;padding:8px 12px;font-weight:600"></div>
  <div class="top">
   <div class="card"><div class="hdr"><div class="brand">🐋 Mesa Baleias <span class="mu" style="font-weight:500">· demo BingX</span></div><div class="wk" id="wk"><i></i><span id="wkt">…</span></div></div>
    <div class="bal"><div><small>Patrimônio</small><div class="big num" id="bal">—</div><div class="sub num" id="sub">—</div></div></div></div>
@@ -100,7 +101,7 @@ async function ciclo(){if(window._sseVivo){setTimeout(ciclo,3000);return}
  try{const r=await fetch('/api/cirurgia',{cache:'no-store',signal:ac.signal});if(r.ok)aplicar(await r.json())}catch(e){}finally{clearTimeout(to)}setTimeout(ciclo,3000)}
 function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()=>{window._sseVivo=true};
  es.onmessage=ev=>{try{aplicar(JSON.parse(ev.data))}catch(e){}};es.onerror=()=>{window._sseVivo=false}}catch(e){window._sseVivo=false}}
-function desenhar(){sombra(D||{});const d=D;if(!d||d.erro)return;const c=d.carteira||{},cap=+c.capital||10,pat=+c.patrimonio||cap;
+function desenhar(){sombra(D||{});{const sa=(D||{}).saude||{},pr=sa.problemas||[],velho=sa.t&&Date.now()/1e3-sa.t>600;const al=$('alerta');const msgs=pr.concat(velho?['o vigia de saúde não roda há '+Math.round((Date.now()/1e3-sa.t)/60)+' min']:[]);al.style.display=msgs.length?'block':'none';al.textContent=msgs.length?'⚠ '+msgs.join(' · '):''}const d=D;if(!d||d.erro)return;const c=d.carteira||{},cap=+c.capital||10,pat=+c.patrimonio||cap;
  const vivo=d.ligada&&Date.now()/1e3-d.t<20;$('wk').className='wk '+(vivo?'on':'');$('wkt').textContent=(vivo?'Trabalhando ':d.ligada?'Sem sinal ':'Desligada ')+new Date().toLocaleTimeString('pt-BR');
  const [i,f]=pat.toFixed(2).split('.');$('bal').innerHTML=`$${i}<span class="c">.${f}</span>`;
  let n=0,g=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}
@@ -117,7 +118,7 @@ function desenhar(){sombra(D||{});const d=D;if(!d||d.erro)return;const c=d.carte
  const cd=d.candidato||{},vt=cd.votos||{};const lado=vt.decisao;$('bB').classList.toggle('dim',lado!=='compra');$('bS').classList.toggle('dim',lado!=='venda');
  const ab=c.abertas||[];$('pos').innerHTML=ab.map(p=>`<div data-b="${p.base}"><span><b>${esc(p.nome)}</b> <span class="${p.lado==='compra'?'up':'dn'}">${p.lado==='compra'?'C':'V'}</span></span><span class="num ${(p.resultado||0)>=0?'up':'dn'}">${usd(p.resultado)}</span></div>`).join('')||'<div class="mu">nenhuma</div>';
  const pa=ab.find(x=>x.base===sel);$('fs').textContent=pa?fx(pa.stop):'—';$('fa').textContent=pa?fx(pa.alvo):'—';
- const it=vt.itens||[],pct=vt.total?Math.round(100*vt.passaram/vt.total):0,ic={Estrutura:'📐',Velas:'🕯️',Força:'💪',Livro:'📚',Médias:'〰️',Fluxo:'🌊'};
+ const it=vt.itens||[],pct=vt.total?Math.round(100*vt.passaram/vt.total):0,ic={Estrutura:'📐',Velas:'🕯️',Força:'💪',Livro:'📚',Médias:'〰️',Fluxo:'🌊',v4:'🧠'};
  $('cand').innerHTML=`<div class="t"><div><b style="font-size:15px">${esc(cd.nome||'—')}</b><div class="mu" style="font-size:11px">candidato · ${hm(cd.t)} · ${esc(cd.evento||'sem evento')}</div></div><span class="mu" style="font-size:11px">${vt.passaram??'—'} de ${vt.total??5} a favor</span></div>
  <div class="vt"><ul>${it.map(v=>`<li><span>${ic[v.nome]||'•'}</span><span><b>${v.nome}</b>${v.informativo?' <span class="mu" style="font-size:10px">(informativo)</span>':''}<div class="r">${esc(v.motivo)}</div></span><span class="${v.ok?'ok':'no'}">${v.ok?'✓':'✗'}</span></li>`).join('')}</ul>
  <div class="gauge" style="--g:${pct}%"><span>${vt.passaram??0}/${vt.total??5}<small>${lado?(lado==='compra'?'aprovado · compra':'aprovado · venda'):'sem entrada'}</small></span></div></div>`;
