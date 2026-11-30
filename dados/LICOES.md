@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 13:36 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 13:39 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,19 +66,19 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 45.0% das moedas subindo em 24 h, 49.2% em 4 h · BTC 24 h -0.19%, 4 h 0.58%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.0%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 4.6} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.4%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 4.3} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 17.5% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** BERA fundo duplo (alta, CONFIRMOU) · ICP OCO invertido (alta, CONFIRMOU) · 1000CAT OCO invertido (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado) · ENSO fundo duplo (alta, formado) · ESP topo duplo (baixa, formado)
+- 📰 30/11 13:37 UTC · Decrypt: Strategy Buys $71.5M in Bitcoin as It Faces Removal From MCSI Stock Indexes
 - 📰 30/11 13:21 UTC · Cointelegraph: Strategy buys 1,195 Bitcoin ahead of MSCI index removal
 - 📰 30/11 13:11 UTC · CoinDesk: Binance's emergency fund is out of bitcoin, months after buying 15,000 BTC
 - 📰 30/11 13:07 UTC · Cointelegraph: Binance add trading in over 1,000 Hong Kong-listed stocks and ETFs
 - 📰 30/11 13:05 UTC · Decrypt: Morning Minute: AI Encryption Panic—Real or FUD?
 - 📰 30/11 12:42 UTC · Decrypt: Coinbase CEO Says Bitcoin Has 'Probably' Bottomed as It Heads for Worst Month Since 2022
-- 📰 30/11 12:37 UTC · CoinDesk: Strategy’s MSCI index exit may weigh on bitcoin’s price
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
-- ⚠️ **Rotina parada:** sem decisão há 137.2 h.
+- ⚠️ **Rotina parada:** sem decisão há 137.3 h.
 - 24/11 20:22 UTC · **fora do mercado** · Universo NAO lido: universo.py estourou 175-180 s duas vezes sem saida (DNS da maquina instavel: falhas intermitentes de resolucao de nomes). Retrato 20:09 UTC:
 - 24/11 03:19 UTC · **DOGE venda, TRUMP venda** · Universo 128 moedas (vela do v4 03:00 UTC); virada para queda: 6,2% de 129 moedas sobem em 1 h (mediana -0,99%), 51,9% em 4 h, 69,0% em 24 h; BTC 1h -1,66%, 4h 
 - 23/11 23:38 UTC · **SENT compra** · Universo 124 moedas (vela do v4 23:30 UTC); regime alta: 85,6% subindo em 1 h (mediana +0,69%), 71,0% em 24 h, 16,9% em 4 h; BTC 1h +0,54%. v4 com confianca: 0 
