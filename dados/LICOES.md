@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 17:45 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 17:48 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,17 +64,17 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 36.8% das moedas subindo em 24 h, 30.4% em 4 h · BTC 24 h -1.5%, 4 h -1.18%.
+- **Amplitude:** 34.9% das moedas subindo em 24 h, 53.2% em 4 h · BTC 24 h -1.5%, 4 h -0.44%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.5%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 7.5% das moedas acima da MM50.
-- **Padrões gráficos em 1 h:** TRUMP fundo duplo (alta, CONFIRMOU) · TRUMP triângulo descendente (alta, CONFIRMOU) · 2Z topo duplo (baixa, formado) · DODO topo duplo (baixa, formado) · FET topo duplo (baixa, formado) · GTC topo duplo (baixa, formado) · JST topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QTUM topo duplo (baixa, formado) · TRUMP topo duplo (baixa, formado)
+- **Padrões gráficos em 1 h:** TRUMP fundo duplo (alta, CONFIRMOU) · TRUMP triângulo descendente (alta, CONFIRMOU) · 2Z topo duplo (baixa, formado) · AXS topo duplo (baixa, formado) · DODO topo duplo (baixa, formado) · FET topo duplo (baixa, formado) · GTC topo duplo (baixa, formado) · JST topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QTUM topo duplo (baixa, formado)
+- 📰 30/11 17:46 UTC · Decrypt: Tom Lee’s Bitmine Adds $12.5M in Ethereum, Citing Fears Encryption May Be Cracked
 - 📰 30/11 17:12 UTC · Cointelegraph: Bitcoin misses tech rally as Anthropic reclaims $100
 - 📰 30/11 17:11 UTC · Decrypt: House Democrats Plan Bill to Ban President, Lawmakers and Justices From Prediction Markets
 - 📰 30/11 17:02 UTC · CoinDesk: Quantum-resistant signatures for bitcoin wallets proposed by Localhost
 - 📰 30/11 16:50 UTC · CoinDesk: Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash
 - 📰 30/11 16:47 UTC · CoinDesk: Galaxy Digital leads $103 million deal to help unfreeze Sky's stUSDS lending pool
-- 📰 30/11 16:36 UTC · Decrypt: Anthropic’s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 74632 apostas conferidas ao vivo, acerto 54.1%; prevê 124 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 74672 apostas conferidas ao vivo, acerto 54.1%; prevê 125 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 
