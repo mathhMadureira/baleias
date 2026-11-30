@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 13:02 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 13:05 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,12 +66,12 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 66.4% das moedas subindo em 24 h, 41.8% em 4 h · BTC 24 h 1.1%, 4 h 0.09%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 6.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 3.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 7.4%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 2.4} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 20.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** BERA fundo duplo (alta, CONFIRMOU) · ICP OCO invertido (alta, CONFIRMOU) · 1000CAT OCO invertido (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado) · ENSO fundo duplo (alta, formado) · ESP topo duplo (baixa, formado)
 - 📰 30/11 12:42 UTC · Decrypt: Coinbase CEO Says Bitcoin Has 'Probably' Bottomed as It Heads for Worst Month Since 2022
 - 📰 30/11 12:37 UTC · CoinDesk: Strategy’s MSCI index exit may weigh on bitcoin’s price
-- 📰 30/11 12:10 UTC · CoinDesk: Live updates: Bitcoin holding near $59,000, eyeing almost a 25% loss during November
+- 📰 30/11 12:10 UTC · CoinDesk: Live updates: Bitcoin holding near $59,000, eyeing almost a 25% loss for November
 - 📰 30/11 12:02 UTC · Cointelegraph: WLFI crash puts World Liberty’s Dolomite borrowing under scrutiny
 - 📰 30/11 11:34 UTC · Decrypt: Lagging Governments Risk Becoming 'Part of the Threat' on Crypto Crime: RUSI
 - 📰 30/11 11:30 UTC · CoinDesk: Bitcoin on course to close worst month since June 2022
