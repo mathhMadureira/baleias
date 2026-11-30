@@ -1,6 +1,6 @@
 {
- "t": 1796008126,
- "hora_utc": "2026-11-30 03:08 UTC",
+ "t": 1796008323,
+ "hora_utc": "2026-11-30 03:12 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 120,
@@ -172,11 +172,17 @@
   0.29,
   -0.44,
   0.83,
-  0.07
+  0.1
  ],
  "contexto": {
-  "t": 1796008127,
+  "t": 1796008324,
   "noticias": [
+   {
+    "fonte": "Cointelegraph",
+    "t": 1796007646,
+    "hora_utc": "30/11 03:00",
+    "titulo": "SpaceX, Tesla merger could come as early as year-end: WSJ"
+   },
    {
     "fonte": "Cointelegraph",
     "t": 1795993847,
@@ -256,7 +262,7 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": -8.7,
+   "media_top20_anual_pct": -8.4,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,

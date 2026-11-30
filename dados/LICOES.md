@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 03:09 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 03:12 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,15 +66,15 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 61.7% das moedas subindo em 24 h, 79.2% em 4 h · BTC 24 h 1.8%, 4 h 1.72%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -8.7%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -8.4%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · CRV fundo duplo (alta, formado) · EIGEN topo duplo (baixa, formado) · ENA topo duplo (baixa, formado) · ENA fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · HYPE OCO invertido (alta, formado) · NEAR topo duplo (baixa, formado) · NEAR fundo duplo (alta, formado)
+- 📰 30/11 03:00 UTC · Cointelegraph: SpaceX, Tesla merger could come as early as year-end: WSJ
 - 📰 29/11 23:10 UTC · Cointelegraph: Anthropic lattice breakthrough report, K-shaped crypto recovery: Hodler’s Digest
 - 📰 29/11 22:37 UTC · CoinDesk: Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says
 - 📰 29/11 22:22 UTC · CoinDesk: Prediction market court moves will take some time: State of Crypto
 - 📰 29/11 18:27 UTC · CoinDesk: Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption
 - 📰 29/11 17:01 UTC · Decrypt: Bitcoin ETFs Shatter Monthly Outflow Record With $5.5 Billion Exit in November
-- 📰 29/11 16:01 UTC · Decrypt: What Is Qwen? A Guide to Alibaba’s AI Model Family
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
