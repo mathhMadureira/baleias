@@ -313,6 +313,14 @@ def main():
         livro.registrar = lambda *a, **k: None
     st = {"papeis": {p["id"]: {**p, "agora": "parada", "t": 0} for p in PAPEIS}, "feed": [], "analises": {}, "voltas": 0, "inicio": time.time()}
     analisados, ultimo_vigia, n_fech = {}, {}, None
+    ant = _json(ESTADO, {}) or {}                                # 30/11: reinício não apaga leituras, decisões e placar do painel
+    if not SECO and ant:
+        st["feed"] = (ant.get("feed") or [])[:80]
+        st["analises"] = {a["base"]: a for a in ant.get("analises") or [] if a.get("base")}
+        st["inicio"] = float(ant.get("inicio") or st["inicio"])
+        for p in ant.get("papeis") or []:
+            if p.get("id") in st["papeis"]:
+                st["papeis"][p["id"]].update({"agora": p.get("agora", ""), "t": p.get("t", 0)})
 
     def papel(pid, texto, agora=None):
         st["papeis"][pid].update({"agora": texto, "t": agora or time.time()})
@@ -321,16 +329,38 @@ def main():
         st["feed"].insert(0, {"t": time.time(), "papel": pid, "texto": texto, "tipo": tipo})
         del st["feed"][80:]
 
+    import threading
+    trava = threading.Lock()
+
     def salvar(ligada):
+        with trava:
+            try:
+                _salvar(ligada)
+            except RuntimeError:                                 # dicionário mudou no meio da gravação: a próxima (2 s) grava
+                pass
+
+    def _salvar(ligada):
         out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(st["analises"].values(), key=lambda x: (x.get("base") not in FIXOS, -x["t"]))[:30],
                "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)"}
         tmp = (ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO).with_suffix(".tmp")
         tmp.write_text(json.dumps(out, ensure_ascii=False))
         tmp.replace(ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO)
 
+    vivo = {"ligada": False}
+
+    def batimento():                                             # grava o estado a cada 2 s mesmo durante leituras longas
+        while True:
+            time.sleep(2)
+            try:
+                salvar(vivo["ligada"])
+            except Exception:
+                pass
+    threading.Thread(target=batimento, daemon=True).start()
+
     while True:
         agora = time.time()
         cmd = ler_cmd()
+        vivo["ligada"] = bool(cmd.get("ligada"))
         conta = _json(CONTA, {}) or {}
         abertas, fechadas = conta.get("abertas") or {}, conta.get("fechadas") or []
         st["carteira"] = {"patrimonio": conta.get("patrimonio"), "capital": conta.get("capital_inicial"), "caixa": conta.get("caixa"),
