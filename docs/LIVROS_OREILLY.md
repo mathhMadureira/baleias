@@ -62,3 +62,17 @@ capítulos que tocam os problemas atuais da mesa:
 
 **REA no painel:** `analyze_javascript_application` no JavaScript do painel achou 4 requisições e 5 temporizadores; conferidos à mão: sem tempo limite,
 sem checar `res.ok`, e resposta antiga do gráfico podendo sobrescrever o ativo novo. Os três foram corrigidos.
+
+### 30/11/2026 — passada completa nos 10 livros e aplicação fora da mesa
+- **Extração:** os 7 EPUB foram extraídos com o REA pela linha de comando (`npx rea-agents@6.8.0 extract-artifact`; as chamadas do REA pelo MCP recusaram o caminho e não foram usadas); os 3 PDF com `pdftotext`. Total: 991.702 palavras.
+- **Leitura:** passada completa, capítulo a capítulo, nos 10 livros (152 capítulos): títulos de seção e todas as frases de recomendação de cada capítulo, em notas por livro; leitura integral dos capítulos que tocam o projeto (LangChain cap. 10; ML High-Risk cap. 3; trechos de Analytical Skills cap. 6, Data Science cap. 7, FastAPI cap. 6).
+- **Sem aplicação no projeto (confirmado capítulo a capítulo):** *AI and ML for On-Device Development* (Android/iOS, TF Lite), *Practical AI with Swift* (visão, áudio, gestos em Apple), *Low-Code AI* (AutoML no Google), *Practical AI on Google Cloud* (serviços pagos do Google).
+
+| área | lição (livro, cap.) | o que mudou |
+|---|---|---|
+| Risco da mesa, sombra, fluxo, proteções | "comece por ataques aleatórios" (ML High-Risk 3 e 8) | 5.000 entradas quebradas: o Risco aprovava plano com alvo infinito ou `nan`; sombra e voto de fluxo caíam com dado faltando. Corrigido; teste permanente `AtaqueAleatorio` |
+| Corretor pessoal (Wealth) | comparar sempre com referência simples (ML High-Risk 3); KPI medível sem atraso (Analytical Skills 2) | `carteira_papel.py ver` mostra BOVA11 e CDI no mesmo período e a diferença |
+| Painel | autenticação e segurança (FastAPI 8–9) | conferido: escuta só em 127.0.0.1 e na rede privada Tailscale (o celular do dono entra); a única escrita só aceita pedido da própria página |
+| Agentes de IA (Operador, Radar, Risco, Juiz) | um executor e supervisor (LangChain 6–7); credencial mínima (LangChain 9) | o motor não acorda mais esses agentes com a mesa ligada; a chave da corretora já não tem permissão de transferência |
+
+**Fora desta rodada, e por quê:** robô diário em papel (H79) e julgamento da H79 — pausados pelo "pare tudo" e sem crédito na conta DeepSeek; pump.fun (Memes) — pausado, carteira sem saldo; Tesouro e Engenheiro — rotinas pausadas pelo "pare tudo", sem decisão de dinheiro; fluxos da nuvem no GitHub — desligados. Nenhum deles opera hoje; voltam a ser revistos quando o dono religar.
