@@ -1,6 +1,6 @@
 {
- "t": 1796044280,
- "hora_utc": "2026-11-30 13:11 UTC",
+ "t": 1796044467,
+ "hora_utc": "2026-11-30 13:14 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 123,
@@ -172,11 +172,23 @@
   0.72,
   -0.53,
   0.39,
-  0.01
+  0.08
  ],
  "contexto": {
-  "t": 1796044281,
+  "t": 1796044468,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1796044294,
+    "hora_utc": "30/11 13:11",
+    "titulo": "Binance's emergency fund is out of bitcoin, months after buying 15,000 BTC"
+   },
+   {
+    "fonte": "Cointelegraph",
+    "t": 1796044030,
+    "hora_utc": "30/11 13:07",
+    "titulo": "Binance add trading in over 1,000 Hong Kong-listed stocks and ETFs"
+   },
    {
     "fonte": "Decrypt",
     "t": 1796043945,
@@ -254,18 +266,6 @@
     "t": 1796029796,
     "hora_utc": "30/11 09:09",
     "titulo": "Bitcoin ETFs near $6B in outflows before November’s final session"
-   },
-   {
-    "fonte": "Cointelegraph",
-    "t": 1796018400,
-    "hora_utc": "30/11 06:00",
-    "titulo": "Here’s what happened in crypto today"
-   },
-   {
-    "fonte": "CoinDesk",
-    "t": 1796015606,
-    "hora_utc": "30/11 05:13",
-    "titulo": "Ripple's lending system wins enough votes to bring interest payments to XRP Ledger"
    }
   ],
   "medo_ganancia": {
@@ -274,11 +274,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 6.2,
+   "media_top20_anual_pct": 6.8,
    "principais_anual_pct": {
     "BTC": 11.0,
     "ETH": 11.0,
-    "SOL": 2.7
+    "SOL": 4.3
    },
    "leitura": "neutro"
   },
