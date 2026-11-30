@@ -2044,3 +2044,10 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 | H91 Lei 4, venda, 1 h, G2 | n 302, +0,53%, t 2,61 | n 189, −0,02%, t −0,06 | n 33, +0,57%, t **1,47** |
 - Com os erros agrupados por dia, nenhum chega a t ≥ 2: **deixam de ser candidatos** (previsão confirmada). O "t por sinal" contava várias moedas no mesmo movimento do mercado como provas independentes. (Velas de hoje: a janela da H86 andou ~3 dias; o t por sinal foi recalculado nos mesmos dados.)
 - **Regra nova do laboratório (vale daqui em diante):** todo teste com várias moedas informa também o t por dia; o critério de passar usa o t por dia.
+
+## H99 (30/11/2026, dono: "inclua todas as áreas") — PRÉ-REGISTRO: o cérebro v4 como 7º voto da mesa (informativo)
+- **Por quê:** o v4 (LightGBM fixo, `lab/modelos/lgbm_v4.txt`, H30) é a única peça do projeto com vantagem medida AO VIVO: 53,7% de acerto de direção em 27.616 apostas (21–28/11), z 4,57 contra a moeda com erro por vela (`vigia_v4.json`). Os fluxos da nuvem que o rodavam estão desligados.
+- **O quê:** um serviço local em código (`baleias-v4`, sem IA) roda o MESMO `prever()` do `executor/cerebro_v4_nuvem.py` a cada vela de 15 min fechada, nas 33 moedas do treino (velas da Binance), e grava `equipe/v4_previsoes.json`. O Analista mostra o voto "v4" (a favor se p ≥ 0,53 para compra ou p ≤ 0,47 para venda; contra no oposto; neutro no meio) quando o ativo está nas 33. **Não muda nenhuma entrada.** A sombra grava o p do v4 em cada caso.
+- **Medida:** na sombra (casos independentes), resultado das entradas da mesa com v4 a favor × contra; e o acerto do v4 sozinho nos casos da sombra (lado do v4 × resultado).
+- **Critério para virar filtro:** ≥ 200 casos independentes com voto do v4; diferença a favor ≥ 0,15% por operação e t por dia ≥ 2, nas duas metades.
+- **Previsão registrada:** o v4 acerta a direção ~53% também aqui, mas a diferença no resultado das entradas fica abaixo de 0,15% (o custo e o stop comem a vantagem de 3 pontos de acerto).
