@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 05:11 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 05:14 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,19 +66,19 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 59.0% das moedas subindo em 24 h, 63.2% em 4 h · BTC 24 h 1.69%, 4 h 0.25%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 21.9%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 22.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 10.7} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 15.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** AERO OCO invertido (alta, formado) · ALGO ombro-cabeça-ombro (baixa, formado) · BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · HYPE OCO invertido (alta, formado) · NFP ombro-cabeça-ombro (baixa, formado) · OPG fundo duplo (alta, formado) · PEPE OCO invertido (alta, formado) · PLUME topo duplo (baixa, formado)
+- 📰 30/11 05:13 UTC · CoinDesk: Ripple's lending system wins enough votes to bring interest payments to XRP Ledger
 - 📰 30/11 04:44 UTC · Cointelegraph: Buda says hacker accessed 190K customers’ data by guessing a password
 - 📰 30/11 04:15 UTC · CoinDesk: Bitcoin climbs back above $60,000 as AI rebound lifts Asian stocks
 - 📰 30/11 03:00 UTC · Cointelegraph: SpaceX, Tesla merger could come as early as year-end: WSJ
 - 📰 29/11 23:10 UTC · Cointelegraph: Anthropic lattice breakthrough report, K-shaped crypto recovery: Hodler’s Digest
 - 📰 29/11 22:37 UTC · CoinDesk: Russia's crypto pivot shows sanctions work as evasion networks evolve, Latvia FIU says
-- 📰 29/11 22:22 UTC · CoinDesk: Prediction market court moves will take some time: State of Crypto
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
-- ⚠️ **Rotina parada:** sem decisão há 128.8 h.
+- ⚠️ **Rotina parada:** sem decisão há 128.9 h.
 - 24/11 20:22 UTC · **fora do mercado** · Universo NAO lido: universo.py estourou 175-180 s duas vezes sem saida (DNS da maquina instavel: falhas intermitentes de resolucao de nomes). Retrato 20:09 UTC:
 - 24/11 03:19 UTC · **DOGE venda, TRUMP venda** · Universo 128 moedas (vela do v4 03:00 UTC); virada para queda: 6,2% de 129 moedas sobem em 1 h (mediana -0,99%), 51,9% em 4 h, 69,0% em 24 h; BTC 1h -1,66%, 4h 
 - 23/11 23:38 UTC · **SENT compra** · Universo 124 moedas (vela do v4 23:30 UTC); regime alta: 85,6% subindo em 1 h (mediana +0,69%), 71,0% em 24 h, 16,9% em 4 h; BTC 1h +0,54%. v4 com confianca: 0 
