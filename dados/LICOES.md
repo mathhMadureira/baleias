@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 03:38 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 03:41 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,7 +66,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 59.3% das moedas subindo em 24 h, 79.7% em 4 h · BTC 24 h 1.61%, 4 h 1.61%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -4.1%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores -3.0%/ano · {'BTC': 11.0, 'ETH': 11.0, 'SOL': 11.0} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 10.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** BNB fundo duplo (alta, formado) · BTC fundo duplo (alta, formado) · CRV fundo duplo (alta, formado) · EIGEN topo duplo (baixa, formado) · ENA topo duplo (baixa, formado) · ENA fundo duplo (alta, formado) · ETH fundo duplo (alta, formado) · HYPE OCO invertido (alta, formado) · NEAR topo duplo (baixa, formado) · NEAR fundo duplo (alta, formado)
 - 📰 30/11 03:00 UTC · Cointelegraph: SpaceX, Tesla merger could come as early as year-end: WSJ
