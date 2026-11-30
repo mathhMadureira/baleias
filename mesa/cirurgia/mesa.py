@@ -361,6 +361,8 @@ def main():
         agora = time.time()
         cmd = ler_cmd()
         vivo["ligada"] = bool(cmd.get("ligada"))
+        if cmd.get("ligada") and cmd.get("t"):                   # placar conta desde que o DONO ligou, não desde o último reinício
+            st["inicio"] = float(cmd["t"])
         conta = _json(CONTA, {}) or {}
         abertas, fechadas = conta.get("abertas") or {}, conta.get("fechadas") or []
         st["carteira"] = {"patrimonio": conta.get("patrimonio"), "capital": conta.get("capital_inicial"), "caixa": conta.get("caixa"),
