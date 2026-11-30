@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 17:01 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 17:04 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -66,15 +66,15 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 - **Amplitude:** 32.0% das moedas subindo em 24 h, 22.4% em 4 h · BTC 24 h -1.94%, 4 h -1.12%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 4.8%/ano · {'BTC': 5.1, 'ETH': 11.0, 'SOL': 8.0} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.8%/ano · {'BTC': 7.3, 'ETH': 11.0, 'SOL': 9.5} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 5.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** TRUMP fundo duplo (alta, CONFIRMOU) · TRUMP triângulo descendente (alta, CONFIRMOU) · 2Z topo duplo (baixa, formado) · BERA fundo duplo (alta, formado) · FET topo duplo (baixa, formado) · GTC topo duplo (baixa, formado) · JST topo duplo (baixa, formado) · NFP ombro-cabeça-ombro (baixa, formado) · QTUM topo duplo (baixa, formado) · TRUMP topo duplo (baixa, formado)
+- 📰 30/11 17:02 UTC · CoinDesk: Quantum-resistant signatures for bitcoin wallets proposed by Localhost
 - 📰 30/11 16:50 UTC · CoinDesk: Trump-backed World Liberty owed $100 million to a pool where it held 54% of deposits
 - 📰 30/11 16:47 UTC · CoinDesk: Galaxy Digital leads $103 million deal to help unfreeze Sky's stUSDS lending pool
 - 📰 30/11 16:36 UTC · Decrypt: Anthropic’s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says
 - 📰 30/11 16:07 UTC · Decrypt: 'We're Entering Endgame': GTA 6 PC Ports Are Nearly Playable
 - 📰 30/11 15:53 UTC · CoinDesk: DATs are attracting activist investors. Here’s what shareholders can expect
-- 📰 30/11 15:25 UTC · CoinDesk: Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in
 
 ## 🤖 Decisões do Robô Claude (as últimas 6)
 
