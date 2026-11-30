@@ -1,6 +1,6 @@
 # 📓 Diário de lições dos agentes
 
-Atualizado em 30/11/2026 12:27 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
+Atualizado em 30/11/2026 12:30 UTC. Gerado a cada rodada da nuvem a partir do estado real dos robôs. Descreve; não muda regra (toda mudança passa pelo protocolo do laboratório).
 
 ## ⚓ Baleias (chefe da mesa) (agente OpenBot · v4 no universo inteiro)
 
@@ -64,12 +64,12 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 
 ## 🧭 Retrato do mercado (o que o Robô Claude lê antes de decidir)
 
-- **Amplitude:** 66.7% das moedas subindo em 24 h, 25.6% em 4 h · BTC 24 h 0.5%, 4 h -0.52%.
+- **Amplitude:** 65.8% das moedas subindo em 24 h, 25.6% em 4 h · BTC 24 h 0.5%, 4 h -0.52%.
 - **Medo e ganância:** 19 (Extreme Fear; ontem 11).
-- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.6%/ano · {'BTC': -6.1, 'ETH': 11.0, 'SOL': -1.2} · neutro.
+- **Funding dos perpétuos (Hyperliquid):** média das 20 maiores 5.8%/ano · {'BTC': -3.9, 'ETH': 11.0, 'SOL': -0.7} · neutro.
 - **Tendência diária do BTC:** tendência de baixa (preço abaixo das médias de 50 e 200 dias) (MM50 73420, MM200 71669); 20.0% das moedas acima da MM50.
 - **Padrões gráficos em 1 h:** 1000CAT OCO invertido (alta, formado) · BABY fundo duplo (alta, formado) · BNB fundo duplo (alta, formado) · BTC topo duplo (baixa, formado) · BTC fundo duplo (alta, formado) · CELO topo duplo (baixa, formado) · CELO fundo duplo (alta, formado) · DOGE topo duplo (baixa, formado) · DOGE OCO invertido (alta, formado) · ETH topo duplo (baixa, formado)
-- 📰 30/11 12:10 UTC · CoinDesk: Live updates: Tech futures rise premarket as bitcoin holds near $59,000
+- 📰 30/11 12:10 UTC · CoinDesk: Live updates: Bitcoin holding near $59,000, with stocks set to open higher
 - 📰 30/11 12:02 UTC · Cointelegraph: WLFI crash puts World Liberty’s Dolomite borrowing under scrutiny
 - 📰 30/11 11:34 UTC · Decrypt: Lagging Governments Risk Becoming 'Part of the Threat' on Crypto Crime: RUSI
 - 📰 30/11 11:30 UTC · CoinDesk: Bitcoin set for November drop as stocks rebound, options traders turn to puts
@@ -113,7 +113,7 @@ Carteira **US$ 7.04** · 74 operações fechadas · 0 abertas
 - 🛑 Teto de perda do dia (US$ -103.10): sem apostas até 00:00 UTC.
   (v1: 7 sinapses votando, 17 em observação, 1 podadas)
 
-**v4 (o cérebro de todos):** 73638 apostas conferidas ao vivo, acerto 54.0%; prevê 116 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
+**v4 (o cérebro de todos):** 73641 apostas conferidas ao vivo, acerto 54.0%; prevê 4 moedas por vela. Retreino semanal automático com juiz (H41): só troca o modelo se acertar mais nos últimos 30 dias.
 
 ## 🔬 Últimos vereditos do laboratório
 

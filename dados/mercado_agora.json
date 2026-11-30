@@ -1,11 +1,11 @@
 {
- "t": 1796041633,
- "hora_utc": "2026-11-30 12:27 UTC",
+ "t": 1796041818,
+ "hora_utc": "2026-11-30 12:30 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
   "moedas": 117,
   "subindo_pct": 17.9,
-  "mediana_pct": -0.6
+  "mediana_pct": -0.62
  },
  "mercado_4h": {
   "moedas": 117,
@@ -14,7 +14,7 @@
  },
  "mercado_24h": {
   "moedas": 117,
-  "subindo_pct": 66.7,
+  "subindo_pct": 65.8,
   "mediana_pct": 0.87
  },
  "btc": {
@@ -81,9 +81,9 @@
   },
   {
    "moeda": "ONE",
-   "4h": -3.75,
-   "24h": -5.83,
-   "vol": 2.18
+   "4h": -3.77,
+   "24h": -5.66,
+   "vol": 2.09
   }
  ],
  "maiores_altas_4h": [
@@ -142,10 +142,10 @@
    "vol": 1.99
   },
   {
-   "moeda": "LUNC",
-   "4h": 1.53,
-   "24h": 1.13,
-   "vol": 1.08
+   "moeda": "GTC",
+   "4h": 1.69,
+   "24h": 5.36,
+   "vol": 1.74
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,16 +172,16 @@
   -0.48,
   0.72,
   -0.53,
-  -0.02
+  0.09
  ],
  "contexto": {
-  "t": 1796041634,
+  "t": 1796041819,
   "noticias": [
    {
     "fonte": "CoinDesk",
     "t": 1796040644,
     "hora_utc": "30/11 12:10",
-    "titulo": "Live updates: Tech futures rise premarket as bitcoin holds near $59,000"
+    "titulo": "Live updates: Bitcoin holding near $59,000, with stocks set to open higher"
    },
    {
     "fonte": "Cointelegraph",
@@ -274,11 +274,11 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 5.6,
+   "media_top20_anual_pct": 5.8,
    "principais_anual_pct": {
-    "BTC": -6.1,
+    "BTC": -3.9,
     "ETH": 11.0,
-    "SOL": -1.2
+    "SOL": -0.7
    },
    "leitura": "neutro"
   },
@@ -527,9 +527,9 @@
  },
  "v4": {
   "vela": "21:00 UTC",
-  "apostas": 150,
-  "compras": 89,
-  "vendas": 61,
+  "apostas": 148,
+  "compras": 88,
+  "vendas": 60,
   "mais_confiantes_venda": [
    {
     "moeda": "AIGENSYN",
@@ -578,6 +578,10 @@
     "prob_subir": 0.637
    },
    {
+    "moeda": "ONE",
+    "prob_subir": 0.627
+   },
+   {
     "moeda": "ACE",
     "prob_subir": 0.622
    },
@@ -592,10 +596,6 @@
    {
     "moeda": "ENS",
     "prob_subir": 0.614
-   },
-   {
-    "moeda": "RWUSD",
-    "prob_subir": 0.61
    }
   ],
   "lembrete": "acerto do v4 ao vivo ≈ 54%; no perpétuo as apostas de 15 min não pagam o custo sozinhas (H30, H31, H36, H38, H40, H42)"
@@ -859,26 +859,26 @@
   "vereditos": []
  },
  "vigia_v4": {
-  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.3% em 29086 apostas (625 velas, 23/11 14:00–30/11 11:45 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
-  "acerto_ao_vivo": 0.5331,
+  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.3% em 29089 apostas (626 velas, 23/11 14:00–30/11 12:00 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
+  "acerto_ao_vivo": 0.5332,
   "acerto_lab": 0.5346,
   "veredito": "dentro do esperado pelo laboratório",
   "z_contra_lab": -0.18,
   "referencias": {
    "segue_24h_da_moeda": {
     "acerto": 0.4971,
-    "n": 22874
+    "n": 22877
    },
    "segue_maioria_24h": {
     "acerto": 0.4907,
-    "n": 28989
+    "n": 28992
    }
   },
   "referencia_ganha": [],
   "segmentos": {
    "confianca:0,05–0,08": {
     "acerto": 0.5406,
-    "n": 8530
+    "n": 8532
    },
    "confianca:0,08–0,12": {
     "acerto": 0.5658,
@@ -886,7 +886,7 @@
    },
    "confianca:<0,05": {
     "acerto": 0.5183,
-    "n": 16777
+    "n": 16778
    },
    "confianca:≥0,12": {
     "acerto": 0.6336,
@@ -902,7 +902,7 @@
    },
    "horario_utc:12–18 h": {
     "acerto": 0.5455,
-    "n": 7443
+    "n": 7446
    },
    "horario_utc:18–24 h": {
     "acerto": 0.5056,
@@ -910,11 +910,11 @@
    },
    "lado:compra": {
     "acerto": 0.5257,
-    "n": 12418
+    "n": 12420
    },
    "lado:venda": {
     "acerto": 0.5387,
-    "n": 16668
+    "n": 16669
    }
   }
  },
