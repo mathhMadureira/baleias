@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baleias · mesa de day trade</title>
+<style>
+:root{--f:#0b0f14;--c:#121821;--b:#1f2a37;--t:#e6edf3;--m:#8b98a5;--v:#2ea043;--r:#f85149;--a:#d29922;--z:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:14px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--b);flex-wrap:wrap}
+h1{font-size:18px;margin:0}.pill{padding:3px 10px;border-radius:99px;font-weight:600;font-size:12px}
+.on{background:#123d1c;color:#7ee787}.off{background:#3d1212;color:#ffa198}.k{color:var(--m);font-size:12px}
+.kpi{display:flex;gap:18px;margin-left:auto}.kpi b{font-size:16px}
+main{padding:12px 16px;display:grid;gap:12px}
+.time{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ag{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;position:relative;min-height:132px}
+.ag.vivo{border-color:#2ea04388;box-shadow:0 0 0 1px #2ea04333 inset}
+.av{font-size:30px;line-height:1}.nm{font-weight:700;font-size:15px;margin-top:4px}.fn{color:var(--m);font-size:12px}
+.ag .now{margin-top:8px;font-size:12.5px;color:#c9d1d9;word-break:break-word}
+.dot{position:absolute;top:12px;right:12px;width:9px;height:9px;border-radius:50%;background:#30363d}
+.vivo .dot{background:var(--v);animation:p 1.2s infinite}@keyframes p{50%{opacity:.35}}
+.seta{color:var(--m);text-align:center;font-size:12px;margin-top:-4px}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.box{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px 12px;min-height:120px}
+.tt{font-size:12px;color:var(--m);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:4px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}
+th{color:var(--m);font-weight:500}.c{color:var(--v)}.vd{color:var(--r)}.am{color:var(--a)}
+.feed{max-height:330px;overflow:auto}.it{padding:5px 0;border-bottom:1px solid var(--b);font-size:12.5px}.h{color:var(--m);margin-right:6px}
+.seg{font-size:11px;padding:1px 6px;border-radius:6px;background:#1f2a37;color:#c9d1d9}
+.vazio{color:var(--m);font-size:12.5px}
+@media(max-width:900px){.time{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.kpi{margin-left:0}}
+</style></head><body>
+<header><h1>🐋 Mesa de day trade</h1><span id="st" class="pill off">…</span><span class="k" id="conta"></span>
+<div class="kpi"><div><span class="k">patrimônio</span><br><b id="pat">—</b></div><div><span class="k">abertas</span><br><b id="nab">—</b></div>
+<div><span class="k">placar da mesa</span><br><b id="plc">—</b></div><div><span class="k">volta</span><br><b id="vol">—</b></div></div></header>
+<main>
+<div class="time" id="time"></div>
+<div class="seta">Radar → Analista → Risco → Operador → Vigia → Juiz · cada um só faz a sua parte · dados da BingX nesta volta</div>
+<div class="g2">
+ <div class="box"><div class="tt">Leituras do Analista (ao vivo) <span id="nan"></span></div><table><thead><tr><th>ativo</th><th>mercado</th><th>preço</th><th>24 h</th><th>leitura</th><th>o que barrou</th><th>há</th></tr></thead><tbody id="an"></tbody></table></div>
+ <div class="box"><div class="tt">Mesa ao vivo</div><div class="feed" id="fd"></div></div>
+</div>
+<div class="g2">
+ <div class="box"><div class="tt">Posições abertas (na corretora)</div><table><thead><tr><th>ativo</th><th>lado</th><th>entrada</th><th>agora</th><th>stop</th><th>alvo</th><th>resultado</th></tr></thead><tbody id="ps"></tbody></table></div>
+ <div class="box"><div class="tt">Placar por mercado (desde que ligou)</div><table><thead><tr><th>mercado</th><th>operações</th><th>ganhas</th><th>resultado</th></tr></thead><tbody id="pl"></tbody></table></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ha=t=>{if(!t)return'—';const s=Math.max(0,Date.now()/1000-t);return s<60?Math.round(s)+' s':s<3600?Math.round(s/60)+' min':Math.round(s/3600)+' h'};
+const hm=t=>new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const n=(v,d=4)=>v==null||isNaN(v)?'—':(+v).toFixed(d);const usd=v=>v==null?'—':(v<0?'−':'')+'$'+Math.abs(v).toFixed(4);
+const nomes={radar:'Radar',analista:'Analista',risco:'Risco',operador:'Operador',vigia:'Vigia',juiz:'Juiz'};
+async function ciclo(){try{const d=await (await fetch('/api/cirurgia',{cache:'no-store'})).json();desenhar(d)}catch(e){}setTimeout(ciclo,2000)}
+function desenhar(d){
+ if(d.erro){$('st').textContent='mesa sem dados: '+d.erro;return}
+ const vivo=Date.now()/1000-(d.t||0)<30;
+ $('st').className='pill '+(d.ligada&&vivo?'on':'off');$('st').textContent=d.ligada?(vivo?'LIGADA':'LIGADA, sem sinal há '+ha(d.t)):'DESLIGADA';
+ $('conta').textContent='conta: '+(d.conta||'—');
+ const c=d.carteira||{};$('pat').textContent=usd(c.patrimonio);$('nab').textContent=(c.abertas||[]).length;$('vol').textContent=d.voltas??'—';
+ const pl=d.placar||{};let tn=0,tg=0,tr=0;for(const k in pl){tn+=pl[k].n;tg+=pl[k].ganhas;tr+=pl[k].resultado}
+ $('plc').innerHTML=tn?`${tg}/${tn} · <span class="${tr>=0?'c':'vd'}">${usd(tr)}</span>`:'0 op';
+ $('time').innerHTML=(d.papeis||[]).map(p=>{const at=d.ligada&&p.t&&Date.now()/1000-p.t<45;return `<div class="ag ${at?'vivo':''}"><span class="dot"></span><div class="av">${p.avatar}</div><div class="nm">${esc(p.nome)}</div><div class="fn">${esc(p.funcao)}</div><div class="now">${esc(p.agora)}</div><div class="k" style="margin-top:6px">${p.t?'há '+ha(p.t):''}</div></div>`}).join('');
+ const an=d.analises||[];$('nan').textContent=an.length?an.length+' ativos lidos':'';
+ $('an').innerHTML=an.length?an.map(a=>{const bar=a.lado?'':Object.entries(a.barreiras||{}).map(([l,v])=>`${l}: ${(v||[]).join('; ')}`).join(' | ');
+  return `<tr><td><b>${esc(a.nome)}</b></td><td><span class="seg">${a.seg}</span></td><td>${a.preco}</td><td class="${a.var24h>=0?'c':'vd'}">${(+a.var24h).toFixed(2)}%</td><td>${a.lado?`<b class="${a.lado==='compra'?'c':'vd'}">${a.lado.toUpperCase()}</b> · ${esc(a.evento)}`:`<span class="k">${esc(a.estado||'')} · força ${a.forca}× · livro ${a.livro}×</span>`}</td><td class="k">${esc(bar).slice(0,160)}</td><td class="k">${ha(a.t)}</td></tr>`}).join(''):'<tr><td colspan="7" class="vazio">Nenhuma leitura ainda.</td></tr>';
+ const f=d.feed||[];$('fd').innerHTML=f.length?f.map(x=>{const p=(d.papeis||[]).find(p=>p.id===x.papel)||{};const cl=x.tipo==='veto'||x.tipo==='erro'?'vd':x.tipo==='ordem'||x.tipo==='aprova'?'c':x.tipo==='saida'?'am':'';return `<div class="it"><span class="h">${hm(x.t)}</span>${p.avatar||''} <b>${esc(p.nome||x.papel)}</b> <span class="${cl}">${esc(x.texto)}</span></div>`}).join(''):'<div class="vazio">Sem eventos ainda: só aparecem achados, vetos, ordens e saídas.</div>';
+ const ps=c.abertas||[];$('ps').innerHTML=ps.length?ps.map(p=>`<tr><td><b>${esc(p.nome)}</b></td><td class="${p.lado==='compra'?'c':'vd'}">${p.lado||''}</td><td>${p.entrada??'—'}</td><td>${p.preco??'—'}</td><td>${p.stop??'—'}</td><td>${p.alvo??'—'}</td><td class="${(p.resultado||0)>=0?'c':'vd'}">${usd(p.resultado)}</td></tr>`).join(''):'<tr><td colspan="7" class="vazio">Nenhuma posição aberta.</td></tr>';
+ const ks=Object.keys(pl);$('pl').innerHTML=ks.length?ks.map(k=>`<tr><td>${k}</td><td>${pl[k].n}</td><td>${pl[k].ganhas}</td><td class="${pl[k].resultado>=0?'c':'vd'}">${usd(pl[k].resultado)}</td></tr>`).join(''):'<tr><td colspan="4" class="vazio">Nenhuma operação fechada desde que a mesa ligou.</td></tr>';
+}
+ciclo();
+</script></body></html>

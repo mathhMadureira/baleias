@@ -33,6 +33,9 @@ def _get(caminho, tentativas=3):
 
 def velas(m, iv, n):
     d = _get(f"/v3/quote/klines?symbol={m}-USDT&interval={iv}&limit={n}")
+    if len(d) < n:                                      # 30/11: no forex a BingX devolve menos velas que o pedido (300 → 120); pede 1000
+        d = _get(f"/v3/quote/klines?symbol={m}-USDT&interval={iv}&limit=1000")
+        d = sorted(d, key=lambda x: x["time"])[-n:]
     return [[float(x["open"]), float(x["high"]), float(x["low"]), float(x["close"]), float(x["volume"])] for x in sorted(d, key=lambda x: x["time"])]
 
 
@@ -198,6 +201,9 @@ def checar(m):
                 b.append("contra a imagem de força do 1 h (Velez: MMA20 caindo abaixo da MMA200 → só venda)")
         veredito[lado] = b
         L.append(f"{lado.upper()}: " + ("PASSA" if not b else "BARRADA — " + "; ".join(b)))
+    checar.ultimo = {"moeda": m, "preco": c, "atr15": a, "sup": sup[0] if sup else None, "sup_toques": sup[1] if sup else 0,  # 30/11: mesa cirúrgica
+                     "res": res[0] if res else None, "res_toques": res[1] if res else 0, "forca": fc / max(fv, 1), "livro": lb / max(la, 1),
+                     "v2": vz2, "veredito": veredito}
     return "\n".join(L), veredito
 
 

@@ -17,6 +17,8 @@ FONTE = "ao_vivo"
 HTML = Path(__file__).with_name("painel.html")
 HTML_AO_VIVO = Path(__file__).with_name("ao_vivo.html")
 HTML_TERMINAL = Path(__file__).with_name("terminal.html")
+HTML_MESA = Path(__file__).with_name("cirurgia.html")       # 30/11: mesa cirúrgica de day trade (página principal)
+ESTADO_MESA = Path("/home/servidor-de-producao/OpenBot/Shared/baleias/equipe/mesa_estado.json")
 
 
 def abrir_leitura(caminho=None):
@@ -207,6 +209,12 @@ class Manipulador(BaseHTTPRequestHandler):
             else:
                 corpo = {"moedas": [], "log": []}
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
+        elif self.path.startswith("/api/cirurgia"):
+            try:
+                corpo = json.loads(ESTADO_MESA.read_text())
+            except (OSError, ValueError):
+                corpo = {"erro": "a mesa ainda não gravou estado (serviço baleias-mesa parado?)"}
+            self._enviar(200, json.dumps(corpo, ensure_ascii=False).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/mesa"):
             from . import mesa
             try:
@@ -300,6 +308,8 @@ class Manipulador(BaseHTTPRequestHandler):
             from . import terminal_api
             self._enviar(200, json.dumps(terminal_api.lab()).encode(), "application/json")
         elif self.path in ("/", "/index.html"):
+            self._enviar(200, HTML_MESA.read_bytes(), "text/html; charset=utf-8")
+        elif self.path == "/sala":
             self._enviar(200, HTML_TERMINAL.read_bytes(), "text/html; charset=utf-8")
         elif self.path == "/baleias":
             self._enviar(200, HTML.read_bytes(), "text/html; charset=utf-8")

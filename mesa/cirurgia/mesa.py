@@ -1,0 +1,385 @@
+"""Mesa cirúrgica de day trade (30/11/2026, dono: "uma mesa de day trader, onde cada agente tenha uma única função, focado nela, e as
+funções se complementam; analisando entradas em criptos, memecoins e forex, constantemente, sem parar; todos os agentes num painel com
+o próprio avatar, como um único motor autônomo, operando quando eu pedir; tudo em tempo real; sem números inventados; como uma mesa
+de cirurgia com um médico e seus assistentes").
+
+Um processo contínuo (serviço baleias-mesa). Seis funções, cada uma faz UMA coisa e entrega para a próxima:
+  🔭 Radar     varre cripto, memecoins e forex da BingX (tickers ao vivo) e escolhe quem está se mexendo
+  📐 Analista  lê cada candidato: suporte/resistência, pavios, velas de reversão, força compradora×vendedora, livro, Velez (checagem.py)
+  🛡️ Risco     aprova ou veta: proteções (H93), espaço até o próximo nível, stop do outro lado da estrutura, uma posição por ativo
+  🩺 Operador  o ÚNICO que executa: manda a ordem ao motor da corretora (stop e alvo ficam NA corretora)
+  👁️ Vigia     acompanha cada posição aberta e manda sair no nível oposto quando aparece vela de reversão contra
+  ⚖️ Juiz      registra cada decisão no livro-razão encadeado e faz o placar por mercado
+Liga e desliga só pelo dono:  python3 -I mesa.py ligar | desligar | estado
+Todo número exibido vem de uma chamada à BingX nesta rodada (ou do motor da corretora); nada é estimado sem fonte.
+"""
+import importlib.util
+import json
+import os
+import math
+import subprocess
+import sys
+import time
+import traceback
+import urllib.request
+import uuid
+from pathlib import Path
+
+SHARED = Path("/home/servidor-de-producao/OpenBot/Shared/baleias")
+EQUIPE = SHARED / "equipe"
+ESTADO = EQUIPE / "mesa_estado.json"
+CMD = EQUIPE / "mesa_cmd.json"
+ORDENS, ORDENS_EST = EQUIPE / "ordens_bingx.jsonl", EQUIPE / "ordens_bingx_estado.json"
+CONTA = SHARED / "operar" / "corretoras" / "laboratorio.json"
+API = "https://open-api.bingx.com/openApi/swap"
+
+MEMES = {"DOGE", "1000PEPE", "PEPE", "WIF", "BONK", "1000BONK", "SHIB", "1000SHIB", "FLOKI", "1000FLOKI", "PENGU", "TRUMP", "PNUT", "NEIRO",
+         "POPCAT", "MOODENG", "SPX", "FARTCOIN", "BOME", "MEME", "MEW", "BRETT", "GOAT", "TURBO", "PUMP", "1000SATS", "MUBARAK"}
+FORA = {"XAUT", "PAXG", "USDC", "FDUSD", "TUSD", "USDE", "DAI"}
+LIQ_MIN = 5_000_000
+POR_SEGMENTO = {"cripto": 4, "memecoins": 2, "forex": 2}   # candidatos analisados por volta
+REANALISE_S, VIGIA_S, PAUSA_S = 90, 60, 5
+MAX_POS, RISCO, STOP_MIN, STOP_MAX = 3, 0.02, 0.005, 0.04
+
+PAPEIS = [
+    {"id": "radar", "nome": "Radar", "avatar": "🔭", "funcao": "varre cripto, memecoins e forex"},
+    {"id": "analista", "nome": "Analista", "avatar": "📐", "funcao": "lê estrutura, velas, força e livro"},
+    {"id": "risco", "nome": "Risco", "avatar": "🛡️", "funcao": "aprova ou veta a entrada"},
+    {"id": "operador", "nome": "Operador", "avatar": "🩺", "funcao": "único que executa na corretora"},
+    {"id": "vigia", "nome": "Vigia", "avatar": "👁️", "funcao": "acompanha as posições abertas"},
+    {"id": "juiz", "nome": "Juiz", "avatar": "⚖️", "funcao": "registra e faz o placar"},
+]
+
+
+def _mod(nome, caminho):
+    spec = importlib.util.spec_from_file_location(nome, caminho)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def _json(p, d=None):
+    try:
+        return json.loads(Path(p).read_text())
+    except (OSError, ValueError):
+        return d
+
+
+def _get(caminho):
+    r = json.load(urllib.request.urlopen(urllib.request.Request(API + caminho, headers={"User-Agent": "Mozilla/5.0"}), timeout=15))
+    return r.get("data")
+
+
+def segmento(base):
+    if base.startswith("NCFX") or base.startswith("NCCOGOLD") or base.startswith("NCCOSILVER"):
+        return "forex"
+    if base.startswith("NC"):
+        return None
+    return "memecoins" if base in MEMES else "cripto"
+
+
+def nome_curto(base):
+    """NCFXEUR2USD → EUR/USD; NCCOGOLD2USD → OURO (XAU/USD)."""
+    if base.startswith("NCFX") and "2" in base:
+        a, b = base[4:].split("2", 1)
+        return f"{a}/{b}"
+    if base.startswith("NCCOGOLD"):
+        return "OURO (XAU/USD)"
+    if base.startswith("NCCOSILVER"):
+        return "PRATA (XAG/USD)"
+    return base
+
+
+# ---------------------------------------------------------------- 🔭 Radar
+def radar(tickers, analisados, agora):
+    """Escolhe, por mercado, quem está se mexendo agora (variação × liquidez) e ainda não foi lido nos últimos REANALISE_S."""
+    por = {"cripto": [], "memecoins": [], "forex": []}
+    for t in tickers:
+        s = t.get("symbol", "")
+        if not s.endswith("-USDT"):
+            continue
+        base = s[:-5]
+        seg = segmento(base)
+        if not seg or base in FORA:
+            continue
+        vol, ch = float(t.get("quoteVolume") or 0), float(t.get("priceChangePercent") or 0)
+        if seg != "forex" and vol < LIQ_MIN:
+            continue
+        nota = abs(ch) * (math.log10(max(vol, 10)) if seg != "forex" else 6)
+        por[seg].append({"base": base, "seg": seg, "nome": nome_curto(base), "preco": float(t.get("lastPrice") or 0), "var24h": ch,
+                         "vol24h": vol, "nota": round(nota, 2)})
+    escolhidos = []
+    for seg, xs in por.items():
+        xs.sort(key=lambda x: -x["nota"])
+        frescos = [x for x in xs if agora - analisados.get(x["base"], 0) >= REANALISE_S]
+        escolhidos += frescos[:POR_SEGMENTO[seg]]
+    return escolhidos, {k: len(v) for k, v in por.items()}
+
+
+# ---------------------------------------------------------------- 📐 Analista
+def analisar(chk, base):
+    """checagem.py ao vivo: devolve o lado que passa E tem evento de Velez a favor num local (ou None) e a leitura em números."""
+    texto, ver = chk.checar(base)
+    d = dict(chk.checar.ultimo)
+    v2 = (d.get("v2") or {}).get("15m") or {}
+    lado = None
+    for l in ("compra", "venda"):
+        if ver.get(l):
+            continue
+        ev = [n for n, s in v2.get("eventos", []) if s == l]
+        cont = v2.get("maximas_seguidas", 0) if l == "compra" else v2.get("minimas_seguidas", 0)
+        if ev and v2.get("local") and v2.get("estado") != "largo" and cont < 3:
+            lado, d["evento"] = l, ev[0]
+    d["lado"] = lado
+    d["barreiras"] = {k: v[:2] for k, v in ver.items()}
+    return d
+
+
+# ---------------------------------------------------------------- 🛡️ Risco
+def risco(d, abertas, protecoes):
+    """Aprova com stop/alvo da estrutura ou veta com o motivo em números."""
+    px, a, lado = d["preco"], d["atr15"], d["lado"]
+    par = d["moeda"] + "USDT"
+    if not protecoes.get("pode_operar", True):
+        return None, "proteção: " + "; ".join(t["motivo"] for t in protecoes.get("travas", []))
+    if par in abertas:
+        return None, "já há posição neste ativo"
+    if len(abertas) >= MAX_POS:
+        return None, f"{len(abertas)} posições abertas (máximo {MAX_POS})"
+    if not a or not px:
+        return None, "sem ATR ou preço"
+    if lado == "compra":
+        base_stop = d["sup"] - 0.25 * a if d.get("sup") and 0 < px - d["sup"] <= 2 * a else px - 1.2 * a
+        stop = max(STOP_MIN, (px - base_stop) / px)
+        nivel = d.get("res")
+        espaco = (nivel - px) / px if nivel and nivel > px else None
+    else:
+        base_stop = d["res"] + 0.25 * a if d.get("res") and 0 < d["res"] - px <= 2 * a else px + 1.2 * a
+        stop = max(STOP_MIN, (base_stop - px) / px)
+        nivel = d.get("sup")
+        espaco = (px - nivel) / px if nivel and nivel < px else None
+    if stop > STOP_MAX:
+        return None, f"stop da estrutura {stop:.2%} > {STOP_MAX:.0%}"
+    if espaco is not None and espaco < 1.5 * stop:
+        return None, f"pouco espaço até o próximo nível: {espaco:.2%} para stop de {stop:.2%}"
+    alvo = max(2 * stop, espaco or 0) if espaco is None or espaco >= 2 * stop else espaco
+    return {"stop": round(stop, 4), "alvo": round(alvo, 4)}, None
+
+
+# ---------------------------------------------------------------- 🩺 Operador
+def executar(d, plano, agora):
+    """Grava a ordem para o motor da corretora (mesmo formato do ordem_bingx.py); o motor executa em até 30 s e põe stop e alvo."""
+    m = d["moeda"] + "USDT"
+    tese = (f"{d['evento']} ({d['lado']}) no 15m, {', '.join((d.get('v2') or {}).get('15m', {}).get('local', []))}; checagem PASSA; "
+            f"suporte {d.get('sup')} / resistência {d.get('res')}; força {d['forca']:.2f}×; livro {d['livro']:.2f}×")
+    o = {"id": uuid.uuid4().hex[:8], "t": agora, "tipo": "abrir", "moeda": m, "lado": d["lado"], "preco_ref": d["preco"], "stop_pct": plano["stop"],
+         "alvo_pct": plano["alvo"], "prazo_min": 240, "movel_arma": None, "movel_guarda": 0.6, "risco_pct": RISCO, "teto": 0.003, "validade_min": 3,
+         "conf": "média", "por": "mesa", "tese": tese[:300], "avisos": [], "ciente": "", "cetico": False}
+    import fcntl
+    with open(ORDENS.with_suffix(".lock"), "w") as t:
+        fcntl.flock(t, fcntl.LOCK_EX)
+        linhas = ORDENS.read_text().splitlines()[-300:] if ORDENS.exists() else []
+        linhas.append(json.dumps(o, ensure_ascii=False))
+        ORDENS.write_text("\n".join(linhas) + "\n")
+    return o
+
+
+def sair(par, motivo):
+    r = subprocess.run([sys.executable, "-I", str(SHARED / "operar" / "motor.py"), "sair", par, "laboratorio", motivo[:200]],
+                       capture_output=True, text=True, timeout=30)
+    return (r.stdout or r.stderr).strip()[:200]
+
+
+# ---------------------------------------------------------------- 👁️ Vigia
+def vigiar(chk, abertas, ultimo_vigia, agora):
+    """Para cada posição aberta: lê a checagem e manda sair no nível oposto com vela de reversão contra (lição da DYM)."""
+    saidas, leituras = [], []
+    for par, p in abertas.items():
+        base = par[:-4]
+        if agora - ultimo_vigia.get(par, 0) < VIGIA_S:
+            continue
+        ultimo_vigia[par] = agora
+        try:
+            chk.checar(base)
+            d = chk.checar.ultimo
+        except Exception as ex:
+            leituras.append(f"{nome_curto(base)}: leitura falhou ({type(ex).__name__})")
+            continue
+        px, a, lado = d["preco"], d["atr15"], p.get("lado")
+        contra = d["veredito"].get("venda" if lado == "compra" else "compra") == []
+        perto = (d.get("res") and lado == "compra" and (d["res"] - px) <= 0.5 * a) or (d.get("sup") and lado == "venda" and (px - d["sup"]) <= 0.5 * a)
+        rev = [b for b in d["veredito"].get(lado, []) if "reversão" in b]
+        res_ab = p.get("resultado_aberto")
+        leituras.append(f"{nome_curto(base)} {lado}: preço {px:g}, aberto {res_ab:+.4f} US$" if isinstance(res_ab, (int, float))
+                        else f"{nome_curto(base)} {lado}: preço {px:g}")
+        if perto and (rev or contra):
+            motivo = f"Vigia: chegou ao nível oposto ({'resistência ' + str(d['res']) if lado == 'compra' else 'suporte ' + str(d['sup'])}) com {rev[0] if rev else 'o lado oposto liberado'}"
+            saidas.append((par, motivo, sair(par, motivo)))
+    return saidas, leituras
+
+
+# ---------------------------------------------------------------- ⚖️ Juiz
+def placar(fechadas, desde):
+    out = {}
+    for f in fechadas:
+        if float(f.get("entrada_t") or 0) < desde or f.get("por") != "mesa":
+            continue
+        seg = segmento(f["moeda"][:-4]) or "outros"
+        s = out.setdefault(seg, {"n": 0, "ganhas": 0, "resultado": 0.0})
+        r = float(f.get("resultado_usd") or 0)
+        s["n"] += 1
+        s["ganhas"] += r > 0
+        s["resultado"] = round(s["resultado"] + r, 4)
+    return out
+
+
+# ---------------------------------------------------------------- estado / comando
+SECO = os.environ.get("MESA_SECO") == "1"                     # teste: lê e decide de verdade, mas não manda ordem nem grava no livro-razão
+
+
+def ler_cmd():
+    if SECO:
+        return {"ligada": True}
+    return _json(CMD, {"ligada": False}) or {"ligada": False}
+
+
+def comando(acao):
+    agora = time.time()
+    if acao == "ligar":
+        CMD.write_text(json.dumps({"ligada": True, "t": agora, "conta": "demo (BingX VST)"}, ensure_ascii=False))
+        subprocess.run(["systemctl", "--user", "start", "baleias-motor", "baleias-mesa"], timeout=30)
+        subprocess.run([sys.executable, "-I", str(SHARED / "foco.py"), "definir", "bingx", "dono: mesa cirúrgica ligada"], timeout=30)
+        print("MESA LIGADA (conta demo BingX VST): o motor da corretora e a mesa estão rodando.")
+    elif acao == "desligar":
+        CMD.write_text(json.dumps({"ligada": False, "t": agora}, ensure_ascii=False))
+        subprocess.run([sys.executable, "-I", str(SHARED / "foco.py"), "definir", "parado", "dono: mesa cirúrgica desligada"], timeout=30)
+        print("MESA DESLIGADA: nenhuma entrada nova. Posições abertas seguem com stop e alvo na corretora.")
+    else:
+        e = _json(ESTADO, {}) or {}
+        print(f"mesa {'LIGADA' if ler_cmd().get('ligada') else 'DESLIGADA'} | atualizado há {agora - float(e.get('t') or 0):.0f} s")
+        for p in e.get("papeis", []):
+            print(f"  {p['avatar']} {p['nome']:9s} {p.get('agora', '')}")
+
+
+def main():
+    chk = _mod("checagem_m", SHARED / "checagem.py")
+    prot = _mod("protecoes_m", SHARED / "wealth" / "protecoes.py")
+    livro = _mod("livro_m", SHARED / "wealth" / "livro_razao.py")
+    if SECO:
+        livro.registrar = lambda *a, **k: None
+    st = {"papeis": {p["id"]: {**p, "agora": "parada", "t": 0} for p in PAPEIS}, "feed": [], "analises": {}, "voltas": 0, "inicio": time.time()}
+    analisados, ultimo_vigia, n_fech = {}, {}, None
+
+    def papel(pid, texto, agora=None):
+        st["papeis"][pid].update({"agora": texto, "t": agora or time.time()})
+
+    def evento(pid, texto, tipo="info"):
+        st["feed"].insert(0, {"t": time.time(), "papel": pid, "texto": texto, "tipo": tipo})
+        del st["feed"][80:]
+
+    def salvar(ligada):
+        out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(st["analises"].values(), key=lambda x: -x["t"])[:24],
+               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)"}
+        tmp = (ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO).with_suffix(".tmp")
+        tmp.write_text(json.dumps(out, ensure_ascii=False))
+        tmp.replace(ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO)
+
+    while True:
+        agora = time.time()
+        cmd = ler_cmd()
+        conta = _json(CONTA, {}) or {}
+        abertas, fechadas = conta.get("abertas") or {}, conta.get("fechadas") or []
+        st["carteira"] = {"patrimonio": conta.get("patrimonio"), "capital": conta.get("capital_inicial"), "caixa": conta.get("caixa"),
+                          "abertas": [{"par": k, "nome": nome_curto(k[:-4]), "lado": v.get("lado"), "entrada": v.get("entrada"),
+                                       "stop": (v.get("stop") or {}).get("preco"), "alvo": (v.get("alvo") or {}).get("preco"),
+                                       "resultado": v.get("resultado_aberto"), "preco": v.get("preco_corretora")} for k, v in abertas.items()]}
+        st["placar"] = placar(fechadas, st["inicio"])
+        if n_fech is None:
+            n_fech = len(fechadas)
+        for f in fechadas[n_fech:]:                                  # ⚖️ Juiz: cada saída nova
+            r = float(f.get("resultado_usd") or 0)
+            txt = f"{nome_curto(f['moeda'][:-4])} {f['lado']} fechou {r:+.4f} US$ ({str(f.get('motivo_saida'))[:60]})"
+            livro.registrar("saida", txt)
+            papel("juiz", txt)
+            evento("juiz", txt, "saida")
+        n_fech = len(fechadas)
+        if not cmd.get("ligada"):
+            for p in st["papeis"].values():
+                p["agora"] = "mesa desligada"
+            salvar(False)
+            time.sleep(PAUSA_S)
+            continue
+        try:
+            st["voltas"] += 1
+            tick = _get("/v2/quote/ticker") or []
+            cands, tam = radar(tick, analisados, agora)
+            papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
+                           f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
+            prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
+            for c in cands:
+                if not ler_cmd().get("ligada"):
+                    break
+                analisados[c["base"]] = time.time()
+                papel("analista", f"lendo {c['nome']} ({c['seg']})…")
+                salvar(True)
+                try:
+                    d = analisar(chk, c["base"])
+                except Exception as ex:
+                    papel("analista", f"{c['nome']}: leitura falhou ({type(ex).__name__})")
+                    continue
+                v2 = (d.get("v2") or {}).get("15m") or {}
+                resumo = (f"{c['nome']} {d['preco']:g}: " + (f"{d['lado'].upper()} com {d['evento']}" if d["lado"] else "sem entrada") +
+                          f" | estado {v2.get('estado', '?')}, força {d['forca']:.2f}×, livro {d['livro']:.2f}×")
+                st["analises"][c["base"]] = {"t": time.time(), "nome": c["nome"], "seg": c["seg"], "preco": d["preco"], "var24h": c["var24h"],
+                                             "lado": d["lado"], "evento": d.get("evento"), "estado": v2.get("estado"), "local": v2.get("local"),
+                                             "forca": round(d["forca"], 2), "livro": round(d["livro"], 2), "sup": d.get("sup"), "res": d.get("res"),
+                                             "barreiras": d["barreiras"]}
+                papel("analista", resumo)
+                if not d["lado"]:
+                    continue
+                evento("analista", resumo, "achado")
+                plano, veto = risco(d, abertas, prt)
+                if veto:
+                    txt = f"VETO {c['nome']} {d['lado']}: {veto}"
+                    papel("risco", txt)
+                    evento("risco", txt, "veto")
+                    livro.registrar("recusa", txt)
+                    continue
+                txt = f"APROVA {c['nome']} {d['lado']}: stop {plano['stop']:.2%}, alvo {plano['alvo']:.2%}, risco {RISCO:.0%} da carteira"
+                papel("risco", txt)
+                evento("risco", txt, "aprova")
+                if SECO:
+                    papel("operador", f"(teste) mandaria {d['lado']} {c['nome']} ao motor; nada enviado")
+                    evento("operador", f"(teste) ordem NÃO enviada: {d['lado']} {c['nome']}", "ordem")
+                    continue
+                o = executar(d, plano, time.time())
+                txt = f"ORDEM {o['id']}: {d['lado']} {c['nome']} perto de {d['preco']:g} → motor da corretora (stop {plano['stop']:.2%}, alvo {plano['alvo']:.2%})"
+                papel("operador", txt)
+                evento("operador", txt, "ordem")
+                livro.registrar("ordem", txt, {"ordem": o["id"], "par": o["moeda"]})
+                abertas = {**abertas, o["moeda"]: {"lado": d["lado"]}}       # não abre duas no mesmo ativo nesta volta
+            est = _json(ORDENS_EST, {}) or {}
+            ult = sorted(((k, v) for k, v in est.items()), key=lambda kv: -float(kv[1].get("t") or 0))[:1]
+            if ult and agora - float(ult[0][1].get("t") or 0) < 600:
+                papel("operador", f"ordem {ult[0][0]}: {ult[0][1].get('estado')} {str(ult[0][1].get('texto') or '')[:80]}")
+            saidas, leituras = vigiar(chk, conta.get("abertas") or {}, ultimo_vigia, agora)
+            papel("vigia", " | ".join(leituras) if leituras else (f"{len(abertas)} posição(ões) aberta(s)" if abertas else "nenhuma posição aberta"))
+            for par, motivo, out in saidas:
+                evento("vigia", f"SAIR {nome_curto(par[:-4])}: {motivo}", "saida")
+                livro.registrar("saida", f"pedido de saída {par}: {motivo}")
+            if not st["papeis"]["juiz"]["t"] or agora - st["papeis"]["juiz"]["t"] > 120:
+                pl = st["placar"]
+                papel("juiz", "placar desde que a mesa ligou: " + (", ".join(f"{k} {v['n']} op, {v['ganhas']} ganhas, {v['resultado']:+.4f} US$"
+                                                                             for k, v in pl.items()) or "nenhuma operação fechada ainda"))
+        except Exception as ex:
+            evento("radar", f"erro na volta: {type(ex).__name__}: {str(ex)[:120]}", "erro")
+            traceback.print_exc()
+        salvar(True)
+        time.sleep(PAUSA_S)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in ("ligar", "desligar", "estado"):
+        comando(sys.argv[1])
+    else:
+        main()

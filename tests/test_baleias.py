@@ -3453,3 +3453,41 @@ class CarteiraPapel(unittest.TestCase):
         self.assertAlmostEqual(r, 1000 * (1 - P.TAXA) / 50 * 55 * (1 - P.TAXA) - 1000, places=6)
         with self.assertRaises(ValueError):
             P.comprar(c, "VALE3", 999999, "", 10.0)
+
+
+class MesaCirurgica(unittest.TestCase):
+    """30/11 (dono: mesa de day trade, uma função por agente, cripto + memecoins + forex, sem número inventado)."""
+
+    def _m(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_t", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        return M
+
+    def test_segmentos_e_radar(self):
+        M = self._m()
+        self.assertEqual(M.segmento("NCFXEUR2USD"), "forex")
+        self.assertEqual(M.segmento("NCCOGOLD2USD"), "forex")
+        self.assertIsNone(M.segmento("NCSKTSLA2USD"))
+        self.assertEqual(M.segmento("1000PEPE"), "memecoins")
+        self.assertEqual(M.segmento("BTC"), "cripto")
+        self.assertEqual(M.nome_curto("NCFXEUR2USD"), "EUR/USD")
+        tk = [{"symbol": "BTC-USDT", "quoteVolume": "9e8", "priceChangePercent": "2", "lastPrice": "1"},
+              {"symbol": "XYZ-USDT", "quoteVolume": "100", "priceChangePercent": "50", "lastPrice": "1"},
+              {"symbol": "NCFXEUR2USD-USDT", "quoteVolume": "0", "priceChangePercent": "0.3", "lastPrice": "1.1"},
+              {"symbol": "DOGE-USDT", "quoteVolume": "6e7", "priceChangePercent": "-3", "lastPrice": "0.2"}]
+        c, tam = M.radar(tk, {"DOGE": 1e12}, 1e12 + 10)
+        self.assertEqual(tam, {"cripto": 1, "memecoins": 1, "forex": 1})
+        self.assertEqual([x["base"] for x in c], ["BTC", "NCFXEUR2USD"])      # DOGE lido há 10 s: não relê; XYZ sem liquidez
+
+    def test_risco(self):
+        M = self._m()
+        d = {"moeda": "BTC", "preco": 100.0, "atr15": 0.5, "lado": "compra", "sup": 99.6, "res": 103.0}
+        plano, veto = M.risco(d, {}, {"pode_operar": True})
+        self.assertIsNone(veto)
+        self.assertAlmostEqual(plano["stop"], 0.00525, places=3)               # abaixo do suporte − 0,25 ATR
+        self.assertAlmostEqual(plano["alvo"], 0.03, places=4)                  # até a resistência
+        d2 = {**d, "res": 100.6}
+        self.assertIn("pouco espaço", M.risco(d2, {}, {"pode_operar": True})[1])
+        self.assertIn("já há posição", M.risco(d, {"BTCUSDT": {}}, {"pode_operar": True})[1])
+        self.assertIn("proteção", M.risco(d, {}, {"pode_operar": False, "travas": [{"motivo": "3 stops em 6 h"}]})[1])

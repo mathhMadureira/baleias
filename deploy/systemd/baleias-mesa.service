@@ -1,0 +1,13 @@
+[Unit]
+Description=Baleias: mesa cirúrgica de day trade (Radar, Analista, Risco, Operador, Vigia, Juiz) — liga/desliga pelo dono: mesa.py ligar|desligar
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/servidor-de-producao/OpenBot/Shared/baleias/cirurgia
+ExecStart=/usr/bin/python3 -u mesa.py
+Restart=always
+RestartSec=15
+Nice=5
+
+[Install]
+WantedBy=default.target
