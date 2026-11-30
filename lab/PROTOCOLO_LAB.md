@@ -2022,3 +2022,10 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 
 ### Resultado parcial da H95 (30/11/2026): DESLIGADA pelo dono
 - 5 operações fechadas, 0 ganhas, −US$ 0,962 (todas vendas na resistência em cripto; 3 no stop, 2 saídas do Vigia). A proteção StoplossGuard travou a mesa por 4 h. O dono mandou desligar. Amostra pequena (5 de 40 previstas): a regra não foi reprovada nem aprovada; não volta sem nova hipótese.
+
+## H97 (30/11/2026, dono: "leia os livros da O'Reilly com o REA e melhore o projeto inteiro") — PRÉ-REGISTRO: avaliação em sombra com referência
+- **De onde vem:** *ML for High-Risk Applications*, cap. 3 ("se o sistema não ganha de uma referência simples, volte à prancheta"; análise de resíduos por segmento; monitorar com referência ao vivo) e *Learning LangChain*, cap. 10 (conjunto de casos vindo dos registros da aplicação; avaliar cada passo do agente; teste de regressão antes de mudar).
+- **O quê:** toda leitura do Analista (entrando ou não) vira um caso em `equipe/sombra.jsonl` com o que a mesa sabia naquela hora. Depois de 60 min o caso é rotulado com as velas de 1 min da BingX: para COMPRA e para VENDA, plano simétrico igual para todos = stop max(mínimo do mercado, 1,2 ATR de 15 min), alvo 2× o stop, saída no fechamento em 60 min; stop e alvo na mesma vela = stop; custo 0,12%.
+- **Comparação (mesmos casos):** a mesa (lado que o Analista escolheu) × **moeda ao ar** (média de compra e venda) × **segue as 24 h** (lado do sinal da variação de 24 h). Quebra por mercado (cripto, memecoins, forex), por modo, por voto de fluxo (H96) e por número de votos a favor.
+- **Critério:** com ≥ 200 casos em que a mesa escolheu lado, ela passa se o resultado médio for > moeda ao ar e > segue 24 h, com t ≥ 2 contra a moeda ao ar e as duas metades no mesmo sentido. Se não passar: as regras de entrada não têm vantagem medida e não devem operar dinheiro real.
+- **Previsão registrada:** a mesa NÃO passa (média perto da moeda ao ar, negativa depois do custo); o voto de fluxo a favor mostra diferença pequena.
