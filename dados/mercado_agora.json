@@ -1,20 +1,20 @@
 {
- "t": 1796043330,
- "hora_utc": "2026-11-30 12:55 UTC",
+ "t": 1796043518,
+ "hora_utc": "2026-11-30 12:58 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 120,
-  "subindo_pct": 28.3,
+  "moedas": 121,
+  "subindo_pct": 28.9,
   "mediana_pct": -0.21
  },
  "mercado_4h": {
-  "moedas": 120,
-  "subindo_pct": 35.0,
+  "moedas": 121,
+  "subindo_pct": 35.5,
   "mediana_pct": -0.36
  },
  "mercado_24h": {
-  "moedas": 120,
-  "subindo_pct": 66.7,
+  "moedas": 121,
+  "subindo_pct": 66.9,
   "mediana_pct": 1.17
  },
  "btc": {
@@ -136,16 +136,16 @@
    "vol": 1.28
   },
   {
+   "moeda": "BERA",
+   "4h": 2.62,
+   "24h": 3.33,
+   "vol": 1.65
+  },
+  {
    "moeda": "LISTA",
    "4h": 2.61,
    "24h": 9.65,
    "vol": 1.01
-  },
-  {
-   "moeda": "ESP",
-   "4h": 2.42,
-   "24h": 11.05,
-   "vol": 1.34
   }
  ],
  "btc_1h_ultimas_24": [
@@ -172,10 +172,10 @@
   -0.48,
   0.72,
   -0.53,
-  0.61
+  0.41
  ],
  "contexto": {
-  "t": 1796043330,
+  "t": 1796043519,
   "noticias": [
    {
     "fonte": "Decrypt",
@@ -193,7 +193,7 @@
     "fonte": "CoinDesk",
     "t": 1796040644,
     "hora_utc": "30/11 12:10",
-    "titulo": "Live updates: Bitcoin holding near $59,000, with stocks set to open higher"
+    "titulo": "Live updates: Bitcoin holding near $59,000, eyeing almost a 25% loss during November"
    },
    {
     "fonte": "Cointelegraph",
@@ -274,9 +274,9 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 7.1,
+   "media_top20_anual_pct": 7.2,
    "principais_anual_pct": {
-    "BTC": 10.1,
+    "BTC": 11.0,
     "ETH": 11.0,
     "SOL": -0.3
    },
@@ -316,6 +316,13 @@
     "sentido": "alta",
     "confirmado": false,
     "nivel": 0.00978
+   },
+   {
+    "moeda": "BERA",
+    "padrao": "fundo duplo",
+    "sentido": "alta",
+    "confirmado": false,
+    "nivel": 0.0734
    },
    {
     "moeda": "BNB",
@@ -465,13 +472,6 @@
     "nivel": 0.548
    },
    {
-    "moeda": "XPL",
-    "padrao": "topo duplo",
-    "sentido": "baixa",
-    "confirmado": false,
-    "nivel": 0.04497
-   },
-   {
     "moeda": "XRP",
     "padrao": "topo duplo",
     "sentido": "baixa",
@@ -506,9 +506,9 @@
  },
  "v4": {
   "vela": "05:30 UTC",
-  "apostas": 114,
+  "apostas": 115,
   "compras": 52,
-  "vendas": 62,
+  "vendas": 63,
   "mais_confiantes_venda": [
    {
     "moeda": "SOPH",
@@ -845,12 +845,12 @@
   "z_contra_lab": -0.14,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4969,
-    "n": 23263
+    "acerto": 0.4968,
+    "n": 23293
    },
    "segue_maioria_24h": {
-    "acerto": 0.4901,
-    "n": 29114
+    "acerto": 0.4907,
+    "n": 29185
    }
   },
   "referencia_ganha": [],
