@@ -1,21 +1,21 @@
 {
- "t": 1796070960,
- "hora_utc": "2026-11-30 20:36 UTC",
+ "t": 1796071153,
+ "hora_utc": "2026-11-30 20:39 UTC",
  "fonte": "Binance à vista (data-api.binance.vision), velas de 15 min e 1 h",
  "mercado_1h": {
-  "moedas": 126,
-  "subindo_pct": 12.7,
+  "moedas": 128,
+  "subindo_pct": 12.5,
   "mediana_pct": -0.51
  },
  "mercado_4h": {
-  "moedas": 126,
-  "subindo_pct": 27.0,
-  "mediana_pct": -0.44
+  "moedas": 128,
+  "subindo_pct": 26.6,
+  "mediana_pct": -0.46
  },
  "mercado_24h": {
-  "moedas": 126,
-  "subindo_pct": 26.2,
-  "mediana_pct": -1.95
+  "moedas": 128,
+  "subindo_pct": 25.8,
+  "mediana_pct": -1.94
  },
  "btc": {
   "1h": -0.53,
@@ -172,11 +172,17 @@
   -0.05,
   -1.06,
   -0.32,
-  0.09
+  0.28
  ],
  "contexto": {
-  "t": 1796070961,
+  "t": 1796071153,
   "noticias": [
+   {
+    "fonte": "CoinDesk",
+    "t": 1796071081,
+    "hora_utc": "30/11 20:38",
+    "titulo": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe"
+   },
    {
     "fonte": "Decrypt",
     "t": 1796070362,
@@ -260,12 +266,6 @@
     "t": 1796054027,
     "hora_utc": "30/11 15:53",
     "titulo": "DATs are attracting activist investors. Here’s what shareholders can expect"
-   },
-   {
-    "fonte": "CoinDesk",
-    "t": 1796052316,
-    "hora_utc": "30/11 15:25",
-    "titulo": "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in"
    }
   ],
   "medo_ganancia": {
@@ -274,9 +274,9 @@
    "ontem": 11
   },
   "funding": {
-   "media_top20_anual_pct": 7.4,
+   "media_top20_anual_pct": 7.9,
    "principais_anual_pct": {
-    "BTC": 10.6,
+    "BTC": 11.0,
     "ETH": 11.0,
     "SOL": 11.0
    },
@@ -754,19 +754,19 @@
   "vereditos": []
  },
  "vigia_v4": {
-  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.3% em 29977 apostas (635 velas, 23/11 21:45–30/11 20:00 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
+  "resumo": "🔬 Vigia do v4: acerto ao vivo 53.3% em 29978 apostas (635 velas, 23/11 21:45–30/11 20:00 UTC) contra 53.5% no laboratório → dentro do esperado pelo laboratório",
   "acerto_ao_vivo": 0.5332,
   "acerto_lab": 0.5346,
   "veredito": "dentro do esperado pelo laboratório",
-  "z_contra_lab": -0.18,
+  "z_contra_lab": -0.17,
   "referencias": {
    "segue_24h_da_moeda": {
-    "acerto": 0.4997,
-    "n": 23775
+    "acerto": 0.4995,
+    "n": 24218
    },
    "segue_maioria_24h": {
-    "acerto": 0.4948,
-    "n": 29977
+    "acerto": 0.4943,
+    "n": 29895
    }
   },
   "referencia_ganha": [],
@@ -781,7 +781,7 @@
    },
    "confianca:<0,05": {
     "acerto": 0.5187,
-    "n": 17150
+    "n": 17151
    },
    "confianca:≥0,12": {
     "acerto": 0.6301,
@@ -800,12 +800,12 @@
     "n": 8118
    },
    "horario_utc:18–24 h": {
-    "acerto": 0.4982,
-    "n": 6877
+    "acerto": 0.4983,
+    "n": 6878
    },
    "lado:compra": {
     "acerto": 0.5189,
-    "n": 12668
+    "n": 12669
    },
    "lado:venda": {
     "acerto": 0.5437,
