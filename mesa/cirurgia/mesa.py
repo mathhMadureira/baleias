@@ -369,6 +369,7 @@ def main():
         livro.registrar = lambda *a, **k: None
     st = {"papeis": {p["id"]: {**p, "agora": "parada", "t": 0} for p in PAPEIS}, "feed": [], "analises": {}, "voltas": 0, "inicio": time.time()}
     analisados, ultimo_vigia, n_fech = {}, {}, None
+    radar_ant, leitura_ant = set(), {}                           # 01/12: ação de cursor só quando há novidade
     ant = _json(ESTADO, {}) or {}                                # 30/11: reinício não apaga leituras, decisões e placar do painel
     if not SECO and ant:
         st["feed"] = (ant.get("feed") or [])[:80]
@@ -466,8 +467,11 @@ def main():
             cands, tam = radar(tick, analisados, agora)
             papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
                            f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
-            for c in cands:
-                acao("radar", "escolher", f"escolheu {c['nome']} ({c['seg']}, {c['var24h']:+.2f}% 24 h)", c["base"], c["preco"])
+            novos = [c for c in cands if c["base"] not in radar_ant]  # 01/12 (dono: setas repetitivas): UMA ação por volta, só se a lista mudou
+            if novos:
+                acao("radar", "escolher", f"escolheu {len(novos)}: " + ", ".join(c["nome"] for c in novos), novos[0]["base"], novos[0]["preco"])
+            radar_ant.clear()
+            radar_ant.update(c["base"] for c in cands)
             prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
             abertas = {**abertas, **pendentes(agora)}                  # 30/11: ordem a caminho conta como posição (passou de 3 com 4)
             papel("analista", f"lendo em paralelo: {', '.join(c['nome'] for c in cands)}")
@@ -508,7 +512,10 @@ def main():
                                           "votos": vt.get("passaram"), "v4_p": d.get("v4_p"), "fluxo_ok": fl.get("ok") if fl and "sem dados" not in str(fl.get("motivo")) else None})
                     except OSError:
                         pass
-                acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
+                chave = (d["lado"], v2.get("estado"), d.get("evento"), bool(v2.get("local")))
+                if leitura_ant.get(c["base"]) != chave:                # 01/12: seta do Analista só quando a leitura MUDOU
+                    acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
+                leitura_ant[c["base"]] = chave
                 st["candidato"] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"],
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
                 st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
