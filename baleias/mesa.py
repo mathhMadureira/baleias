@@ -350,9 +350,7 @@ def nuvem():
     """Robôs da nuvem para o painel. 01/12 (bugfix, achado pelo ferramentas/saude.py): o cálculo leva ~8 s (preços + git show)
     e rodava no pedido sempre que a cópia passava de 10 s. Agora o pedido devolve a última cópia na hora e renova em segundo plano;
     só a primeira chamada depois de ligar o painel espera o cálculo."""
-    if _nuvem["dados"] is None:
-        return _nuvem_calcular()
-    if time.time() - _nuvem["t"] >= 10 and not _nuvem.get("rodando"):
+    if time.time() - _nuvem["t"] >= 10 and not _nuvem.get("rodando"):   # 01/12: até a 1ª chamada calcula em segundo plano
         _nuvem["rodando"] = True
 
         def _renovar():
@@ -363,7 +361,7 @@ def nuvem():
             finally:
                 _nuvem["rodando"] = False
         threading.Thread(target=_renovar, daemon=True, name="nuvem").start()
-    return _nuvem["dados"]
+    return _nuvem["dados"] if _nuvem["dados"] is not None else {"calculando": True}
 
 
 def _nuvem_calcular():
