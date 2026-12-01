@@ -470,7 +470,9 @@ def main():
                 st["papeis"][p["id"]].update({"agora": p.get("agora", ""), "t": p.get("t", 0)})
     st["funil"] = {k: int((ant.get("funil") or {}).get(k, 0)) for k in ("escolhidos", "lidos", "achados", "vetos", "aprovados", "ordens", "fechadas")}
     st["funil_desde"] = float((ant.get("funil_desde")) or time.time())
-    st["exp_desde"] = float(ant.get("exp_desde") or time.time())                 # H106: início do experimento (para a trava de −US$ 1)  # 01/12 (painel estilo Grok Bot): contadores reais do funil
+    st["exp_desde"] = float(ant.get("exp_desde") or time.time())                 # H106: início do experimento (para a trava de −US$ 1)
+    if ant.get("exp_parado"):                                                     # 01/12 (furo 3 achado pelo Risco): a trava sobrevive ao reinício
+        st["exp_parado"] = ant["exp_parado"]  # 01/12 (painel estilo Grok Bot): contadores reais do funil
 
     def papel(pid, texto, agora=None):
         st["papeis"][pid].update({"agora": texto, "t": agora or time.time()})
@@ -653,6 +655,10 @@ def main():
                 if not d["lado"] and EXPERIMENTO and c["base"] in FIXOS and not st.get("exp_parado"):
                     exp_res = sum(float(f.get("resultado_usd") or 0) for f in fechadas
                                   if f.get("por") == "mesa" and f.get("conf") == "experimento" and float(f.get("entrada_t") or 0) >= st["exp_desde"])
+                    # 01/12 (furo 2 achado pelo agente Risco): conta também a perda aberta da posição do ativo, para não passar de −US$ 1
+                    aberta_res = sum(float((p_ or {}).get("resultado_aberto") or 0) for k_, p_ in (conta.get("abertas") or {}).items()
+                                     if k_.startswith(c["base"]) and float((p_ or {}).get("resultado_aberto") or 0) < 0)
+                    exp_res += aberta_res
                     st["exp_resultado"] = round(exp_res, 4)
                     if exp_res <= -EXP_LIMITE_USD:                       # trava do experimento: desliga sozinho e avisa
                         st["exp_parado"] = time.time()
