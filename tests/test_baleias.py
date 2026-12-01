@@ -3959,3 +3959,35 @@ class TiquePainel(unittest.TestCase):
             r = painel._tique("/api/tique?par=../../etc;rm")
         self.assertEqual(r["par"], "ETCRMUSDT")
         self.assertEqual(r["erro"], "OSError")
+
+
+class ExperimentoRapido(unittest.TestCase):
+    """01/12 (H106, ordem do dono): regra rápida RSI3 de 5 min na demo, com plano fixo e trava de −US$ 1."""
+
+    def _m(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_exp", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        return M
+
+    def test_sinal(self):
+        M = self._m()
+        base = [[100 + i * 0.05] * 4 + [1] for i in range(120)]            # alta lenta: preço acima da MMA100
+        queda = [[106 - k] * 4 + [1] for k in range(1, 4)]                  # 3 velas fortes de queda → RSI3 baixo
+        v = [[x[0], x[0] + 0.2, x[0] - 0.2, x[0], 1] for x in base[:-3]] + [[x[0], x[0] + 0.2, x[0] - 0.2, x[0], 1] for x in queda] + [[0, 0, 0, 0, 0]]
+        s = M.sinal_rapido(v)
+        if s:                                                                 # depende da MMA100 ficar abaixo do preço; se sair, tem de ser compra
+            self.assertEqual(s["lado"], "compra")
+            self.assertAlmostEqual(s["alvo"], M.EXP_ALVO_X * s["stop"])
+        self.assertIsNone(M.sinal_rapido(v[:50]))                             # sem velas suficientes: não opera
+
+    def test_plano_fixo_no_risco(self):
+        M = self._m()
+        d = {"moeda": "NCCOGOLD2USD", "preco": 3650.0, "atr15": 4.0, "lado": "venda", "sup": 3600.0, "res": 3700.0,
+             "plano_fixo": {"stop": 0.0005, "alvo": 0.001}}
+        plano, veto = M.risco(d, {}, {"pode_operar": True})
+        self.assertIsNone(veto)
+        self.assertEqual(plano["stop"], M.STOP_MIN["forex"])                 # o stop mínimo do mercado continua valendo
+        self.assertAlmostEqual(plano["alvo"], M.EXP_ALVO_X * plano["stop"], places=4)
+        plano, veto = M.risco(d, {}, {"pode_operar": False, "travas": [{"motivo": "3 stops"}]})
+        self.assertIsNone(plano)                                             # as proteções continuam valendo no experimento

@@ -192,6 +192,48 @@ CATEGORIAS = [("Estrutura", ("SUPORTE", "RESISTÊNCIA")), ("Velas", ("pavio", "r
               ("Livro", ("livro",)), ("Médias", ("MME20", "imagem de força"))]
 
 
+# 01/12 (dono: "mude as regras; nenhum agente esperando 15 min; já são 2 h sem operação" — ordem explícita, 2ª vez):
+# H106 EXPERIMENTO DECLARADO na demo. A regra NÃO passou no teste (H105: RSI3 de 5 min = −0,10%/op.); roda porque o dono mandou,
+# com trava: desliga sozinha se as operações do experimento somarem −US$ 1 (EXP_LIMITE_USD).
+EXPERIMENTO = True
+EXP_NOME = "H106 RSI3 5 min"
+EXP_LIMITE_USD = 1.0
+EXP_STOP_ATR, EXP_ALVO_X = 1.5, 2.0                           # a saída menos ruim da H105 para esta regra
+
+
+def _rsi(c, n):
+    g = p = 0.0
+    r = None
+    for i in range(1, len(c)):
+        d = c[i] - c[i - 1]
+        up, dn = max(d, 0.0), max(-d, 0.0)
+        if i <= n:
+            g += up / n
+            p += dn / n
+        else:
+            g, p = (g * (n - 1) + up) / n, (p * (n - 1) + dn) / n
+        if i >= n:
+            r = 100.0 if p == 0 else 100 - 100 / (1 + g / p)
+    return r
+
+
+def sinal_rapido(v5):
+    """RSI3 nas velas de 5 min FECHADAS: < 10 compra e > 90 vende, só a favor da MMA100; stop 1,5 ATR(14), alvo 2× o stop.
+    v5 = [[abertura, máxima, mínima, fechamento, volume], ...] (a última vela, ainda aberta, é descartada)."""
+    v = v5[:-1]
+    if len(v) < 110:
+        return None
+    c = [x[3] for x in v]
+    r, m100 = _rsi(c[-60:], 3), sum(c[-100:]) / 100
+    tr = [max(v[i][1] - v[i][2], abs(v[i][1] - v[i - 1][3]), abs(v[i][2] - v[i - 1][3])) for i in range(len(v) - 14, len(v))]
+    a, px = sum(tr) / 14, c[-1]
+    lado = "compra" if r is not None and r < 10 and px > m100 else "venda" if r is not None and r > 90 and px < m100 else None
+    if not lado or not (a > 0 and px > 0):
+        return None
+    stop = EXP_STOP_ATR * a / px
+    return {"lado": lado, "rsi3": round(r, 1), "mma100": m100, "stop": stop, "alvo": EXP_ALVO_X * stop, "vela": len(v5)}
+
+
 def raciocinio(ver, v2):
     """01/12 (dono: "melhorias no pensamento e na tomada de decisão"): a regra principal, condição por condição, para COMPRA e VENDA,
     com o número de cada uma e o que falta para entrar. Não muda a decisão (é a MESMA regra de analisar); só a torna explícita."""
@@ -260,6 +302,12 @@ def risco(d, abertas, protecoes):
         return None, f"mercado parado: último negócio há {parado / 60:.0f} min"
     d = {**d, "sup": d.get("sup") if fin(d.get("sup")) and d["sup"] > 0 else None,
          "res": d.get("res") if fin(d.get("res")) and d["res"] > 0 else None}
+    if d.get("plano_fixo"):                                      # H106: plano fixo da regra rápida (stop 1,5 ATR de 5 min, alvo 2×)
+        stop = max(smin, float(d["plano_fixo"]["stop"]))
+        alvo = max(EXP_ALVO_X * stop, float(d["plano_fixo"]["alvo"]))
+        if stop > STOP_MAX:
+            return None, f"stop {stop:.2%} > {STOP_MAX:.0%}"
+        return {"stop": round(stop, 4), "alvo": round(alvo, 4)}, None
     if lado == "compra":
         base_stop = d["sup"] - 0.25 * a if d.get("sup") and 0 < px - d["sup"] <= 2 * a else px - 1.2 * a
         stop = max(smin, (px - base_stop) / px)
@@ -288,7 +336,7 @@ def executar(d, plano, agora):
             f"suporte {d.get('sup')} / resistência {d.get('res')}; força {d['forca']:.2f}×; livro {d['livro']:.2f}×")
     o = {"id": uuid.uuid4().hex[:8], "t": agora, "tipo": "abrir", "moeda": m, "lado": d["lado"], "preco_ref": d["preco"], "stop_pct": plano["stop"],
          "alvo_pct": plano["alvo"], "prazo_min": 240, "movel_arma": None, "movel_guarda": 0.6, "risco_pct": RISCO, "teto": 0.003, "validade_min": 3,
-         "conf": "faixa" if d.get("modo") == "faixa" else "média", "por": "mesa", "tese": tese[:300], "avisos": [], "ciente": "", "cetico": False}
+         "conf": "faixa" if d.get("modo") == "faixa" else "experimento" if d.get("modo") == "experimento" else "média", "por": "mesa", "tese": tese[:300], "avisos": [], "ciente": "", "cetico": False}
     import fcntl
     with open(ORDENS.with_suffix(".lock"), "w") as t:
         fcntl.flock(t, fcntl.LOCK_EX)
@@ -361,7 +409,7 @@ def placar(fechadas, desde):
     for f in fechadas:
         if float(f.get("entrada_t") or 0) < desde or f.get("por") != "mesa":
             continue
-        seg = (segmento(f["moeda"][:-4]) or "outros") + (" · faixa" if f.get("conf") == "faixa" else "")
+        seg = (segmento(f["moeda"][:-4]) or "outros") + (" · faixa" if f.get("conf") == "faixa" else " · experimento" if f.get("conf") == "experimento" else "")
         s = out.setdefault(seg, {"n": 0, "ganhas": 0, "resultado": 0.0})
         r = float(f.get("resultado_usd") or 0)
         s["n"] += 1
@@ -418,7 +466,8 @@ def main():
             if p.get("id") in st["papeis"]:
                 st["papeis"][p["id"]].update({"agora": p.get("agora", ""), "t": p.get("t", 0)})
     st["funil"] = {k: int((ant.get("funil") or {}).get(k, 0)) for k in ("escolhidos", "lidos", "achados", "vetos", "aprovados", "ordens", "fechadas")}
-    st["funil_desde"] = float((ant.get("funil_desde")) or time.time())  # 01/12 (painel estilo Grok Bot): contadores reais do funil
+    st["funil_desde"] = float((ant.get("funil_desde")) or time.time())
+    st["exp_desde"] = float(ant.get("exp_desde") or time.time())                 # H106: início do experimento (para a trava de −US$ 1)  # 01/12 (painel estilo Grok Bot): contadores reais do funil
 
     def papel(pid, texto, agora=None):
         st["papeis"][pid].update({"agora": texto, "t": agora or time.time()})
@@ -598,6 +647,28 @@ def main():
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
                 st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
                               "acao": (("Comprando " if d["lado"] == "compra" else "Vendendo ") if d["lado"] else "Lendo ") + c["nome"]}
+                if not d["lado"] and EXPERIMENTO and c["base"] in FIXOS and not st.get("exp_parado"):
+                    exp_res = sum(float(f.get("resultado_usd") or 0) for f in fechadas
+                                  if f.get("por") == "mesa" and f.get("conf") == "experimento" and float(f.get("entrada_t") or 0) >= st["exp_desde"])
+                    st["exp_resultado"] = round(exp_res, 4)
+                    if exp_res <= -EXP_LIMITE_USD:                       # trava do experimento: desliga sozinho e avisa
+                        st["exp_parado"] = time.time()
+                        evento("juiz", f"{EXP_NOME} DESLIGADO: somou {exp_res:+.2f} US$ (limite −{EXP_LIMITE_USD:.2f})", "saida")
+                        livro.registrar("recusa", f"{EXP_NOME} desligado pela trava ({exp_res:+.2f} US$)")
+                    else:
+                        try:
+                            sr = sinal_rapido(chk.velas(c["base"], "5m", 160))
+                        except Exception as ex_r:
+                            sr = None
+                            papel("analista", f"regra rápida: velas de 5 min falharam ({type(ex_r).__name__})")
+                        vela5 = int(time.time() // 300)
+                        if sr and st.get("exp_vela", {}).get(c["base"]) != vela5:          # um sinal por vela de 5 min
+                            st.setdefault("exp_vela", {})[c["base"]] = vela5
+                            d.update(lado=sr["lado"], modo="experimento", evento=f"RSI3 {sr['rsi3']} (5 min, {EXP_NOME})",
+                                     plano_fixo={"stop": sr["stop"], "alvo": sr["alvo"]})
+                            resumo = f"{c['nome']} {d['preco']:g}: {sr['lado'].upper()} pela regra rápida (RSI3 {sr['rsi3']} em 5 min; experimento do dono)"
+                            papel("analista", resumo)
+                            acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
                 if not d["lado"]:
                     continue
                 evento("analista", resumo, "achado")
