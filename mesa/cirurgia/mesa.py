@@ -42,6 +42,8 @@ POR_SEGMENTO = {"cripto": 4, "memecoins": 2, "forex": 2}   # candidatos analisad
 REANALISE_S, VIGIA_S, PAUSA_S = 90, 10, 3     # 01/12 (scalper no ouro): o Vigia confere a posição a cada 10 s (era 60)
 LEITURA_FIXO_S = 10                          # 01/12: o ouro é relido a cada 10 s (era 30)
 FIXOS = ["NCCOGOLD2USD"]                                   # 30/11: o dono acompanha o ouro; entra em toda volta
+SEM_REGRAS = True     # 01/12 (dono: "apague todas as regras"): sem barreiras da checagem, sem local/estado/3 barras do Velez, sem proteções
+                      # pós-perda e sem travas dos experimentos. FICA: stop em toda ordem, 1 posição por ativo, só conta demo. Voltar: False.
 SO_FIXOS = True                                              # 01/12 (dono: "operar somente xauusd, comecem agora"): o Radar só escolhe o ouro
 PARALELO = 4
 FAIXA_LIGADA = False                                         # H95 desligada (dono 30/11, depois de 5 perdas seguidas)
@@ -73,6 +75,11 @@ def _json(p, d=None):
         return d
 
 
+import importlib.util as _iu_ev                                                    # 01/12: estratégias do catálogo ao vivo
+_spec_ev = _iu_ev.spec_from_file_location("estrategias_vivo", Path(__file__).with_name("estrategias_vivo.py"))
+EV = _iu_ev.module_from_spec(_spec_ev)
+_spec_ev.loader.exec_module(EV)
+
 REDE = (urllib.error.URLError, TimeoutError, ConnectionError, OSError)
 
 
@@ -86,6 +93,13 @@ def _get(caminho, tentativas=3):
             if k == tentativas - 1:
                 raise
             time.sleep(1 + k)
+
+
+def velas_t(base, iv, n):
+    """Velas FECHADAS com horário: [[t_s, o, h, l, c], ...] (a última, ainda aberta, sai)."""
+    d = _get(f"/v3/quote/klines?symbol={base}-USDT&interval={iv}&limit={n}") or []
+    v = sorted([[int(x["time"]) // 1000, float(x["open"]), float(x["high"]), float(x["low"]), float(x["close"])] for x in d])
+    return v[:-1]
 
 
 def segmento(base):
@@ -145,9 +159,13 @@ def analisar(chk, base):
     v2 = (d.get("v2") or {}).get("15m") or {}
     lado = None
     for l in ("compra", "venda"):
+        ev = [n for n, s in v2.get("eventos", []) if s == l]
+        if SEM_REGRAS:                                           # só o evento do método; nenhuma barreira
+            if ev and not lado:
+                lado, d["evento"] = l, ev[0]
+            continue
         if ver.get(l):
             continue
-        ev = [n for n, s in v2.get("eventos", []) if s == l]
         cont = v2.get("maximas_seguidas", 0) if l == "compra" else v2.get("minimas_seguidas", 0)
         if ev and v2.get("local") and v2.get("estado") != "largo" and cont < 3:
             lado, d["evento"] = l, ev[0]
@@ -292,7 +310,7 @@ def risco(d, abertas, protecoes):
     px, a, lado = d["preco"], d["atr15"], d["lado"]
     par = d["moeda"] + "USDT"
     smin = STOP_MIN.get(segmento(d["moeda"]) or "cripto", 0.005)
-    if not protecoes.get("pode_operar", True):
+    if not SEM_REGRAS and not protecoes.get("pode_operar", True):
         return None, "proteção: " + "; ".join(t["motivo"] for t in protecoes.get("travas", []))
     if par in abertas:
         return None, "já há posição neste ativo"
@@ -311,7 +329,7 @@ def risco(d, abertas, protecoes):
         alvo = max(EXP_ALVO_X * stop, float(d["plano_fixo"]["alvo"]))
         if stop > STOP_MAX:
             return None, f"stop {stop:.2%} > {STOP_MAX:.0%}"
-        return {"stop": round(stop, 4), "alvo": round(alvo, 4)}, None
+        return {"stop": round(stop, 4), "alvo": round(alvo, 4), "prazo_min": d["plano_fixo"].get("prazo_min", 240)}, None
     if lado == "compra":
         base_stop = d["sup"] - 0.25 * a if d.get("sup") and 0 < px - d["sup"] <= 2 * a else px - 1.2 * a
         stop = max(smin, (px - base_stop) / px)
@@ -324,9 +342,11 @@ def risco(d, abertas, protecoes):
         espaco = (px - nivel) / px if nivel and nivel < px else None
     if stop > STOP_MAX:
         return None, f"stop da estrutura {stop:.2%} > {STOP_MAX:.0%}"
-    if espaco is not None and espaco < 1.5 * stop:
+    if not SEM_REGRAS and espaco is not None and espaco < 1.5 * stop:
         return None, f"pouco espaço até o próximo nível: {espaco:.2%} para stop de {stop:.2%}"
     alvo = max(2 * stop, espaco or 0) if espaco is None or espaco >= 2 * stop else espaco
+    if SEM_REGRAS and alvo < 2 * stop:                          # 01/12: sem a regra do espaço, o alvo nunca fica abaixo de 2× o stop
+        alvo = 2 * stop
     if not (fin(stop) and fin(alvo) and 0 < stop <= STOP_MAX and alvo >= stop):
         return None, f"plano inválido (stop {stop}, alvo {alvo})"
     return {"stop": round(stop, 4), "alvo": round(alvo, 4)}, None
@@ -339,8 +359,8 @@ def executar(d, plano, agora):
     tese = (f"[{d.get('modo')}] {d['evento']} ({d['lado']}) no 15m, {', '.join((d.get('v2') or {}).get('15m', {}).get('local', []))}; "
             f"suporte {d.get('sup')} / resistência {d.get('res')}; força {d['forca']:.2f}×; livro {d['livro']:.2f}×")
     o = {"id": uuid.uuid4().hex[:8], "t": agora, "tipo": "abrir", "moeda": m, "lado": d["lado"], "preco_ref": d["preco"], "stop_pct": plano["stop"],
-         "alvo_pct": plano["alvo"], "prazo_min": 240, "movel_arma": None, "movel_guarda": 0.6, "risco_pct": RISCO, "teto": 0.003, "validade_min": 3,
-         "conf": "faixa" if d.get("modo") == "faixa" else "experimento" if d.get("modo") == "experimento" else "média", "por": "mesa", "tese": tese[:300], "avisos": [], "ciente": "", "cetico": False}
+         "alvo_pct": plano["alvo"], "prazo_min": plano.get("prazo_min", 240), "movel_arma": None, "movel_guarda": 0.6, "risco_pct": RISCO, "teto": 0.003, "validade_min": 3,
+         "conf": d.get("conf_tag") or ("faixa" if d.get("modo") == "faixa" else "experimento" if d.get("modo") == "experimento" else "média"), "por": "mesa", "tese": tese[:300], "avisos": [], "ciente": "", "cetico": False}
     import fcntl
     with open(ORDENS.with_suffix(".lock"), "w") as t:
         fcntl.flock(t, fcntl.LOCK_EX)
@@ -441,7 +461,7 @@ def placar(fechadas, desde):
     for f in fechadas:
         if float(f.get("entrada_t") or 0) < desde or f.get("por") != "mesa":
             continue
-        seg = (segmento(f["moeda"][:-4]) or "outros") + (" · faixa" if f.get("conf") == "faixa" else " · experimento" if f.get("conf") == "experimento" else "")
+        seg = (segmento(f["moeda"][:-4]) or "outros") + (" · faixa" if f.get("conf") == "faixa" else " · experimento" if str(f.get("conf") or "").startswith("exp") else "")
         s = out.setdefault(seg, {"n": 0, "ganhas": 0, "resultado": 0.0})
         r = float(f.get("resultado_usd") or 0)
         s["n"] += 1
@@ -682,36 +702,42 @@ def main():
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
                 st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
                               "acao": (("Comprando " if d["lado"] == "compra" else "Vendendo ") if d["lado"] else "Lendo ") + c["nome"]}
-                if not d["lado"] and EXPERIMENTO and c["base"] in FIXOS and not st.get("exp_parado"):
-                    exp_res = sum(float(f.get("resultado_usd") or 0) for f in fechadas
-                                  if f.get("por") == "mesa" and f.get("conf") == "experimento" and float(f.get("entrada_t") or 0) >= st["exp_desde"])
-                    # 01/12 (furo 2 achado pelo agente Risco): conta também a perda aberta da posição do ativo, para não passar de −US$ 1
-                    aberta_res = sum(float((p_ or {}).get("resultado_aberto") or 0) for k_, p_ in (conta.get("abertas") or {}).items()
-                                     if k_.startswith(c["base"]) and float((p_ or {}).get("resultado_aberto") or 0) < 0)
-                    exp_res += aberta_res
-                    st["exp_resultado"] = round(exp_res, 4)
-                    if exp_res <= -EXP_LIMITE_USD:                       # trava do experimento: desliga sozinho e avisa
-                        st["exp_parado"] = time.time()
-                        evento("juiz", f"{EXP_NOME} DESLIGADO: somou {exp_res:+.2f} US$ (limite −{EXP_LIMITE_USD:.2f})", "saida")
-                        livro.registrar("recusa", f"{EXP_NOME} desligado pela trava ({exp_res:+.2f} US$)")
-                    else:
-                        try:
-                            sr = sinal_rapido(chk.velas(c["base"], "5m", 160))
-                        except Exception as ex_r:
-                            sr = None
-                            papel("analista", f"regra rápida: velas de 5 min falharam ({type(ex_r).__name__})")
-                        n_exp = sum(1 for f in fechadas if f.get("por") == "mesa" and f.get("conf") == "experimento"
-                                    and float(f.get("entrada_t") or 0) >= st["exp_desde"])
-                        st["exp_info"] = {**(getattr(sinal_rapido, "ultimo", None) or {}), "nome": EXP_NOME, "limite": EXP_LIMITE_USD,
-                                          "baixo": EXP_RSI_BAIXO, "alto": EXP_RSI_ALTO, "fechadas": n_exp, "resultado": st.get("exp_resultado")}
-                        vela5 = int(time.time() // 300)
-                        if sr and st.get("exp_vela", {}).get(c["base"]) != vela5:          # um sinal por vela de 5 min
-                            st.setdefault("exp_vela", {})[c["base"]] = vela5
-                            d.update(lado=sr["lado"], modo="experimento", evento=f"RSI3 {sr['rsi3']} (5 min, {EXP_NOME})",
-                                     plano_fixo={"stop": sr["stop"], "alvo": sr["alvo"]})
-                            resumo = f"{c['nome']} {d['preco']:g}: {sr['lado'].upper()} pela regra rápida (RSI3 {sr['rsi3']} em 5 min; experimento do dono)"
-                            papel("analista", resumo)
-                            acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
+                if not d["lado"] and EXPERIMENTO and c["base"] in FIXOS:
+                    # 01/12 (dono: "aplique e teste na prática" + "apague todas as regras"): RSI3 + estratégias do catálogo ao vivo, demo.
+                    def res_de(nome):
+                        tags = ("exp:" + nome,) + (("experimento",) if nome == EXP_NOME else ())
+                        fs = [f for f in fechadas if f.get("por") == "mesa" and f.get("conf") in tags and float(f.get("entrada_t") or 0) >= st["exp_desde"]]
+                        return len(fs), round(sum(float(f.get("resultado_usd") or 0) for f in fs), 4)
+                    cands_exp = []
+                    try:
+                        v5t, v15t, v1t = velas_t(c["base"], "5m", 160), velas_t(c["base"], "15m", 120), velas_t(c["base"], "1h", 48)
+                        sr = sinal_rapido([x[1:] + [0] for x in v5t] + [[0, 0, 0, 0, 0]])
+                        if sr:
+                            cands_exp.append((EXP_NOME, {"lado": sr["lado"], "stop": sr["stop"], "alvo": sr["alvo"], "prazo_min": 240,
+                                                         "evento": f"RSI3 {sr['rsi3']} em 5 min", "chave": f"rsi:{int(time.time() // 300)}"}))
+                        cands_exp += EV.sinais(v5t, v15t, v1t, time.time())
+                    except Exception as ex_r:
+                        papel("analista", f"estratégias ao vivo: velas falharam ({type(ex_r).__name__})")
+                    feitos = st.setdefault("exp_chaves", [])
+                    tab = st.setdefault("estrategias", {})
+                    for nome in (EXP_NOME,) + EV.NOMES:
+                        n_, r_ = res_de(nome)
+                        tab[nome] = {**tab.get(nome, {}), "fechadas": n_, "resultado": r_, "ligada": True}
+                    st["exp_resultado"] = sum(x["resultado"] for x in tab.values())
+                    st["exp_info"] = {**(getattr(sinal_rapido, "ultimo", None) or {}), "nome": EXP_NOME, "limite": EXP_LIMITE_USD,
+                                      "baixo": EXP_RSI_BAIXO, "alto": EXP_RSI_ALTO, "fechadas": tab[EXP_NOME]["fechadas"], "resultado": tab[EXP_NOME]["resultado"]}
+                    for nome, sg in cands_exp:
+                        tab[nome]["ultimo"] = {"t": time.time(), "lado": sg["lado"], "evento": sg["evento"]}
+                        if sg["chave"] in feitos:
+                            continue
+                        feitos.append(sg["chave"])
+                        del feitos[:-200]
+                        d.update(lado=sg["lado"], modo="experimento", evento=f"{nome}: {sg['evento']}", conf_tag="exp:" + nome,
+                                 plano_fixo={"stop": sg["stop"], "alvo": sg["alvo"], "prazo_min": sg["prazo_min"]})
+                        resumo = f"{c['nome']} {d['preco']:g}: {sg['lado'].upper()} por {nome} ({sg['evento']})"
+                        papel("analista", resumo)
+                        acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
+                        break
                 if not d["lado"]:
                     continue
                 evento("analista", resumo, "achado")

@@ -3497,6 +3497,7 @@ class MesaCirurgica(unittest.TestCase):
 
     def test_risco(self):
         M = self._m()
+        M.SEM_REGRAS = False                                                     # o teste confere as regras clássicas
         d = {"moeda": "BTC", "preco": 100.0, "atr15": 0.5, "lado": "compra", "sup": 99.6, "res": 103.0}
         plano, veto = M.risco(d, {}, {"pode_operar": True})
         self.assertIsNone(veto)
@@ -3984,6 +3985,7 @@ class ExperimentoRapido(unittest.TestCase):
 
     def test_plano_fixo_no_risco(self):
         M = self._m()
+        M.SEM_REGRAS = False
         d = {"moeda": "NCCOGOLD2USD", "preco": 3650.0, "atr15": 4.0, "lado": "venda", "sup": 3600.0, "res": 3700.0,
              "plano_fixo": {"stop": 0.0005, "alvo": 0.001}}
         plano, veto = M.risco(d, {}, {"pode_operar": True})
@@ -4066,3 +4068,34 @@ class PortaoFechamento(unittest.TestCase):
         self.assertEqual(M.conferir({**base, "saida": None})["veredito"], "sem dado")
         v = M.conferir({"lado": "venda", "entrada": 100.0, "stop_pct": 0.003, "alvo_pct": 0.006, "saida": 99.4, "motivo_saida": "alvo"})
         self.assertEqual(v["veredito"], "conforme: alvo")
+
+
+class SemRegras(unittest.TestCase):
+    """01/12 (dono: "apague todas as regras"): com SEM_REGRAS, proteções pós-perda não vetam; stop, 1 posição por ativo e dado quebrado continuam."""
+
+    def test_sem_regras(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_sr", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        self.assertTrue(M.SEM_REGRAS)
+        d = {"moeda": "NCCOGOLD2USD", "preco": 3650.0, "atr15": 4.0, "lado": "compra", "sup": 3640.0, "res": 3652.0}
+        plano, veto = M.risco(d, {}, {"pode_operar": False, "travas": [{"motivo": "3 stops"}]})
+        self.assertIsNone(veto)                                                    # proteção pós-perda não veta mais
+        self.assertGreaterEqual(plano["stop"], M.STOP_MIN["forex"])                # stop continua
+        _, veto = M.risco(d, {"NCCOGOLD2USDUSDT": {}}, {"pode_operar": True})
+        self.assertIn("já há posição", veto)
+        _, veto = M.risco({**d, "preco": float("nan")}, {}, {"pode_operar": True})
+        self.assertIsNotNone(veto)
+
+    def test_estrategias_vivo(self):
+        import importlib.util as _iu, time as _t
+        spec = _iu.spec_from_file_location("ev_t", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "estrategias_vivo.py")
+        E = _iu.module_from_spec(spec); spec.loader.exec_module(E)
+        dia = 20000 * 86400
+        v5 = [[dia + 13 * 3600 + 30 * 60, 100.0, 100.5, 99.9, 100.4]]
+        s = E.orb(v5, dia + 13 * 3600 + 36 * 60, 13 * 60 + 30, "ORB Nova York")
+        self.assertEqual(s["lado"], "compra")
+        self.assertAlmostEqual(s["stop"], max(E.STOP_MIN, 0.5 / 100.4), places=6)
+        self.assertIsNone(E.orb(v5, dia + 15 * 3600, 13 * 60 + 30, "ORB Nova York"))   # fora da janela: não entra atrasado
+        self.assertEqual(E.noite(dia + 22 * 3600 + 120)["lado"], "compra")
+        self.assertIsNone(E.noite(dia + 12 * 3600))
