@@ -2081,3 +2081,12 @@ A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. A
 - **Critério (escrito antes):** com ≥ 150 lados em L e ≥ 3 dias: se média(L) − média(T) ≤ −0,05% com t por dia ≤ −2 → **protegem** (ficam). Se média(L) ≥ média(T) com as duas metades ≥ → **só bloqueiam** (proposta: tirar da regra de entrada, com novo pré-registro de operação). Qualquer outro caso: inconclusivo, ficam como estão.
 - **Previsão:** inconclusivo na primeira medida (amostra curta).
 - **Script:** `lab/h101_barreiras_vivo.py` (escrito antes de olhar os resultados).
+
+## H102 (01/12/2026, dono: "melhorias nas redes neurais e na tomada de decisão") — PRÉ-REGISTRO: modelo próprio para o ouro
+- **Fato que motiva:** o cérebro v4 (LightGBM) foi treinado em cripto e não tem voto no ouro (`v4_p` vazio no XAU/USD). A mesa opera só o ouro.
+- **Dados:** ouro futuro GC=F, velas de 15 min do Yahoo (60 dias, ~4.500 velas com dado). Não há mais histórico público de 15 min.
+- **Modelo:** LightGBM (mesmo tipo do v4), atributos só do passado: retornos de 1, 4, 16 e 64 velas; ATR 14 relativo; distância à MMA20 e MMA200 em ATR; inclinação da MMA20; hora UTC; posição na faixa das últimas 32 velas. Alvo: o retorno das próximas 4 velas (60 min) é positivo.
+- **Validação:** walk-forward por dia — treina só com dias anteriores, prevê o dia seguinte, nunca olha o futuro.
+- **Regra de operação (fixa):** p ≥ 0,55 compra, p ≤ 0,45 vende; plano da sombra H97 (stop 1,2 ATR, alvo 2×, 60 min, stop e alvo na mesma vela = stop); custo 0,12%; no máximo 1 sinal a cada 4 velas.
+- **Critério (escrito antes):** passa com ≥ 100 sinais, média líquida > 0, **t por dia ≥ 2**, as duas metades positivas e média acima da moeda ao ar nos mesmos sinais. Se passar → entra na mesa só como **voto informativo** no ouro (como o v4, H99). Se não passar → nada muda.
+- **Previsão:** não passa (60 dias é pouco e o custo de 0,12% é grande para o movimento de 60 min do ouro).
