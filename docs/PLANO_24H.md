@@ -14,3 +14,5 @@ Ordem = peso no resultado. Cada item: feito / em curso / pendente, com o número
 | 8 | Placar do Juiz zera a cada "ligar" | Placar pela hora da SAÍDA desde início fixo + placar do dia; curva parte do saldo real | **feito** |
 
 - Ordem limitada post-only conferida na conta demo (01/12 ~21:30 UTC): aceita, ficou PENDING, cancelamento OK. A 1ª entrada real com ela vem quando a compra das 19:33 fechar.
+
+- Auditoria completa (REA + pyflakes + integridade + segredos + serviços): `docs/AUDITORIA_2026-12-01.md`. Próximo: cobertura do laço do motor (31%).

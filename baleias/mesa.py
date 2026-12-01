@@ -308,7 +308,6 @@ def mesa():
     if time.time() - _cache["t"] < 60 and _cache["dados"]:
         return _cache["dados"]
     _buscar_estado()
-    outras = _git_json("dados/cerebros_moedas.json") or {}
     fichas = [
         _rapido("robo_minerador.json", "Minerador (H28)", "☁ na nuvem 24 h: movimento forte com volume baixo reverte; 15 min, 33 moedas, compra e venda", nuvem=True),
         _rapido("robo_v4_perp.json", "Rápido nuvem (cérebro v4)", "☁ na nuvem 24 h: TODAS as apostas do Cérebro v4 no perpétuo simulado; US$ 25 a 10×, stop 1%, lucro realizado +US$ 0,50, sai no fim da vela (H37, agressivo)", nuvem=True),

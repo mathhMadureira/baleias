@@ -4299,3 +4299,39 @@ class LacoDaMesa(unittest.TestCase):
         self.assertEqual(est["diario"][0]["conferencia"]["veredito"], "conforme: alvo")
         self.assertTrue(est["sem_regras"])
         self.assertEqual([m["de"] for m in est["conversa"]], ["radar", "analista", "risco", "operador"])   # a passagem completa
+
+
+class FluxoAoVivo(unittest.TestCase):
+    """01/12 (auditoria REA: o painel usa 8 endereços; o fluxo /api/cirurgia/stream não tinha teste): o 1º evento chega em < 3 s."""
+
+    def test_primeiro_evento(self):
+        import threading, time as _t, http.client
+        from http.server import ThreadingHTTPServer
+        from baleias import banco as Bn, painel
+        with tempfile.TemporaryDirectory() as d:
+            arq = pathlib.Path(d) / "b.db"
+            Bn.abrir(str(arq)).close()
+            est = pathlib.Path(d) / "mesa_estado.json"
+            est.write_text('{"t": 1, "ligada": true}')
+            with unittest.mock.patch.object(painel, "ESTADO_MESA", est):
+                painel.Manipulador.conexao = painel.abrir_leitura(str(arq))
+                painel.Manipulador.motor = None
+                srv = ThreadingHTTPServer(("127.0.0.1", 0), painel.Manipulador)
+                threading.Thread(target=srv.serve_forever, daemon=True).start()
+                try:
+                    c = http.client.HTTPConnection("127.0.0.1", srv.server_address[1], timeout=5)
+                    t0 = _t.time()
+                    c.request("GET", "/api/cirurgia/stream")
+                    r = c.getresponse()
+                    self.assertEqual(r.getheader("Content-Type"), "text/event-stream")
+                    linhas = []
+                    while _t.time() - t0 < 3 and not any(l.startswith(b"data: ") for l in linhas):
+                        linhas.append(r.fp.readline())
+                    dados = [l for l in linhas if l.startswith(b"data: ")]
+                    self.assertTrue(dados, f"nenhum evento em 3 s: {linhas}")
+                    self.assertEqual(json.loads(dados[0][6:]), {"t": 1, "ligada": True})
+                    c.close()
+                finally:
+                    srv.shutdown()
+                    srv.server_close()
+                    painel.Manipulador.conexao.close()
