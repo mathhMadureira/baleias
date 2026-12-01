@@ -3888,3 +3888,41 @@ class FerramentasEquipe(unittest.TestCase):
             t = (self.PASTA / arq).read_text()
             for proibido in ("restart", "ordem_bingx.py\", \"abrir\", \"BTC", "write_text(", "desligar\""):
                 self.assertNotIn(proibido, t, f"{arq} não pode mudar nada ({proibido})")
+
+
+class RaciocinioMesa(unittest.TestCase):
+    """01/12: o raciocínio passo a passo do Analista é a MESMA regra de entrada, explicada; 5/5 ⇔ a regra entra."""
+
+    def _m(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_rac", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        return M
+
+    def test_equivale_a_regra(self):
+        M = self._m()
+        rnd = random.Random(7)
+        for _ in range(400):
+            v2 = {"eventos": rnd.choice([[], [("troca de cor", "compra")], [("engolfo", "venda")], [("a", "compra"), ("b", "venda")]]),
+                  "local": rnd.choice([[], ["na MMA20 subindo"]]), "estado": rnd.choice(["largo", "tendência", "estreito"]),
+                  "maximas_seguidas": rnd.randint(0, 5), "minimas_seguidas": rnd.randint(0, 5)}
+            ver = {"compra": rnd.choice([[], ["colado na RESISTÊNCIA"]]), "venda": rnd.choice([[], ["força COMPRADORA 2×"]])}
+            r = M.raciocinio(ver, v2)
+            for l in ("compra", "venda"):
+                ev = [n for n, s in v2["eventos"] if s == l]
+                cont = v2["maximas_seguidas"] if l == "compra" else v2["minimas_seguidas"]
+                regra = not ver[l] and bool(ev) and bool(v2["local"]) and v2["estado"] != "largo" and cont < 3
+                self.assertEqual(r[l]["passam"] == 5, regra)
+                self.assertEqual(len(r[l]["falta"]), 5 - r[l]["passam"])
+
+
+class PainelHTML(unittest.TestCase):
+    """01/12: id repetido no painel fez a conversa dos agentes sumir (o REA mostrou no print); todo id é único."""
+
+    def test_ids_unicos(self):
+        import re as _re
+        from collections import Counter
+        t = (RAIZ / "cirurgia.html").read_text()
+        ids = _re.findall(r'\bid="([^"$]+)"', t)
+        rep = [k for k, n in Counter(ids).items() if n > 1]
+        self.assertEqual(rep, [], f"ids repetidos: {rep}")

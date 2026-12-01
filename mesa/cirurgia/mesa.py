@@ -157,6 +157,7 @@ def analisar(chk, base):
             d["modo"], d["evento"] = "faixa", sinal
     d["lado"] = lado
     d["barreiras"] = {k: v[:2] for k, v in ver.items()}
+    d["raciocinio"] = raciocinio(ver, v2)
     d["votos"] = votos(d, ver, v2)
     try:                                                         # H96: fluxo de ordens (clone do order-flow-mcp) — voto só informativo
         flx = _fluxo().ler(base)
@@ -188,6 +189,24 @@ def _fluxo():
 
 CATEGORIAS = [("Estrutura", ("SUPORTE", "RESISTÊNCIA")), ("Velas", ("pavio", "reversão", "repique")), ("Força", ("força",)),
               ("Livro", ("livro",)), ("Médias", ("MME20", "imagem de força"))]
+
+
+def raciocinio(ver, v2):
+    """01/12 (dono: "melhorias no pensamento e na tomada de decisão"): a regra principal, condição por condição, para COMPRA e VENDA,
+    com o número de cada uma e o que falta para entrar. Não muda a decisão (é a MESMA regra de analisar); só a torna explícita."""
+    out = {}
+    for l in ("compra", "venda"):
+        ev = [n for n, s in v2.get("eventos", []) if s == l]
+        cont = v2.get("maximas_seguidas", 0) if l == "compra" else v2.get("minimas_seguidas", 0)
+        bs = list(ver.get(l) or [])
+        conds = [{"c": "evento do método a favor", "ok": bool(ev), "n": ", ".join(ev) or "nenhum"},
+                 {"c": "num local (MMA20, MMA200 ou estreito)", "ok": bool(v2.get("local")), "n": ", ".join(v2.get("local") or []) or "longe das médias"},
+                 {"c": "estado não é largo", "ok": v2.get("estado") != "largo", "n": str(v2.get("estado"))},
+                 {"c": "menos de 3 barras seguidas", "ok": cont < 3, "n": f"{cont} seguidas"},
+                 {"c": "nenhuma barreira da checagem", "ok": not bs, "n": "; ".join(bs) or "nenhuma"}]
+        falta = [x["c"] + f" ({x['n']})" for x in conds if not x["ok"]]
+        out[l] = {"condicoes": conds, "passam": sum(x["ok"] for x in conds), "total": len(conds), "falta": falta}
+    return out
 
 
 def votos(d, ver, v2):
@@ -398,6 +417,14 @@ def main():
     def papel(pid, texto, agora=None):
         st["papeis"][pid].update({"agora": texto, "t": agora or time.time()})
 
+    st["conversa"] = (ant.get("conversa") or [])[-120:] if ant and not SECO else []
+
+    def msg(de, para, texto, dados=None):
+        """01/12 (dono: "melhorias no fluxo e na comunicação entre os agentes"): cada passagem de trabalho vira uma mensagem
+        endereçada (de → para) com os dados que o próximo agente usa. É o registro do que um agente entregou ao outro."""
+        st["conversa"].append({"t": time.time(), "de": de, "para": para, "texto": texto[:300], "dados": dados or {}})
+        del st["conversa"][:-120]
+
     st["acoes"], seq = (ant.get("acoes") or [])[-60:] if ant and not SECO else [], [int(((ant or {}).get("acoes") or [{}])[-1].get("seq", 0)) if ant and (ant.get("acoes")) else 0]
 
     def acao(pid, tipo, texto, base=None, preco=None, lado=None):
@@ -422,8 +449,9 @@ def main():
                 pass
 
     def _salvar(ligada):
-        out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(st["analises"].values(), key=lambda x: (x.get("base") not in FIXOS, -x["t"]))[:30],
-               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)"}
+        an = [a for a in st["analises"].values() if not SO_FIXOS or a.get("base") in FIXOS]   # 01/12: só ouro → o scanner não mostra ativos velhos
+        out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(an, key=lambda x: (x.get("base") not in FIXOS, -x["t"]))[:30],
+               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)", "modo": ("só " + ", ".join(nome_curto(b) for b in FIXOS)) if SO_FIXOS else "todos os mercados"}
         tmp = (ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO).with_suffix(".tmp")
         tmp.write_text(json.dumps(out, ensure_ascii=False))
         tmp.replace(ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO)
@@ -471,6 +499,7 @@ def main():
             acao("juiz", "registrar", txt, f["moeda"][:-4])
             evento("juiz", txt, "saida")
             st["funil"]["fechadas"] += 1
+            msg("juiz", "todos", txt, {"resultado_usd": r})
         n_fech = len(fechadas)
         if not cmd.get("ligada"):
             for p in st["papeis"].values():
@@ -482,17 +511,23 @@ def main():
             st["voltas"] += 1
             tick = _get("/v2/quote/ticker") or []
             cands, tam = radar(tick, analisados, agora)
-            papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
-                           f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
+            if SO_FIXOS:                                           # 01/12: só o ouro — o texto antigo ("115 ativos") confundia o painel
+                papel("radar", "modo só ouro: " + (", ".join(c["nome"] for c in cands) + " escolhido" if cands else "esperando 30 s desde a última leitura"))
+            else:
+                papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
+                               f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
             novos = [c for c in cands if c["base"] not in radar_ant]  # 01/12 (dono: setas repetitivas): UMA ação por volta, só se a lista mudou
             if novos:
                 acao("radar", "escolher", f"escolheu {len(novos)}: " + ", ".join(c["nome"] for c in novos), novos[0]["base"], novos[0]["preco"])
             st["funil"]["escolhidos"] += len(cands)
+            for c in cands:
+                msg("radar", "analista", f"leia {c['nome']} ({c['seg']}, {c['var24h']:+.2f}% em 24 h)", {"base": c["base"], "preco": c["preco"]})
             radar_ant.clear()
             radar_ant.update(c["base"] for c in cands)
             prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
             abertas = {**abertas, **pendentes(agora)}                  # 30/11: ordem a caminho conta como posição (passou de 3 com 4)
-            papel("analista", f"lendo em paralelo: {', '.join(c['nome'] for c in cands)}")
+            if cands:                                              # 01/12: sem ativo na volta, não sobrescreve com "lendo em paralelo:" vazio
+                papel("analista", f"lendo em paralelo: {', '.join(c['nome'] for c in cands)}")
             st["lendo"] = [{"base": c["base"], "nome": c["nome"]} for c in cands]
             if cands:
                 st["foco"] = {"t": time.time(), "base": cands[0]["base"], "nome": cands[0]["nome"], "acao": "Lendo " + cands[0]["nome"]}
@@ -517,6 +552,7 @@ def main():
                 resumo = (f"{c['nome']} {d['preco']:g}: " + (f"{d['lado'].upper()} com {d['evento']}" if d["lado"] else "sem entrada") +
                           f" | estado {v2.get('estado', '?')}, força {d['forca']:.2f}×, livro {d['livro']:.2f}×")
                 st["analises"][c["base"]] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"], "var24h": c["var24h"],
+                                             "raciocinio": d.get("raciocinio"), "votos": d.get("votos"), "v4_p": d.get("v4_p"),
                                              "lado": d["lado"], "evento": d.get("evento"), "modo": d.get("modo"), "estado": v2.get("estado"), "local": v2.get("local"),
                                              "forca": round(d["forca"], 2), "livro": round(d["livro"], 2), "sup": d.get("sup"), "res": d.get("res"),
                                              "barreiras": d["barreiras"], "atr15": d.get("atr15")}
@@ -534,6 +570,16 @@ def main():
                         pass
                 st["funil"]["lidos"] += 1
                 acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])   # cada leitura real (moedas mudam a cada volta)
+                rc = d.get("raciocinio") or {}
+                if d["lado"]:
+                    msg("analista", "risco", f"{c['nome']}: {d['lado'].upper()} com {d.get('evento')} — {rc.get(d['lado'], {}).get('passam')}/5 condições; avalie stop e alvo",
+                        {"base": c["base"], "lado": d["lado"], "preco": d["preco"], "sup": d.get("sup"), "res": d.get("res"), "atr15": d.get("atr15")})
+                else:
+                    melhor = max(("compra", "venda"), key=lambda l: rc.get(l, {}).get("passam", 0))
+                    falta = (rc.get(melhor) or {}).get("falta") or []
+                    msg("analista", "juiz", f"{c['nome']}: sem entrada. Mais perto: {melhor} ({(rc.get(melhor) or {}).get('passam', 0)}/5); falta: "
+                        + ("; ".join(falta[:2]) or "—") + ". Guarde na sombra.", {"base": c["base"], "compra": (rc.get("compra") or {}).get("passam"),
+                                                                              "venda": (rc.get("venda") or {}).get("passam")})
                 st["candidato"] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"],
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
                 st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
@@ -549,6 +595,7 @@ def main():
                     acao("risco", "vetar", txt, c["base"], d.get("sup") if d["lado"] == "compra" else d.get("res"), d["lado"])
                     evento("risco", txt, "veto")
                     st["funil"]["vetos"] += 1
+                    msg("risco", "analista", txt, {"base": c["base"], "lado": d["lado"]})
                     livro.registrar("recusa", txt)
                     continue
                 txt = f"APROVA {c['nome']} {d['lado']}: stop {plano['stop']:.2%}, alvo {plano['alvo']:.2%}, risco {RISCO:.0%} da carteira"
@@ -556,6 +603,7 @@ def main():
                 acao("risco", "aprovar", txt, c["base"], d.get("sup") if d["lado"] == "compra" else d.get("res"), d["lado"])
                 evento("risco", txt, "aprova")
                 st["funil"]["aprovados"] += 1
+                msg("risco", "operador", txt + " — pode clicar", {"base": c["base"], "lado": d["lado"], **plano})
                 if SECO:
                     papel("operador", f"(teste) mandaria {d['lado']} {c['nome']} ao motor; nada enviado")
                     evento("operador", f"(teste) ordem NÃO enviada: {d['lado']} {c['nome']}", "ordem")
@@ -566,6 +614,7 @@ def main():
                 acao("operador", "clicar", txt, c["base"], d["preco"], d["lado"])
                 evento("operador", txt, "ordem")
                 st["funil"]["ordens"] += 1
+                msg("operador", "vigia", f"ordem {o['id']} enviada: {d['lado']} {c['nome']} — vigie stop {plano['stop']:.2%} e alvo {plano['alvo']:.2%}", {"ordem": o["id"], "base": c["base"]})
                 livro.registrar("ordem", txt, {"ordem": o["id"], "par": o["moeda"]})
                 abertas = {**abertas, o["moeda"]: {"lado": d["lado"]}}       # não abre duas no mesmo ativo nesta volta
             est = _json(ORDENS_EST, {}) or {}
@@ -578,6 +627,7 @@ def main():
             papel("vigia", " | ".join(leituras) if leituras else (f"{len(abertas)} posição(ões) aberta(s)" if abertas else "nenhuma posição aberta"))
             for par, motivo, out in saidas:
                 evento("vigia", f"SAIR {nome_curto(par[:-4])}: {motivo}", "saida")
+                msg("vigia", "juiz", f"mandei sair de {nome_curto(par[:-4])}: {motivo}", {"par": par})
                 acao("vigia", "sair", f"mandou sair de {nome_curto(par[:-4])}", par[:-4])
                 livro.registrar("saida", f"pedido de saída {par}: {motivo}")
             if not st["papeis"]["juiz"]["t"] or agora - st["papeis"]["juiz"]["t"] > 120:

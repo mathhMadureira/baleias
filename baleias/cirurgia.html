@@ -18,7 +18,7 @@ nav{display:flex;align-items:center;gap:14px;padding:6px 0 10px;border-bottom:1p
 .pill i{width:7px;height:7px;border-radius:50%;background:#555}.pill.on i{background:var(--up);box-shadow:0 0 10px var(--up);animation:bl 1.6s infinite}
 @keyframes bl{50%{opacity:.35}}
 .sp{flex:1}
-.ags{order:1}.mid{order:2}.func{order:3}.hero{order:4}.low{order:5}nav,#alerta{order:0}
+.ags{order:1}.duo{order:2}.mid{order:3}.func{order:4}.hero{order:5}.low{order:6}nav,#alerta{order:0}
 .hero{display:grid;grid-template-columns:1fr 420px;gap:14px;align-items:end}
 .hero h1{margin:2px 0 0;font-size:30px;line-height:1;letter-spacing:-.04em;font-weight:900}
 .hero h1 span{background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -78,18 +78,31 @@ tr.reading td:first-child:after{content:" lendo…";color:var(--lav);font-size:1
 .cu svg{filter:drop-shadow(0 2px 3px #000c)}.cu .lb{position:absolute;left:16px;top:14px;white-space:nowrap;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;color:#0b0b0e;max-width:340px;overflow:hidden;text-overflow:ellipsis}
 .cu.click:after{content:"";position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;animation:rp .5s ease-out}
 @keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(2.2);opacity:0}}
+
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 12px}.rc .ld{background:#0f0f12;border:1px solid var(--ln);border-radius:12px;padding:10px}
+.rc h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between}.rc .cd{display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:12px;padding:4px 0;border-bottom:1px solid #18181d}
+.rc .cd small{display:block;color:var(--mu);font-size:11px;word-break:break-word}.rc .fal{margin-top:8px;font-size:11px;color:var(--am)}
+.bar10{height:6px;border-radius:3px;background:#1d1d22;overflow:hidden;margin:2px 0 8px}.bar10 i{display:block;height:100%;background:var(--lav)}
+.cv{max-height:330px;overflow:auto;padding:0 14px 12px}.cv .m{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #141418;font-size:12px}
+.cv .m.new{animation:fh 1.6s}.cv .q{font-weight:700}.cv .q span{color:var(--mu);font-weight:500}
+@media(max-width:1200px){.duo{grid-template-columns:1fr}}
 @media(max-width:1200px){.ags{grid-template-columns:repeat(3,1fr)}.mid,.low,.hero{grid-template-columns:1fr}.fun{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div id="cur"></div>
 <div class="wrap">
  <nav><div class="logo"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M10 30a22 22 0 0 1 44 0v26l-7-5-7 5-8-5-8 5-7-5-7 5z" fill="#ede9fe"/><rect x="23" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/><rect x="35" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/></svg>Baleias</div>
-  <span class="mu">mesa de day trade · 6 agentes · 1 executor</span><div class="sp"></div>
+  <span class="mu" id="modo">mesa de day trade · 6 agentes · 1 executor</span><div class="sp"></div>
   <div class="pill" id="wk"><i></i><span id="wkt">…</span></div><div class="pill num" id="utc">--:--:-- UTC</div><div class="pill" id="conta">demo BingX</div><div class="pill num" id="patn">$—</div></nav>
  <div id="alerta"></div>
  <div class="hero"><div><h1><span>Sua mesa, operada por agentes.</span></h1>
   <p>O Radar escolhe, o Analista lê, o Risco aprova ou veta, só o Operador clica, o Vigia cuida das posições e o Juiz registra. Tudo o que aparece aqui foi gravado pela mesa agora — nenhum número é de enfeite.</p></div>
   <div class="eqb"><div style="display:flex;justify-content:space-between"><span class="mu">Patrimônio (demo)</span><span class="num" id="wl"></span></div><div class="b num" id="bal">—</div><div id="eqc"></div></div></div>
  <div class="ags" id="ags"></div>
+ <div class="duo">
+  <div class="card"><div class="ct"><b>Raciocínio do Analista, passo a passo</b><span class="mu" id="rcn"></span></div><div class="rc" id="rc"></div></div>
+  <div class="card"><div class="ct"><b>Conversa entre os agentes</b><span class="mu" id="cvn"></span></div><div class="cv" id="conv"></div></div>
+ </div>
  <div class="card func"><div class="ct"><b>Como um ativo vira operação</b><span class="mu" id="fund"></span></div><div class="fun" id="fun"></div>
   <div class="ct" style="padding-top:0"><span class="mu">Por que não entrou — barreiras nas leituras atuais</span></div><div class="why" id="why"></div></div>
  <div class="mid">
@@ -167,12 +180,24 @@ function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
  let n=0,g=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}$('wl').innerHTML=`<span class="${pat>=cap?'up':'dn'}">${(pat/cap).toFixed(3)}×</span> · ${n} op · <span class="up">${g}W</span> <span class="dn">${n-g}L</span>`;
  const cv=(d.curva||[]).map(x=>({time:Math.round(x[0]),value:x[1]})).filter((x,i,a)=>i===0||x.time>a[i-1].time);if(cv.length){eqs.setData(cv);eqc.timeScale().fitContent()}
  const fo=d.foco||{};if(seguir&&fo.base&&fo.base!==ultBase){ultBase=fo.base;sel=fo.base;velasDe(sel)}if(!sel){sel='NCCOGOLD2USD';velasDe(sel)}
- desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);
+ desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);desenharRaciocinio(d);desenharConversa(d);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;
  const an=d.analises||[],a=an.find(x=>x.base===sel);$('cn').textContent=a?a.nome:sel;$('cv').innerHTML=a?`<span class="${a.var24h>=0?'up':'dn'}">${(+a.var24h).toFixed(2)}% 24 h</span>`:'';
  $('cs').textContent=seguir?'seguindo o que a mesa lê':'você escolheu · clique no nome para voltar a seguir';$('cn').onclick=()=>{seguir=true;ultBase=null;desenhar()};
  const lado=a&&a.lado;$('bB').classList.toggle('dim',lado!=='compra');$('bS').classList.toggle('dim',lado!=='venda');
  const ab=c.abertas||[];$('pos').innerHTML=ab.map(p=>`<div data-b="${p.base}"><span><b>${esc(p.nome)}</b> <span class="${p.lado==='compra'?'up':'dn'}">${p.lado==='compra'?'compra':'venda'}</span></span><span class="num ${(p.resultado||0)>=0?'up':'dn'}">${usd(p.resultado)}</span></div>`).join('')||'<div class="mu">nenhuma</div>';
  const pa=ab.find(x=>x.base===sel);$('fs').textContent=pa?fx(pa.stop):'—';$('fa').textContent=pa?fx(pa.alvo):'—';niveis()}
+
+let ultConv=0;
+function desenharRaciocinio(d){const an=d.analises||[],a=an.find(x=>x.base===sel)||an[0];if(!a||!a.raciocinio){$('rc').innerHTML='<div class="mu">esperando a próxima leitura</div>';return}
+ $('rcn').textContent=`${a.nome} · ${hm(a.t)} · ${a.lado?('ENTRADA: '+a.lado.toUpperCase()):'sem entrada'}`;
+ $('rc').innerHTML=['compra','venda'].map(l=>{const r=a.raciocinio[l]||{};const pct=Math.round(100*(r.passam||0)/(r.total||5));
+  return `<div class="ld"><h4><span class="${l==='compra'?'up':'dn'}">${l.toUpperCase()}</span><span class="num">${r.passam??'—'}/${r.total??5}</span></h4><div class="bar10"><i style="width:${pct}%"></i></div>
+  ${(r.condicoes||[]).map(c=>`<div class="cd"><span class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'}</span><span>${esc(c.c)}<small>${esc(c.n)}</small></span></div>`).join('')}
+  <div class="fal">${(r.falta||[]).length?'falta: '+esc(r.falta.map(x=>x.split(' (')[0]).join(' · ')):'tudo passa — entrada'}</div></div>`}).join('')}
+function desenharConversa(d){const cv=(d.conversa||[]).slice(-40).reverse(),P=Object.fromEntries(AG.map(g=>[g.id,g]));$('cvn').textContent=`${(d.conversa||[]).length} mensagens`;
+ const nm=id=>P[id]?`${P[id].e} ${P[id].n}`:(id==='todos'?'👥 todos':esc(id));
+ $('conv').innerHTML=cv.map(m=>`<div class="m ${m.t>ultConv&&ultConv?'new':''}"><span class="mu num">${hm(m.t)}</span><span><div class="q">${nm(m.de)} <span>→ ${nm(m.para)}</span></div>${esc(m.texto)}</span></div>`).join('')||'<div class="mu">sem mensagens ainda</div>';
+ ultConv=Math.max(ultConv,...(d.conversa||[]).map(m=>m.t||0),0)}
 // setas: só ações reais gravadas pela mesa (d.acoes com seq); sem ação nova, a seta fica parada e some depois de 8 s
 let ultSeq=null;const fila=[];
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();const y=Math.min(innerHeight-28,Math.max(8,r.top+r.height*fy));return[Math.min(innerWidth-60,r.left+r.width*fx),y]}
