@@ -3991,3 +3991,36 @@ class ExperimentoRapido(unittest.TestCase):
         self.assertAlmostEqual(plano["alvo"], M.EXP_ALVO_X * plano["stop"], places=4)
         plano, veto = M.risco(d, {}, {"pode_operar": False, "travas": [{"motivo": "3 stops"}]})
         self.assertIsNone(plano)                                             # as proteções continuam valendo no experimento
+
+
+class CarteiraPapelBugs(unittest.TestCase):
+    """01/12 (achados do Wealth Operator): a base do BOVA11 é o fechamento ANTES do início; o 'ver' grava a carteira nova."""
+
+    def _m(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("carteira_bug", pathlib.Path(__file__).parent.parent / "mesa" / "wealth" / "carteira_papel.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        return M
+
+    def test_base_antes_do_inicio(self):
+        import io, time as _t
+        M = self._m()
+        hoje = int(_t.time())
+        ontem_fech, hoje_fech = hoje - 86400, hoje - 600
+        corpo = _js.dumps({"chart": {"result": [{"timestamp": [ontem_fech, hoje_fech],
+                                                 "indicators": {"quote": [{"close": [100.0, 99.0]}]}}]}}).encode()
+        with unittest.mock.patch.object(M.urllib.request, "urlopen", side_effect=[io.BytesIO(corpo), OSError("sem CDI")]):
+            r = M.referencias(hoje - 3600)                   # carteira começou há 1 h: base = fechamento de ontem
+        self.assertAlmostEqual(r["BOVA11"], -0.01, places=6)
+
+    def test_ver_grava_carteira_nova(self):
+        M = self._m()
+        with tempfile.TemporaryDirectory() as d:
+            M.ARQ = pathlib.Path(d) / "c.json"
+            with unittest.mock.patch.object(M, "referencias", lambda i: {}):
+                M.main(["x", "ver"])
+            self.assertTrue(M.ARQ.exists())
+            i1 = _js.loads(M.ARQ.read_text())["inicio"]
+            with unittest.mock.patch.object(M, "referencias", lambda i: {}):
+                M.main(["x", "ver"])
+            self.assertEqual(_js.loads(M.ARQ.read_text())["inicio"], i1)

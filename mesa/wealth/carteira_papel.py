@@ -31,7 +31,7 @@ def referencias(inicio):
         d = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read())["chart"]["result"][0]
         cl = [x for x, t in zip(d["indicators"]["quote"][0]["close"], d["timestamp"]) if x]
         ts = [t for x, t in zip(d["indicators"]["quote"][0]["close"], d["timestamp"]) if x]
-        base = [x for x, t in zip(cl, ts) if t <= inicio + 86400] or cl[:1]
+        base = [x for x, t in zip(cl, ts) if t < inicio] or cl[:1]   # 01/12 (bug achado pelo Wealth Operator): último fechamento ANTES do início
         out["BOVA11"] = cl[-1] / base[-1] - 1
     except Exception:
         pass
@@ -45,14 +45,16 @@ def referencias(inicio):
     return out
 
 
-def ler(arq=ARQ):
+def ler(arq=None):
+    arq = arq or ARQ
     try:
         return json.loads(arq.read_text())
     except (OSError, ValueError):
         return {"inicio": time.time(), "capital": CAPITAL, "caixa": CAPITAL, "posicoes": {}, "historico": []}
 
 
-def salvar(c, arq=ARQ):
+def salvar(c, arq=None):
+    arq = arq or ARQ
     arq.parent.mkdir(parents=True, exist_ok=True)
     arq.write_text(json.dumps(c, ensure_ascii=False, indent=1))
 
@@ -88,6 +90,8 @@ def main(argv):
         print(__doc__)
         return 2
     c = ler()
+    if not ARQ.exists():                                    # 01/12 (bug achado pelo Wealth Operator): sem isto o início renascia a cada "ver"
+        salvar(c)
     if argv[1] == "comprar":
         px = preco(argv[2])
         q = comprar(c, argv[2], float(argv[3]), argv[4] if len(argv) > 4 else "", px)
