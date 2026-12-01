@@ -2165,3 +2165,12 @@ Famílias com estudo sério ainda não testadas aqui (catálogo completo em docs
 - **H109 — momento intradiário (Gao, Han, Li & Zhou, JFE 2018; Baltussen et al. 2021, 60+ futuros).** Ouro GC=F, velas de 1 h (Yahoo, ~2 anos). Sinal = retorno de 20:00 UTC da véspera até 14:00 UTC; positivo → compra às 19:00 UTC, negativo → venda; sai às 20:00 UTC; custo 0,12%. Critério: ≥ 100 operações, média líquida > 0, t por dia ≥ 2, metades positivas.
 - **Previsão:** nenhuma passa com 0,12% (as duas pegam movimentos de 1 h a algumas horas; o ATR de 1 h do ouro é ~0,2%).
 - **Resultado H108/H109 (01/12/2026, `lab/h108_h109_ouro.py`):** ORB Londres 08:00 — 48 op., acerto 8,3%, líquido −0,143%, t −2,23. ORB Nova York 13:30 — 48 op., acerto 29,2%, **bruto +0,091%**, líquido −0,030%, t −0,42 (o mais perto de pagar entre todas as famílias testadas no ouro, mas não paga 0,12%). Momento intradiário — 463 op., bruto −0,008%, líquido −0,128%, t −10,79. **Nenhuma passa; nada muda na mesa.**
+
+## H110 (01/12/2026, plano de 24 h) — PRÉ-REGISTRO: as famílias com CUSTO REAL da BingX e entrada por ordem limitada
+- **Fonte do custo:** artigo oficial "BingX TradFi Fee Overview" (lido com o REA): usuário comum 0,02% ordem limitada (maker), 0,05% a mercado (taker); o ouro NCCOGOLD2USD é TradFi.
+- **Modelo A (como hoje):** entra a mercado e sai a mercado: 0,10% + 0,01% de escorregão = 0,11%.
+- **Modelo B (ordem limitada):** ordem limitada no fechamento da vela do sinal, vale 3 velas; só enche se a mínima (compra) ficar ABAIXO do preço ou a máxima (venda) ACIMA (tocar não basta). Não encheu = não opera. Alvo como ordem limitada (0,02%); stop e prazo a mercado (0,05% + 0,01%).
+- **Famílias (regras iguais às dos testes anteriores):** ORB Nova York 5 min (H108), recuo do Velez 15 min (H104), EMA 13×55 15 min (H105), RSI3 5 min (H106), e prazo maior: EMA 20×50 em 1 h e em 4 h (stop 2 ATR, alvo 3 ATR, prazo 24/48 velas), rompimento de 20 velas em 4 h (Donchian, stop 2 ATR, alvo 4 ATR).
+- **Dados:** GC=F Yahoo: 5 e 15 min (60 dias), 1 h (2 anos); 4 h montado do 1 h.
+- **Critério (escrito antes):** passa a regra com ≥ 40 operações, média líquida > 0 no modelo B, t por dia ≥ 2,6 (≈ 7 regras × 2 modelos) e as duas metades positivas. Só a que passar vira a regra congelada da mesa (demo), com ordem limitada.
+- **Previsão:** no máximo uma passa, e no prazo de 1 h ou 4 h.
