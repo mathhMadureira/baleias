@@ -4335,3 +4335,39 @@ class FluxoAoVivo(unittest.TestCase):
                     srv.shutdown()
                     srv.server_close()
                     painel.Manipulador.conexao.close()
+
+
+class VoltaDoMotor(CorretoraDemoH71):
+    """01/12 (auditoria: laço do motor com 31% de cobertura): ordem da mesa → volta do motor → posição com stop na corretora (falsa)
+    → ordem marcada "executada". Pastas temporárias; nada sai da máquina."""
+
+    def test_ordem_da_mesa_vira_posicao(self):
+        import importlib.util as _iu, sys as _s, time as _t, json as _j
+        pasta = pathlib.Path(__file__).resolve().parent.parent / "mesa" / "operar"
+        _s.path.insert(0, str(pasta))
+        try:
+            spec = _iu.spec_from_file_location("motor_volta", pasta / "motor.py")
+            Mo = _iu.module_from_spec(spec); spec.loader.exec_module(Mo)
+        finally:
+            _s.path.remove(str(pasta))
+        d = pathlib.Path(tempfile.mkdtemp())
+        Mo.EQUIPE = d
+        Mo.ORDENS, Mo.ORDENS_EST, Mo.CETICO = d / "ordens.jsonl", d / "ordens_estado.json", d / "cetico.json"
+        Mo.C.PASTA = d
+        f = self._falsa(Mo.C)
+        Mo.C.conectar = lambda agente, permitir_travada=False: f
+        for nome in ("falar", "acordar", "quadro"):
+            setattr(Mo, nome, lambda *a, **k: None)
+        Mo.ler_radar = lambda agora: {}
+        agora = _t.time()
+        Mo.ORDENS.write_text(_j.dumps({"id": "o1", "t": agora - 5, "tipo": "abrir", "moeda": "AUSDT", "lado": "compra", "preco_ref": 100.0,
+                                       "stop_pct": 0.01, "alvo_pct": 0.02, "prazo_min": 60, "risco_pct": 0.02, "teto": 0.003, "validade_min": 3,
+                                       "conf": "exp:ORB Nova York", "por": "mesa", "tese": "teste"}) + "\n")
+        Mo.volta(agora)
+        Mo.volta(agora + 1)
+        conta = _j.loads((d / "laboratorio.json").read_text())
+        a = conta["abertas"]["AUSDT"]
+        self.assertEqual((a["lado"], a["ordem"], a["conf"], a["por"]), ("compra", "o1", "exp:ORB Nova York", "mesa"))
+        self.assertTrue(any(g[1] == "stop" for g in f.gat.values()))             # stop na corretora
+        self.assertEqual(_j.loads(Mo.ORDENS_EST.read_text())["o1"]["estado"], "executada")
+        self.assertTrue((d / "briefing.json").exists())

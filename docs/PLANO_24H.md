@@ -15,4 +15,4 @@ Ordem = peso no resultado. Cada item: feito / em curso / pendente, com o número
 
 - Ordem limitada post-only conferida na conta demo (01/12 ~21:30 UTC): aceita, ficou PENDING, cancelamento OK. A 1ª entrada real com ela vem quando a compra das 19:33 fechar.
 
-- Auditoria completa (REA + pyflakes + integridade + segredos + serviços): `docs/AUDITORIA_2026-12-01.md`. Próximo: cobertura do laço do motor (31%).
+- Auditoria completa (REA + pyflakes + integridade + segredos + serviços): `docs/AUDITORIA_2026-12-01.md`. Teste da volta do motor (ordem da mesa → posição com stop → executada) acrescentado.

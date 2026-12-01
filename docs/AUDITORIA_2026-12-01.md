@@ -11,5 +11,5 @@
 | Estado e sombra | leitura de todos os JSON + 3.076 linhas da sombra | 0 arquivos ruins | — |
 | Segredos | busca no que vai ao GitHub + histórico | nada encontrado | — |
 | Serviços | systemd | 5 serviços e 4 agendamentos ativos, 0 com falha | — |
-| Testes | `unittest` + coverage | todos passam; cobertura: mesa.py 29% → 72%, painel 70% → 80%, `baleias/mesa.py` 83%, corretora 54% → 61%, motor 31% | motor (laço `operar/motor.py`) segue o mais baixo → próximo |
+| Testes | `unittest` + coverage | todos passam; cobertura: mesa.py 29% → 72%, painel 70% → 80%, `baleias/mesa.py` 83%, corretora 54% → 61%, motor 31% → ver PLANO | teste `VoltaDoMotor`: ordem da mesa → volta → posição com stop → "executada" |
 | Placar | leitura do código | zerava a cada "ligar" e perdia operação aberta antes do "ligar" | placar pela saída desde início fixo + placar do dia |
