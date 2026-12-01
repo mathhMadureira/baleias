@@ -4024,3 +4024,25 @@ class CarteiraPapelBugs(unittest.TestCase):
             with unittest.mock.patch.object(M, "referencias", lambda i: {}):
                 M.main(["x", "ver"])
             self.assertEqual(_js.loads(M.ARQ.read_text())["inicio"], i1)
+
+
+class RegistroAgentesIA(unittest.TestCase):
+    """01/12: agentes de IA anotam começo/fim de tarefa para o painel; nome e estado são validados; texto é cortado."""
+
+    def test_registro(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("registrar_t", pathlib.Path(__file__).parent.parent / "mesa" / "ferramentas" / "registrar.py")
+        R = _iu.module_from_spec(spec); spec.loader.exec_module(R)
+        with tempfile.TemporaryDirectory() as d:
+            eq = pathlib.Path(d)
+            R.registrar("inicio", "Juiz", "placar", equipe=eq, agora=100)
+            R.registrar("fim", "juiz", "x" * 500, equipe=eq, agora=160)
+            st = _js.loads((eq / "agentes_ia.json").read_text())
+            self.assertEqual(st["juiz"]["estado"], "pronto")
+            self.assertEqual(st["juiz"]["tarefas"], 1)
+            self.assertEqual(len(st["juiz"]["resultado"]), R.TEXTO_MAX)
+            self.assertEqual(len((eq / "agentes_ia.jsonl").read_text().splitlines()), 2)
+            with self.assertRaises(ValueError):
+                R.registrar("inicio", "hacker", "x", equipe=eq)
+            with self.assertRaises(ValueError):
+                R.registrar("abrir", "juiz", "x", equipe=eq)

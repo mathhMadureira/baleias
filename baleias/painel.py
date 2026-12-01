@@ -380,6 +380,12 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._enviar(200, arq.read_bytes(), "application/javascript" if nome.endswith(".js") else "text/plain; charset=utf-8")
             else:
                 self._enviar(404, b"", "text/plain")
+        elif self.path.startswith("/api/equipe-ia"):     # 01/12: o que cada agente de IA do OpenBot está fazendo (ferramentas/registrar.py)
+            try:
+                corpo = json.loads((ESTADO_MESA.parent / "agentes_ia.json").read_text())
+            except (OSError, ValueError):
+                corpo = {}
+            self._enviar(200, json.dumps(corpo, ensure_ascii=False).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/mercado"):
             self._enviar(200, json.dumps(_mercado(self.path)).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/tique"):
