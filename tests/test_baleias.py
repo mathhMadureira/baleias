@@ -3807,3 +3807,84 @@ class BingXRelogio(unittest.TestCase):
         with unittest.mock.patch.object(M.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError("x"))):
             b._relogio()
         self.assertIsNone(b.desvio_ms)
+
+
+class TravaExecutor(unittest.TestCase):
+    """01/12 (guardrail em código): com a mesa ligada, ordem_bingx.py e motor.py recusam abrir/sair/aprovar/vetar/set/bloquear
+    de quem não é a mesa (BALEIAS_EXECUTOR=mesa); 'ver' segue livre. Com a mesa desligada, nada muda."""
+
+    def _mod(self, arq, nome):
+        import importlib.util as _iu, sys as _s
+        pasta = pathlib.Path(__file__).resolve().parent.parent / "mesa" / "operar"
+        _s.path.insert(0, str(pasta))
+        try:
+            spec = _iu.spec_from_file_location(nome, pasta / arq)
+            M = _iu.module_from_spec(spec)
+            spec.loader.exec_module(M)
+        finally:
+            _s.path.remove(str(pasta))
+        return M
+
+    def test_recusa_com_a_mesa_ligada(self):
+        import io, contextlib
+        for arq in ("ordem_bingx.py", "motor.py"):
+            M = self._mod(arq, "trava_" + arq[:-3])
+            with tempfile.TemporaryDirectory() as d:
+                eq = pathlib.Path(d)
+                M.EQUIPE = eq
+                (eq / "mesa_cmd.json").write_text('{"ligada": true}')
+                with unittest.mock.patch.dict(_os.environ, {"BALEIAS_EXECUTOR": ""}):
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf), self.assertRaises(SystemExit) as cm:
+                        M.recusar_se_nao_for_a_mesa("abrir")
+                    self.assertEqual(cm.exception.code, 2)
+                    self.assertIn('"recusado"', buf.getvalue())
+                with unittest.mock.patch.dict(_os.environ, {"BALEIAS_EXECUTOR": "mesa"}):
+                    M.recusar_se_nao_for_a_mesa("sair")               # a mesa passa
+                (eq / "mesa_cmd.json").write_text('{"ligada": false}')
+                with unittest.mock.patch.dict(_os.environ, {"BALEIAS_EXECUTOR": ""}):
+                    M.recusar_se_nao_for_a_mesa("abrir")              # mesa desligada: o dono pode usar as ferramentas
+
+    def test_mesa_se_identifica_ao_sair(self):
+        texto = (pathlib.Path(__file__).resolve().parent.parent / "mesa" / "cirurgia" / "mesa.py").read_text()
+        self.assertIn('"BALEIAS_EXECUTOR": "mesa"', texto)
+
+
+class FerramentasEquipe(unittest.TestCase):
+    """01/12 (guia de habilidades da Anthropic, lido com o REA): scripts prontos com saída JSON para os agentes; validador de habilidade."""
+    PASTA = pathlib.Path(__file__).resolve().parent.parent / "mesa" / "ferramentas"
+
+    def _mod(self, arq):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("ferr_" + arq[:-3], self.PASTA / arq)
+        M = _iu.module_from_spec(spec)
+        spec.loader.exec_module(M)
+        return M
+
+    def test_max_pos_igual_ao_da_mesa(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_maxpos", pathlib.Path(__file__).resolve().parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        Mz = _iu.module_from_spec(spec)
+        spec.loader.exec_module(Mz)
+        self.assertEqual(self._mod("risco.py").MAX_POS, Mz.MAX_POS)
+
+    def test_validador_de_habilidade(self):
+        C = self._mod("checar_habilidade.py")
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            (p / "SKILL.md").write_text("---\nname: X\ndescription: Faz X. Use quando pedirem X.\n---\n1. Rode `/nao/existe.py`.\n")
+            r = C.checar(p)
+            self.assertFalse(r["ok"])
+            self.assertTrue(any("não existe" in e for e in r["erros"]))
+            self.assertTrue(any("evals.json" in e for e in r["erros"]))
+            (p / "SKILL.md").write_text("---\nname: X\ndescription: Faz X. Use quando pedirem X.\n---\n1. Faça X.\n")
+            (p / "evals.json").write_text(_js.dumps({"cenarios": [{"pedido": f"p{i}", "esperado": f"e{i}"} for i in range(3)]}))
+            self.assertTrue(C.checar(p)["ok"])
+            (p / "SKILL.md").write_text("---\nname: X\ndescription: Faz X.\n---\n1. Faça X.\n")
+            self.assertTrue(any("QUANDO" in e for e in C.checar(p)["erros"]))
+
+    def test_scripts_so_leem(self):
+        for arq in ("saude.py", "juiz.py", "risco.py"):
+            t = (self.PASTA / arq).read_text()
+            for proibido in ("restart", "ordem_bingx.py\", \"abrir\", \"BTC", "write_text(", "desligar\""):
+                self.assertNotIn(proibido, t, f"{arq} não pode mudar nada ({proibido})")

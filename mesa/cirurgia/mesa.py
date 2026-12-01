@@ -297,7 +297,7 @@ def pendentes(agora):
 
 def sair(par, motivo):
     r = subprocess.run([sys.executable, "-I", str(SHARED / "operar" / "motor.py"), "sair", par, "laboratorio", motivo[:200]],
-                       capture_output=True, text=True, timeout=30)
+                       capture_output=True, text=True, timeout=30, env={**os.environ, "BALEIAS_EXECUTOR": "mesa"})  # 01/12: só a mesa passa na trava
     return (r.stdout or r.stderr).strip()[:200]
 
 
@@ -460,7 +460,7 @@ def main():
         st["curva"] = [[st["inicio"], float(conta.get("capital_inicial") or 10)]] + curva + [[agora, float(conta.get("patrimonio") or eq)]]
         st["diario"] = [{"t": f.get("saida_t"), "nome": nome_curto(f["moeda"][:-4]), "lado": f["lado"], "resultado": f.get("resultado_usd"),
                          "motivo": f.get("motivo_saida"), "tese": str(f.get("motivo") or "")[:140], "entrada": f.get("entrada"), "saida": f.get("saida")}
-                        for f in sorted(fechadas, key=lambda f: -float(f.get("saida_t") or 0)) if float(f.get("entrada_t") or 0) >= st["inicio"] and f.get("por") == "mesa"][:30]
+                        for f in sorted(fechadas, key=lambda f: -float(f.get("saida_t") or 0)) if f.get("por") == "mesa"][:30]   # 01/12: o diário mostra a história; o placar conta desde o "ligar"
         if n_fech is None:
             n_fech = len(fechadas)
         for f in fechadas[n_fech:]:                                  # ⚖️ Juiz: cada saída nova

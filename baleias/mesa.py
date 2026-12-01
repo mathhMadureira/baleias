@@ -347,9 +347,26 @@ def _precos_agora():
 
 
 def nuvem():
-    """Robôs da nuvem para o painel: posições abertas com o preço de agora, últimas operações e eventos, e o retrato do mercado."""
-    if time.time() - _nuvem["t"] < 10 and _nuvem["dados"]:
-        return _nuvem["dados"]
+    """Robôs da nuvem para o painel. 01/12 (bugfix, achado pelo ferramentas/saude.py): o cálculo leva ~8 s (preços + git show)
+    e rodava no pedido sempre que a cópia passava de 10 s. Agora o pedido devolve a última cópia na hora e renova em segundo plano;
+    só a primeira chamada depois de ligar o painel espera o cálculo."""
+    if _nuvem["dados"] is None:
+        return _nuvem_calcular()
+    if time.time() - _nuvem["t"] >= 10 and not _nuvem.get("rodando"):
+        _nuvem["rodando"] = True
+
+        def _renovar():
+            try:
+                _nuvem_calcular()
+            except Exception as ex:
+                print("nuvem falhou:", type(ex).__name__, str(ex)[:150], flush=True)
+            finally:
+                _nuvem["rodando"] = False
+        threading.Thread(target=_renovar, daemon=True, name="nuvem").start()
+    return _nuvem["dados"]
+
+
+def _nuvem_calcular():
     _buscar_estado()
     px = _precos_agora()
     robos = []

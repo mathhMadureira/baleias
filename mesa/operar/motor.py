@@ -16,6 +16,7 @@ Uso: python3 -u motor.py            (laço; o serviço baleias-motor roda isto)
 """
 import fcntl
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -440,6 +441,22 @@ def vigia():
     return len(picos)
 
 
+
+def mesa_ligada():
+    """01/12 (guardrail em código, não só no prompt — Arize "guardrails × evals"; Anthropic "Building effective agents"):
+    com a mesa cirúrgica ligada ela é o ÚNICO executor. Comandos que mudam posição só passam com BALEIAS_EXECUTOR=mesa."""
+    try:
+        return bool(json.loads((EQUIPE / "mesa_cmd.json").read_text()).get("ligada"))
+    except (OSError, ValueError):
+        return False
+
+
+def recusar_se_nao_for_a_mesa(comando):
+    if mesa_ligada() and os.environ.get("BALEIAS_EXECUTOR") != "mesa":
+        print(json.dumps({"ok": False, "recusado": comando, "motivo": "a mesa cirúrgica está ligada e é o único executor; "
+                          "agente de IA só lê (use 'ver'). Para mexer, o dono desliga a mesa: cirurgia/mesa.py desligar"}, ensure_ascii=False))
+        sys.exit(2)
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ["ver"]:
@@ -449,6 +466,8 @@ def main():
                           "ultimas_fechadas": [{x: f.get(x) for x in ("moeda", "lado", "resultado_usd", "motivo_saida")} for f in (e.get("fechadas") or [])[-10:]],
                           "patrimonio": e.get("patrimonio")}, ensure_ascii=False, indent=1, default=str))
         return
+    if a[:1] in (["set"], ["sair"], ["bloquear"]):
+        recusar_se_nao_for_a_mesa(a[0])
     if a[:1] == ["set"] and len(a) >= 5:
         print(json.dumps(mudar(a[1], json.loads(a[2]), a[3], " ".join(a[4:])), ensure_ascii=False))
         return

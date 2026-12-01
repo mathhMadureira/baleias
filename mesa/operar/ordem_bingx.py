@@ -19,6 +19,7 @@ Com aviso, a ordem só passa com --ciente "<por que desta vez é diferente>"; o 
 import argparse
 import fcntl
 import json
+import os
 import subprocess
 import sys
 import time
@@ -184,9 +185,27 @@ def decidir_cetico(oid, decisao, motivo, agora=None):
     print(f"ordem {oid} {decisao} pelo cético: {motivo[:120]}")
 
 
+
+def mesa_ligada():
+    """01/12 (guardrail em código, não só no prompt — Arize "guardrails × evals"; Anthropic "Building effective agents"):
+    com a mesa cirúrgica ligada ela é o ÚNICO executor. Comandos que mudam posição só passam com BALEIAS_EXECUTOR=mesa."""
+    try:
+        return bool(json.loads((EQUIPE / "mesa_cmd.json").read_text()).get("ligada"))
+    except (OSError, ValueError):
+        return False
+
+
+def recusar_se_nao_for_a_mesa(comando):
+    if mesa_ligada() and os.environ.get("BALEIAS_EXECUTOR") != "mesa":
+        print(json.dumps({"ok": False, "recusado": comando, "motivo": "a mesa cirúrgica está ligada e é o único executor; "
+                          "agente de IA só lê (use 'ver'). Para mexer, o dono desliga a mesa: cirurgia/mesa.py desligar"}, ensure_ascii=False))
+        sys.exit(2)
+
 def main(argv):
     if argv[:1] == ["ver"]:
         return ver()
+    if argv[:1] in (["abrir"], ["sair"], ["aprovar"], ["vetar"]):
+        recusar_se_nao_for_a_mesa(argv[0])
     if argv[:1] == ["sair"] and len(argv) >= 3:
         out = subprocess.run([sys.executable, "-I", str(AQUI / "motor.py"), "sair", _par(argv[1]), "laboratorio", " ".join(argv[2:])[:200]],
                              capture_output=True, text=True, timeout=30)
