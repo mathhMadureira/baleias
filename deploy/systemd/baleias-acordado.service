@@ -1,0 +1,9 @@
+[Unit]
+Description=Baleias: impede esta máquina de dormir enquanto a mesa roda (01/12/2026: a máquina dormiu 429 min e a mesa ficou sem vigia)
+
+[Service]
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle --who=baleias --why="mesa de day trade rodando" --mode=block sleep infinity
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -18,7 +18,7 @@ nav{display:flex;align-items:center;gap:14px;padding:6px 0 10px;border-bottom:1p
 .pill i{width:7px;height:7px;border-radius:50%;background:#555}.pill.on i{background:var(--up);box-shadow:0 0 10px var(--up);animation:bl 1.6s infinite}
 @keyframes bl{50%{opacity:.35}}
 .sp{flex:1}
-.ags{order:1}.ia{order:1}.duo{order:2}.mid{order:3}.func{order:4}.hero{order:5}.low{order:6}nav,#alerta{order:0}
+.ags{order:1}.duo{order:2}.mid{order:3}.func{order:4}.hero{order:5}.low{order:6}nav,#alerta{order:0}
 .hero{display:grid;grid-template-columns:1fr 420px;gap:14px;align-items:end}
 .hero h1{margin:2px 0 0;font-size:30px;line-height:1;letter-spacing:-.04em;font-weight:900}
 .hero h1 span{background:linear-gradient(180deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -114,7 +114,6 @@ body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #
   <p>O Radar escolhe, o Analista lê, o Risco aprova ou veta, só o Operador clica, o Vigia cuida das posições e o Juiz registra. Tudo o que aparece aqui foi gravado pela mesa agora — nenhum número é de enfeite.</p></div>
   <div class="eqb"><div style="display:flex;justify-content:space-between"><span class="mu">Patrimônio (demo)</span><span class="num" id="wl"></span></div><div class="b num" id="bal">—</div><div id="eqc"></div></div></div>
  <div class="ags" id="ags"></div>
- <div class="card ia"><div class="ct"><b>Equipe de IA do OpenBot</b><span class="mu">cada um na sua função · não executam ordem (só a mesa opera)</span></div><div class="iag" id="iag"></div></div>
  <div class="card func"><div class="ct"><b>Como um ativo vira operação</b><span class="mu" id="fund"></span></div><div class="fun" id="fun"></div>
   <div class="ct" style="padding-top:0"><span class="mu">Por que não entrou — barreiras nas leituras atuais</span></div><div class="why" id="why"></div></div>
  <div class="mid">
@@ -227,15 +226,6 @@ function mercado(M){const L=M.livro;if(L&&L.compra&&L.venda){const mx=Math.max(1
   const cp=N.filter(x=>x.lado==='compra').reduce((a,x)=>a+x.usd,0),vd=N.filter(x=>x.lado==='venda').reduce((a,x)=>a+x.usd,0);
   $('ngn').innerHTML=`<span class="up">compra ${cp.toFixed(0)} $</span> · <span class="dn">venda ${vd.toFixed(0)} $</span>`;ultNeg=Math.max(ultNeg,novo)}}
 
-// 01/12 (dono: "ligue o painel aos agentes, cada um com a sua função"): agentes de IA do OpenBot, lidos de equipe/agentes_ia.json
-const IA=[['radar','🔭','Radar','pesquisa e hipóteses'],['risco','🛡️','Risco','auditoria de risco'],['juiz','⚖️','Juiz','placar e julgamento'],['engenheiro','🔧','Engenheiro','saúde e rotas'],
- ['operador','🩺','Operador','revisa as decisões'],['memes','🐸','Memes','memecoins e golpe'],['tesouro','💰','Tesouro','ganhos grátis'],['wealth','💼','Wealth','carteira pessoal'],['baleias','🐋','Baleias','chefe e código']];
-async function equipeIA(){try{const r=await fetch('/api/equipe-ia',{cache:'no-store'});const d=await r.json();
- $('iag').innerHTML=IA.map(([id,e,n,f])=>{const a=d[id]||{},st=a.estado||'livre',cls=st==='trabalhando'?'trab':st==='pronto'?'pronto':st==='parado'?'parado':'';
-  const ha=a.t?Math.max(0,Math.round(agora()-a.t)):null,hs=ha==null?'':ha<60?`há ${ha} s`:ha<3600?`há ${Math.round(ha/60)} min`:hm(a.t);
-  const tx=st==='trabalhando'?a.tarefa:st==='pronto'?a.resultado:st==='parado'?a.motivo:'sem tarefa';
-  return `<div class="ib ${cls}" title="${esc(tx||'')}"><b>${e} ${n}</b><div class="mu">${f}</div><div class="e"><i></i>${st}${hs?' · '+hs:''}${a.tarefas?' · '+a.tarefas+' tarefas':''}</div><div class="x">${esc(tx||'—')}</div></div>`}).join('')}catch(e){}}
-setInterval(equipeIA,3000);
 // setas: só ações reais gravadas pela mesa (d.acoes com seq); sem ação nova, a seta fica parada e some depois de 8 s
 let ultSeq=null;const fila=[];
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();const y=Math.min(innerHeight-28,Math.max(8,r.top+r.height*fy));return[Math.min(innerWidth-60,r.left+r.width*fx),y]}
@@ -264,6 +254,6 @@ function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()
 setInterval(()=>D&&desenharAgentes(D),1000);
 // 01/12 (dono: "o painel está desatualizado"): a aba aberta recarrega sozinha quando o arquivo do painel muda no servidor
 let versaoMesa=null;async function versao(){try{const r=await fetch('/api/versao',{cache:'no-store'});const v=(await r.json()).mesa;if(versaoMesa&&v&&v!==versaoMesa)location.reload();versaoMesa=versaoMesa||v}catch(e){}}
-setInterval(versao,15000);versao();equipeIA();setInterval(vivo,1000);
+setInterval(versao,15000);versao();setInterval(vivo,1000);
 init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),5000);setInterval(tique,1000);
 </script></body></html>

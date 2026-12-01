@@ -19,3 +19,9 @@ geral vai para "parado"; posições abertas seguem com stop e alvo **na corretor
 | Salto de preço além do stop (gap) | **sem controle além do tamanho**: risco de 2% por operação e margem isolada | Risco | aceitar; não aumentar o risco por operação |
 | Promessa de terceiros ("39× numa noite", "92% de acerto") | resultado próprio não verificado não entra; mede-se antes | protocolo | tratar como hipótese, nunca como fato (livro, cap. 12) |
 | Dinheiro real por engano | a mesa opera só a demo VST; dinheiro real só com aprovação do dono ordem a ordem | `cirurgia/mesa.py`, Wealth | `mesa.py desligar` |
+
+## 01/12/2026 — a máquina dormiu 429 min (00:46 → 07:56, horário de Brasília)
+- **Achado por:** agente Operador (buraco nas leituras do ouro) + log do motor ("a máquina dormiu 429 min: sem vigia nesse tempo; só os stops na corretora protegeram").
+- **Impacto:** a compra aberta às 00:43 ficou sem Vigia; o alvo estava na corretora e fechou em +US$ 0,21.
+- **Controle aplicado:** serviço `baleias-acordado` (systemd-inhibit sleep:idle, modo block) impede ESTA máquina virtual de suspender sozinha.
+- **Fora do nosso alcance:** se o computador hospedeiro do VirtualBox dormir ou pausar a máquina virtual, ela para do mesmo jeito. O dono precisa desligar a suspensão do hospedeiro.
