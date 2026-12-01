@@ -2059,3 +2059,13 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **Plano igual para todas:** entra na abertura da vela seguinte; stop = max(0,5%, 1,2 ATR 15 min); alvo 2× o stop; prazo 240 min (16 velas); stop e alvo na mesma vela = stop; custo 0,12%. Um sinal por moeda a cada 4 h (sem sobreposição).
 - **Critério (escrito antes):** passa a variante com ≥ 60 sinais, média líquida > 0, **t por dia ≥ 2,4** (3 variantes) e as duas metades positivas. Só a que passar pode entrar na mesa (demo). Se nenhuma passar, a regra não muda.
 - **Previsão:** nenhuma passa (todas as regras de velas testadas até hoje caíram na H98).
+- **Resultado H100 (01/12/2026, `lab/h100_barreiras.py`, 20 moedas, ~30 dias de 15 min, `dados/lab/h100_barreiras.json`):**
+
+| Variante | Sinais | Acerto | Média líquida | t por dia | Metades (por dia) | Passa |
+|---|---|---|---|---|---|---|
+| A 0 barreiras | 387 | 41,3% | +0,10% | 1,56 | +0,33% / −0,02% | não |
+| B até 1 barreira | 934 | 40,3% | +0,00% | −0,09 | +0,11% / −0,11% | não |
+| C ignora barreiras | 1.160 | 36,4% | −0,15% | −1,38 | +0,04% / −0,28% | não |
+
+- **Leitura:** nenhuma passa (previsão confirmada). Afrouxar piora: cada barreira tirada baixa o resultado, ou seja, as barreiras protegem. A regra NÃO muda.
+- **Achado extra:** só com as barreiras de velas a regra daria ~13 sinais/dia nas 20 moedas; ao vivo deu 0 em 910 leituras. Então quem zera as entradas ao vivo são as barreiras sem histórico (força dos 500 negócios, livro, pavios e retração do 5 min) — que nunca foram medidas. Próximo passo possível: gravar força/livro/5 min na sombra (H97) para poder medi-las.
