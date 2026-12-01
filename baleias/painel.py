@@ -131,7 +131,7 @@ def _velas(caminho):
     iv = (q.get("int") or ["5m"])[0]
     iv = iv if iv in ("1m", "5m", "15m", "1h", "4h") else "5m"
     chave = (par, iv)
-    if chave in _VELAS_CACHE and _t.time() - _VELAS_CACHE[chave][0] < 15:
+    if chave in _VELAS_CACHE and _t.time() - _VELAS_CACHE[chave][0] < (5 if iv == "1m" else 15):   # 01/12: 1 min ao vivo
         return _VELAS_CACHE[chave][1]
     url = f"https://open-api.bingx.com/openApi/swap/v3/quote/klines?symbol={par[:-4]}-USDT&interval={iv}&limit=300"
     try:
@@ -141,6 +141,31 @@ def _velas(caminho):
     except Exception as ex:
         return {"erro": str(ex)[:120]}
     _VELAS_CACHE[chave] = (_t.time(), out)
+    return out
+
+
+_TIQUE = {}
+
+
+def _tique(caminho):
+    """GET /api/tique?par=NCCOGOLD2USDUSDT → {"preco", "t"} ao vivo da BingX (cache de 1 s). 01/12 (dono: "o gráfico e os números
+    aparecem estáticos"): o painel pergunta a cada segundo e mexe a última vela; antes só via velas a cada 15 s."""
+    import re
+    import urllib.parse
+    import urllib.request
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(caminho).query)
+    par = re.sub(r"[^A-Z0-9]", "", (q.get("par") or ["NCCOGOLD2USDUSDT"])[0].upper())
+    par = par if par.endswith("USDT") else par + "USDT"
+    if par in _TIQUE and time.time() - _TIQUE[par]["t_busca"] < 1:
+        return _TIQUE[par]
+    url = f"https://open-api.bingx.com/openApi/swap/v2/quote/price?symbol={par[:-4]}-USDT"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=5) as r:
+            d = json.load(r).get("data") or {}
+        out = {"par": par, "preco": float(d["price"]), "t": int(d.get("time") or time.time() * 1000) // 1000, "t_busca": time.time()}
+    except Exception as ex:
+        return {"erro": f"{type(ex).__name__}"[:60], **({k: v for k, v in _TIQUE.get(par, {}).items() if k != "t_busca"})}
+    _TIQUE[par] = out
     return out
 
 
@@ -276,6 +301,8 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._enviar(200, arq.read_bytes(), "application/javascript" if nome.endswith(".js") else "text/plain; charset=utf-8")
             else:
                 self._enviar(404, b"", "text/plain")
+        elif self.path.startswith("/api/tique"):
+            self._enviar(200, json.dumps(_tique(self.path)).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/candles"):        # velas da BingX (dado público) para o gráfico da posição
             self._enviar(200, json.dumps(_velas(self.path), ensure_ascii=False).encode("utf-8"), "application/json")
         elif self.path == "/favicon.ico":

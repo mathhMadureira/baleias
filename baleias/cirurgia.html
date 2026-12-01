@@ -99,10 +99,6 @@ tr.reading td:first-child:after{content:" lendo…";color:var(--lav);font-size:1
   <p>O Radar escolhe, o Analista lê, o Risco aprova ou veta, só o Operador clica, o Vigia cuida das posições e o Juiz registra. Tudo o que aparece aqui foi gravado pela mesa agora — nenhum número é de enfeite.</p></div>
   <div class="eqb"><div style="display:flex;justify-content:space-between"><span class="mu">Patrimônio (demo)</span><span class="num" id="wl"></span></div><div class="b num" id="bal">—</div><div id="eqc"></div></div></div>
  <div class="ags" id="ags"></div>
- <div class="duo">
-  <div class="card"><div class="ct"><b>Raciocínio do Analista, passo a passo</b><span class="mu" id="rcn"></span></div><div class="rc" id="rc"></div></div>
-  <div class="card"><div class="ct"><b>Conversa entre os agentes</b><span class="mu" id="cvn"></span></div><div class="cv" id="conv"></div></div>
- </div>
  <div class="card func"><div class="ct"><b>Como um ativo vira operação</b><span class="mu" id="fund"></span></div><div class="fun" id="fun"></div>
   <div class="ct" style="padding-top:0"><span class="mu">Por que não entrou — barreiras nas leituras atuais</span></div><div class="why" id="why"></div></div>
  <div class="mid">
@@ -140,7 +136,7 @@ function init(){chart=LightweightCharts.createChart($('chart'),{autoSize:true,la
  eqc=LightweightCharts.createChart($('eqc'),{autoSize:true,layout:{background:{color:'transparent'},textColor:'#8a8a96',fontSize:10},grid:{vertLines:{visible:false},horzLines:{visible:false}},rightPriceScale:{visible:false},timeScale:{visible:false},handleScroll:false,handleScale:false,crosshair:{mode:2}});
  eqs=eqc.addSeries(LightweightCharts.AreaSeries,{lineColor:'#c4b5fd',topColor:'#c4b5fd44',bottomColor:'#c4b5fd00',lineWidth:2,priceLineVisible:false});}
 const sma=(v,n)=>{const o=[];let s=0;for(let i=0;i<v.length;i++){s+=v[i].close;if(i>=n)s-=v[i-n].close;if(i>=n-1)o.push({time:v[i].time,value:s/n})}return o};
-async function velasDe(b){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);try{const rr=await fetch(`/api/candles?par=${b}USDT&int=5m`,{cache:'no-store',signal:ac.signal});if(!rr.ok)return;const r=await rr.json();if(!Array.isArray(r)||b!==sel)return;velas=r.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]}));cs.setData(velas);m20.setData(sma(velas,20));chart.timeScale().fitContent();const u=velas.at(-1);if(u)$('cp').textContent=fx(u.close);niveis()}catch(e){}finally{clearTimeout(to)}}
+async function velasDe(b){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),8000);try{const rr=await fetch(`/api/candles?par=${b}USDT&int=1m`,{cache:'no-store',signal:ac.signal});if(!rr.ok)return;const r=await rr.json();if(!Array.isArray(r)||b!==sel)return;velas=r.map(x=>({time:x[0],open:x[1],high:x[2],low:x[3],close:x[4]}));cs.setData(velas);m20.setData(sma(velas,20));chart.timeScale().fitContent();const u=velas.at(-1);if(u)$('cp').textContent=fx(u.close);niveis()}catch(e){}finally{clearTimeout(to)}}
 function niveis(){linhas.forEach(l=>cs.removePriceLine(l));linhas=[];if(!D||!sel)return;const a=(D.analises||[]).find(x=>x.base===sel);const add=(p,c,t)=>{if(p)linhas.push(cs.createPriceLine({price:+p,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:t}))};
  if(a){add(a.sup,'#4ade80','suporte');add(a.res,'#f87171','resistência')}const p=((D.carteira||{}).abertas||[]).find(x=>x.base===sel);if(p){add(p.entrada,'#60a5fa','entrada');add(p.stop,'#f87171','stop');add(p.alvo,'#4ade80','alvo')}}
 // barreiras → categoria curta (texto vem da checagem.py)
@@ -180,29 +176,28 @@ function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
  let n=0,g=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}$('wl').innerHTML=`<span class="${pat>=cap?'up':'dn'}">${(pat/cap).toFixed(3)}×</span> · ${n} op · <span class="up">${g}W</span> <span class="dn">${n-g}L</span>`;
  const cv=(d.curva||[]).map(x=>({time:Math.round(x[0]),value:x[1]})).filter((x,i,a)=>i===0||x.time>a[i-1].time);if(cv.length){eqs.setData(cv);eqc.timeScale().fitContent()}
  const fo=d.foco||{};if(seguir&&fo.base&&fo.base!==ultBase){ultBase=fo.base;sel=fo.base;velasDe(sel)}if(!sel){sel='NCCOGOLD2USD';velasDe(sel)}
- desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);desenharRaciocinio(d);desenharConversa(d);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;
+ desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;
  const an=d.analises||[],a=an.find(x=>x.base===sel);$('cn').textContent=a?a.nome:sel;$('cv').innerHTML=a?`<span class="${a.var24h>=0?'up':'dn'}">${(+a.var24h).toFixed(2)}% 24 h</span>`:'';
  $('cs').textContent=seguir?'seguindo o que a mesa lê':'você escolheu · clique no nome para voltar a seguir';$('cn').onclick=()=>{seguir=true;ultBase=null;desenhar()};
  const lado=a&&a.lado;$('bB').classList.toggle('dim',lado!=='compra');$('bS').classList.toggle('dim',lado!=='venda');
  const ab=c.abertas||[];$('pos').innerHTML=ab.map(p=>`<div data-b="${p.base}"><span><b>${esc(p.nome)}</b> <span class="${p.lado==='compra'?'up':'dn'}">${p.lado==='compra'?'compra':'venda'}</span></span><span class="num ${(p.resultado||0)>=0?'up':'dn'}">${usd(p.resultado)}</span></div>`).join('')||'<div class="mu">nenhuma</div>';
  const pa=ab.find(x=>x.base===sel);$('fs').textContent=pa?fx(pa.stop):'—';$('fa').textContent=pa?fx(pa.alvo):'—';niveis()}
 
-let ultConv=0;
-function desenharRaciocinio(d){const an=d.analises||[],a=an.find(x=>x.base===sel)||an[0];if(!a||!a.raciocinio){$('rc').innerHTML='<div class="mu">esperando a próxima leitura</div>';return}
- $('rcn').textContent=`${a.nome} · ${hm(a.t)} · ${a.lado?('ENTRADA: '+a.lado.toUpperCase()):'sem entrada'}`;
- $('rc').innerHTML=['compra','venda'].map(l=>{const r=a.raciocinio[l]||{};const pct=Math.round(100*(r.passam||0)/(r.total||5));
-  return `<div class="ld"><h4><span class="${l==='compra'?'up':'dn'}">${l.toUpperCase()}</span><span class="num">${r.passam??'—'}/${r.total??5}</span></h4><div class="bar10"><i style="width:${pct}%"></i></div>
-  ${(r.condicoes||[]).map(c=>`<div class="cd"><span class="${c.ok?'ok':'no'}">${c.ok?'✓':'✗'}</span><span>${esc(c.c)}<small>${esc(c.n)}</small></span></div>`).join('')}
-  <div class="fal">${(r.falta||[]).length?'falta: '+esc(r.falta.map(x=>x.split(' (')[0]).join(' · ')):'tudo passa — entrada'}</div></div>`}).join('')}
-function desenharConversa(d){const cv=(d.conversa||[]).slice(-40).reverse(),P=Object.fromEntries(AG.map(g=>[g.id,g]));$('cvn').textContent=`${(d.conversa||[]).length} mensagens`;
- const nm=id=>P[id]?`${P[id].e} ${P[id].n}`:(id==='todos'?'👥 todos':esc(id));
- $('conv').innerHTML=cv.map(m=>`<div class="m ${m.t>ultConv&&ultConv?'new':''}"><span class="mu num">${hm(m.t)}</span><span><div class="q">${nm(m.de)} <span>→ ${nm(m.para)}</span></div>${esc(m.texto)}</span></div>`).join('')||'<div class="mu">sem mensagens ainda</div>';
- ultConv=Math.max(ultConv,...(d.conversa||[]).map(m=>m.t||0),0)}
+// 01/12 (dono: "o gráfico e os números aparecem estáticos"): preço ao vivo a cada 1 s mexe a última vela de 1 min e os números
+let ultPx=null;
+async function tique(){if(!sel||!velas.length)return;try{const r=await fetch(`/api/tique?par=${sel}USDT`,{cache:'no-store'});if(!r.ok)return;const t=await r.json();if(!t.preco)return;
+ const px=+t.preco,u=velas.at(-1),mn=Math.floor(t.t/60)*60;
+ if(mn>u.time){const nv={time:mn,open:u.close,high:Math.max(u.close,px),low:Math.min(u.close,px),close:px};velas.push(nv);cs.update(nv)}
+ else{u.close=px;u.high=Math.max(u.high,px);u.low=Math.min(u.low,px);cs.update(u)}
+ const e=$('cp');e.textContent=fx(px);if(ultPx!=null&&px!==ultPx){e.style.color=px>ultPx?'#4ade80':'#f87171';clearTimeout(e._t);e._t=setTimeout(()=>e.style.color='',600)}
+ const L=[...$('tb').children].find(x=>x.dataset.b===sel);if(L){L.children[1].textContent=fx(px)}
+ $('patn')&&D&&0;ultPx=px}catch(e){}}
 // setas: só ações reais gravadas pela mesa (d.acoes com seq); sem ação nova, a seta fica parada e some depois de 8 s
 let ultSeq=null;const fila=[];
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();const y=Math.min(innerHeight-28,Math.max(8,r.top+r.height*fy));return[Math.min(innerWidth-60,r.left+r.width*fx),y]}
 function linha(b){const L=[...$('tb').children].find(e=>e.dataset.b===b);if(L){const sc=L.closest('.sc');if(sc&&!sc.matches(':hover')){const top=L.offsetTop-sc.clientHeight/2;sc.scrollTo({top,behavior:'smooth'})}}return L}
-function alvoDaAcao(a){const L=a.base&&linha(a.base);
+function noGrafico(b,p){if(b!==sel||p==null||!cs)return null;const yy=cs.priceToCoordinate(+p);if(yy==null)return null;const r=$('chart').getBoundingClientRect();if(yy<0||yy>r.height)return null;return[r.left+r.width*.86,r.top+yy]}
+function alvoDaAcao(a){if(a.tipo==='olhar'||a.tipo==='ler'){const g=noGrafico(a.base,a.preco);if(g)return g}const L=a.base&&linha(a.base);
  if(a.tipo==='escolher')return L?alvo(L.children[0],.5,.5):alvo($('scn'));
  if(a.tipo==='ler')return L?alvo(L.children[6],.5,.5):alvo($('tb'),.5,.1);
  if(a.tipo==='vetar'||a.tipo==='aprovar')return L?alvo(L.children[7],.5,.5):alvo($('fun'),.55,.5);
@@ -212,8 +207,8 @@ function alvoDaAcao(a){const L=a.base&&linha(a.base);
 function receberAcoes(d){const ac=d.acoes||[];if(ultSeq===null){ultSeq=ac.length?ac[ac.length-1].seq:0;return}
  ac.filter(a=>a.seq>ultSeq).forEach(a=>fila.push(a));if(ac.length)ultSeq=Math.max(ultSeq,ac[ac.length-1].seq)}
 function tocar(a){const g=AG.find(x=>x.id===a.papel);if(!g)return;acaoT[a.papel]=agora();const [x,y]=alvoDaAcao(a);const e=$('c_'+a.papel);
- if(x!=null){e.style.opacity=1;e.style.transform=`translate(${x}px,${y}px)`;if(/clicar|vetar|aprovar|sair/.test(a.tipo)){e.classList.remove('click');void e.offsetWidth;e.classList.add('click')}
-  const lb=e.querySelector('.lb');lb.textContent=`${g.e} ${g.n} · ${a.texto.slice(0,60)}`;clearTimeout(e._t);e._t=setTimeout(()=>{lb.textContent=`${g.e} ${g.n}`;e.style.opacity=.0},8000)}
+ if(x!=null){e.style.opacity=1;e.style.transform=`translate(${x}px,${y}px)`;if(/clicar|vetar|aprovar|sair|olhar/.test(a.tipo)){e.classList.remove('click');void e.offsetWidth;e.classList.add('click')}
+  const lb=e.querySelector('.lb');lb.textContent=`${g.e} ${g.n} · ${a.texto.slice(0,60)}`;clearTimeout(e._t);e._t=setTimeout(()=>{lb.textContent=`${g.e} ${g.n}`;e.style.opacity=.0},20000)}
  if(a.tipo==='clicar'){const b=a.lado==='venda'?$('bS'):$('bB');b.classList.add('clk');setTimeout(()=>b.classList.remove('clk'),300)}
  if(a.base&&a.tipo==='ler'){const L=linha(a.base);if(L){L.classList.remove('flash');void L.offsetWidth;L.classList.add('flash')}}
  if(D)desenharAgentes(D)}
@@ -223,5 +218,5 @@ async function ciclo(){if(window._sseVivo){setTimeout(ciclo,3000);return}const a
  try{const r=await fetch('/api/cirurgia',{cache:'no-store',signal:ac.signal});if(r.ok)aplicar(await r.json())}catch(e){}finally{clearTimeout(to)}setTimeout(ciclo,3000)}
 function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()=>{window._sseVivo=true};es.onmessage=ev=>{try{aplicar(JSON.parse(ev.data))}catch(e){}};es.onerror=()=>{window._sseVivo=false}}catch(e){window._sseVivo=false}}
 setInterval(()=>D&&desenharAgentes(D),1000);
-init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),8000);
+init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),5000);setInterval(tique,1000);
 </script></body></html>

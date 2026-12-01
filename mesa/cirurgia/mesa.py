@@ -39,7 +39,8 @@ MEMES = {"DOGE", "1000PEPE", "PEPE", "WIF", "BONK", "1000BONK", "SHIB", "1000SHI
 FORA = {"XAUT", "PAXG", "USDC", "FDUSD", "TUSD", "USDE", "DAI"}
 LIQ_MIN = 5_000_000
 POR_SEGMENTO = {"cripto": 4, "memecoins": 2, "forex": 2}   # candidatos analisados por volta
-REANALISE_S, VIGIA_S, PAUSA_S = 90, 60, 3
+REANALISE_S, VIGIA_S, PAUSA_S = 90, 10, 3     # 01/12 (scalper no ouro): o Vigia confere a posição a cada 10 s (era 60)
+LEITURA_FIXO_S = 10                          # 01/12: o ouro é relido a cada 10 s (era 30)
 FIXOS = ["NCCOGOLD2USD"]                                   # 30/11: o dono acompanha o ouro; entra em toda volta
 SO_FIXOS = True                                              # 01/12 (dono: "operar somente xauusd, comecem agora"): o Radar só escolhe o ouro
 PARALELO = 4
@@ -125,7 +126,7 @@ def radar(tickers, analisados, agora):
         nota = abs(ch) * (math.log10(max(vol, 10)) if seg != "forex" else 6)
         por[seg].append({"base": base, "seg": seg, "nome": nome_curto(base), "preco": float(t.get("lastPrice") or 0), "var24h": ch,
                          "vol24h": vol, "nota": round(nota, 2)})
-    escolhidos = [x for xs in por.values() for x in xs if x["base"] in FIXOS and agora - analisados.get(x["base"], 0) >= 30]
+    escolhidos = [x for xs in por.values() for x in xs if x["base"] in FIXOS and agora - analisados.get(x["base"], 0) >= LEITURA_FIXO_S]
     if SO_FIXOS:
         return escolhidos, {k: len(v) for k, v in por.items()}
     for seg, xs in por.items():
@@ -323,7 +324,7 @@ def sair(par, motivo):
 # ---------------------------------------------------------------- 👁️ Vigia
 def vigiar(chk, abertas, ultimo_vigia, agora):
     """Para cada posição aberta: lê a checagem e manda sair no nível oposto com vela de reversão contra (lição da DYM)."""
-    saidas, leituras, checados = [], [], []
+    saidas, leituras, checados, olhares = [], [], [], []
     for par, p in abertas.items():
         base = par[:-4]
         if agora - ultimo_vigia.get(par, 0) < VIGIA_S:
@@ -337,6 +338,10 @@ def vigiar(chk, abertas, ultimo_vigia, agora):
             leituras.append(f"{nome_curto(base)}: leitura falhou ({type(ex).__name__})")
             continue
         px, a, lado = d["preco"], d["atr15"], p.get("lado")
+        olhares.append((base, f"preço da posição {px:g}", px))
+        alvo_nivel = d.get("res") if lado == "compra" else d.get("sup")
+        if alvo_nivel:
+            olhares.append((base, f"nível oposto {alvo_nivel:g}", alvo_nivel))
         contra = d["veredito"].get("venda" if lado == "compra" else "compra") == []
         perto = (d.get("res") and lado == "compra" and (d["res"] - px) <= 0.5 * a) or (d.get("sup") and lado == "venda" and (px - d["sup"]) <= 0.5 * a)
         rev = [b for b in d["veredito"].get(lado, []) if "reversão" in b]
@@ -346,6 +351,7 @@ def vigiar(chk, abertas, ultimo_vigia, agora):
         if perto and (rev or contra):
             motivo = f"Vigia: chegou ao nível oposto ({'resistência ' + str(d['res']) if lado == 'compra' else 'suporte ' + str(d['sup'])}) com {rev[0] if rev else 'o lado oposto liberado'}"
             saidas.append((par, motivo, sair(par, motivo)))
+    vigiar.olhares = olhares                                     # 01/12: para onde o Vigia olhou (o painel leva a seta até lá)
     return saidas, leituras, checados
 
 
@@ -521,6 +527,8 @@ def main():
                 acao("radar", "escolher", f"escolheu {len(novos)}: " + ", ".join(c["nome"] for c in novos), novos[0]["base"], novos[0]["preco"])
             st["funil"]["escolhidos"] += len(cands)
             for c in cands:
+                acao("radar", "olhar", f"olhando o preço de {c['nome']} {c['preco']:g}", c["base"], c["preco"])
+            for c in cands:
                 msg("radar", "analista", f"leia {c['nome']} ({c['seg']}, {c['var24h']:+.2f}% em 24 h)", {"base": c["base"], "preco": c["preco"]})
             radar_ant.clear()
             radar_ant.update(c["base"] for c in cands)
@@ -570,6 +578,12 @@ def main():
                         pass
                 st["funil"]["lidos"] += 1
                 acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])   # cada leitura real (moedas mudam a cada volta)
+                a15, lmm = d.get("atr15"), v2.get("longe_mma20_atr")             # 01/12 (dono: "a seta vai para onde o agente olhar"):
+                for rot, px in (("resistência", d.get("res")), ("suporte", d.get("sup")),   # os níveis que o Analista calculou NESTA leitura
+                                ("MMA20", d["preco"] - lmm * a15 if isinstance(lmm, (int, float)) and isinstance(a15, (int, float)) else None),
+                                ("preço", d["preco"])):
+                    if isinstance(px, (int, float)) and px > 0:
+                        acao("analista", "olhar", f"olhando {rot} {px:g}", c["base"], px)
                 rc = d.get("raciocinio") or {}
                 if d["lado"]:
                     msg("analista", "risco", f"{c['nome']}: {d['lado'].upper()} com {d.get('evento')} — {rc.get(d['lado'], {}).get('passam')}/5 condições; avalie stop e alvo",
@@ -624,6 +638,8 @@ def main():
             saidas, leituras, checados = vigiar(chk, conta.get("abertas") or {}, ultimo_vigia, agora)
             for b in checados:
                 acao("vigia", "checar", f"conferiu {nome_curto(b)}", b)
+            for b, rot, px in getattr(vigiar, "olhares", []):
+                acao("vigia", "olhar", f"olhando {rot}", b, px)
             papel("vigia", " | ".join(leituras) if leituras else (f"{len(abertas)} posição(ões) aberta(s)" if abertas else "nenhuma posição aberta"))
             for par, motivo, out in saidas:
                 evento("vigia", f"SAIR {nome_curto(par[:-4])}: {motivo}", "saida")
