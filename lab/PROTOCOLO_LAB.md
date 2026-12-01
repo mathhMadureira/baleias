@@ -2117,3 +2117,11 @@ A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. A
 | Fixa (comparação) | 818 | 28,4% | −0,126% | −6,91 | −0,121% / −0,132% | −0,123% | não |
 
 - **Leitura:** previsão confirmada. O modelo não ganha da moeda ao ar (fica igual ou pior): não há sinal aproveitável no ouro de 15 min com 60 dias de histórico. O ajuste fino escolheu árvores pequenas (7 folhas) e não ajudou (−0,134% contra −0,126% da fixa). **Nada muda na mesa.**
+
+## H104 (01/12/2026, dono: "o ouro fez tendência de baixa e não teve operação; passe o Velez para os agentes") — PRÉ-REGISTRO: recuo do Velez no ouro, sem as barreiras da checagem
+- **Fato que motiva:** em 441 leituras do ouro (12 h), a VENDA teve barreira em 441 (0 livres): "contra a imagem de força do 1 h" 401, "colado no suporte" 349, "acima da MME20" 324. O ponto de entrada do Velez (repique até a MMA20 na tendência) é justamente o que essas barreiras barram.
+- **Dados:** ouro GC=F, velas de 15 min do Yahoo (60 dias). Só o passado; entra na abertura da vela seguinte.
+- **Regra (Velez, fixa):** tendência de baixa = MMA20 < MMA200 e MMA20 caindo (vs 3 velas atrás). Recuo = pelo menos 2 das 3 velas anteriores fecharam acima da abertura E a máxima da vela atual ou da anterior chegou a até 0,25 ATR da MMA20. Gatilho = a vela atual fecha abaixo da mínima da anterior. Espelho para a compra na tendência de alta.
+- **Plano:** stop 0,1 ATR além do extremo das 3 últimas velas; alvo 2× o risco; prazo 16 velas (4 h); stop e alvo na mesma vela = stop; custo 0,12%; uma operação por vez.
+- **Critério (escrito antes):** ≥ 60 sinais, média líquida > 0, **t por dia ≥ 2**, as duas metades positivas. Se passar → vira a regra de entrada da mesa no ouro (demo), substituindo a exigência de zero barreiras. Se não passar → nada muda.
+- **Previsão:** incerta; regras de recuo do Velez em cripto caíram (H91/H98), o ouro nunca foi testado.
