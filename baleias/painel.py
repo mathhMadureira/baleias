@@ -397,6 +397,12 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._enviar(200, arq.read_bytes(), "application/javascript" if nome.endswith(".js") else "text/plain; charset=utf-8")
             else:
                 self._enviar(404, b"", "text/plain")
+        elif self.path.startswith("/api/estrategias"):   # 01/12: catálogo de estratégias de day trade e o que já foi medido
+            try:
+                corpo = json.loads((ESTADO_MESA.parent / "estrategias.json").read_text())
+            except (OSError, ValueError):
+                corpo = []
+            self._enviar(200, json.dumps(corpo, ensure_ascii=False).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/mudancas"):      # 01/12 (dono: "toda mudança no back aparece também no painel"): últimos commits
             self._enviar(200, json.dumps(_mudancas(), ensure_ascii=False).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/equipe-ia"):     # 01/12: o que cada agente de IA do OpenBot está fazendo (ferramentas/registrar.py)

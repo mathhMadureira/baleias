@@ -135,6 +135,7 @@ body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #
   <div class="card"><div class="ct"><b>Toda decisão, registrada com o motivo</b><span class="mu" id="lgn"></span></div><div class="lg" id="lg"></div></div>
   <div style="display:grid;gap:14px;align-content:start">
    <div class="card"><div class="ct"><b>Avaliação em sombra (H97)</b><span class="mu" id="sbn"></span></div><div class="sb" id="sb"></div></div>
+   <div class="card"><div class="ct"><b>Estratégias de day trade — o que já medimos</b><span class="mu" id="esn"></span></div><div class="lg" id="es" style="max-height:260px"></div></div>
    <div class="card"><div class="ct"><b>Últimas mudanças no sistema</b><span class="mu" id="mdn"></span></div><div class="lg" id="md" style="max-height:220px"></div></div>
    <div class="card"><div class="ct"><b>Operações fechadas</b><span class="mu" id="jrn"></span></div><div class="lg" id="jr" style="max-height:220px"></div></div>
   </div>
@@ -251,7 +252,10 @@ async function notasIA(){try{const d=await (await fetch('/api/equipe-ia',{cache:
   const tx=a.estado==='trabalhando'?a.tarefa:a.estado==='pronto'?a.resultado:a.motivo;el.textContent=`🧠 ${ia==='engenheiro'?'Engenheiro':''}${ia==='engenheiro'?' · ':''}IA ${a.estado}: ${tx||'—'}`}}catch(e){}}
 async function mudancas(){try{const d=await (await fetch('/api/mudancas',{cache:'no-store'})).json();$('mdn').textContent=`${d.length} mais recentes`;
  $('md').innerHTML=d.map(m=>`<div class="r" style="grid-template-columns:44px 74px 1fr"><span class="mu num">${hm(m.t)}</span><span class="tg t-info">${esc(m.id)}</span><span>${esc(m.titulo)}</span></div>`).join('')}catch(e){}}
-setInterval(notasIA,5000);setInterval(mudancas,30000);
+async function estrategias(){try{const d=await (await fetch('/api/estrategias',{cache:'no-store'})).json();$('esn').textContent=`${d.length} famílias · custo 0,12%`;
+ const cor=x=>/perde|não ganha/.test(x.resultado)?'t-veto':/não testado/.test(x.resultado)?'t-info':/perto|bruto/.test(x.resultado)?'t-saida':'t-achado';
+ $('es').innerHTML=d.map(x=>`<div class="r" style="grid-template-columns:1fr 150px"><span><b>${esc(x.estrategia)}</b><div class="mu" style="font-size:11px">${esc(x.fonte)} · ${esc(x.teste)} · ${esc(x.situacao)}</div></span><span class="tg ${cor(x)}" style="white-space:normal">${esc(x.resultado)}</span></div>`).join('')}catch(e){}}
+setInterval(notasIA,5000);setInterval(mudancas,30000);setInterval(estrategias,60000);
 // setas: só ações reais gravadas pela mesa (d.acoes com seq); sem ação nova, a seta fica parada e some depois de 8 s
 let ultSeq=null;const fila=[];
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();const y=Math.min(innerHeight-28,Math.max(8,r.top+r.height*fy));return[Math.min(innerWidth-60,r.left+r.width*fx),y]}
@@ -280,6 +284,6 @@ function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()
 setInterval(()=>D&&desenharAgentes(D),1000);
 // 01/12 (dono: "o painel está desatualizado"): a aba aberta recarrega sozinha quando o arquivo do painel muda no servidor
 let versaoMesa=null;async function versao(){try{const r=await fetch('/api/versao',{cache:'no-store'});const v=(await r.json()).mesa;if(versaoMesa&&v&&v!==versaoMesa)location.reload();versaoMesa=versaoMesa||v}catch(e){}}
-setInterval(versao,15000);versao();notasIA();mudancas();setInterval(vivo,1000);
+setInterval(versao,15000);versao();notasIA();mudancas();estrategias();setInterval(vivo,1000);
 init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),5000);setInterval(tique,1000);
 </script></body></html>

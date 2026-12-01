@@ -3670,7 +3670,7 @@ class RotasPainel(unittest.TestCase):
              "/api/mesa", "/api/versao", "/static/lightweight-charts-5.0.8.js", "/api/candles?par=BTCUSDT&int=5m", "/api/nuvem",
              "/api/painel-mesa", "/api/vivo", "/api/placar", "/api/sala", "/api/licoes", "/api/realizados", "/api/moedas-cerebros",
              "/api/cerebro", "/api/vortice", "/api/mapa", "/api/funding", "/api/lab", "/api/tique?par=NCCOGOLD2USDUSDT",
-             "/api/mercado?par=NCCOGOLD2USDUSDT", "/api/equipe-ia", "/api/versao", "/nao-existe"]
+             "/api/mercado?par=NCCOGOLD2USDUSDT", "/api/equipe-ia", "/api/versao", "/api/estrategias", "/api/mudancas", "/nao-existe"]
 
     def test_todas_as_rotas_respondem_rapido(self):
         import threading, time as _t, urllib.error, urllib.request
