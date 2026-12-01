@@ -509,7 +509,9 @@ def main():
                     try:
                         sombra.registrar({"t": time.time(), "base": c["base"], "seg": c["seg"], "preco": d["preco"], "atr15": d.get("atr15"),
                                           "var24h": c["var24h"], "lado": d["lado"], "modo": d.get("modo"), "estado": v2.get("estado"),
-                                          "votos": vt.get("passaram"), "v4_p": d.get("v4_p"), "fluxo_ok": fl.get("ok") if fl and "sem dados" not in str(fl.get("motivo")) else None})
+                                          "votos": vt.get("passaram"), "v4_p": d.get("v4_p"),
+                                          "forca": round(d["forca"], 3), "livro": round(d["livro"], 3),  # 01/12 (H100): medir as barreiras sem histórico
+                                          "barreiras": {k: list(v) for k, v in (d.get("veredito") or {}).items()}, "fluxo_ok": fl.get("ok") if fl and "sem dados" not in str(fl.get("motivo")) else None})
                     except OSError:
                         pass
                 chave = (d["lado"], v2.get("estado"), d.get("evento"), bool(v2.get("local")))
