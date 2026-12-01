@@ -2126,3 +2126,17 @@ A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. A
 - **Critério (escrito antes):** ≥ 60 sinais, média líquida > 0, **t por dia ≥ 2**, as duas metades positivas. Se passar → vira a regra de entrada da mesa no ouro (demo), substituindo a exigência de zero barreiras. Se não passar → nada muda.
 - **Previsão:** incerta; regras de recuo do Velez em cripto caíram (H91/H98), o ouro nunca foi testado.
 - **Resultado H104 (01/12/2026, `lab/h104_velez_ouro.py`, 4.497 velas de 15 min, 45 dias com sinal):** 89 operações (1,98/dia), acerto 27,0%, média líquida −0,152%, **t por dia −2,13**, metades −0,208% / −0,097%; venda 60 op. −0,118% (t −2,66), compra 29 op. −0,221% (t −2,99). **Não passa.** A entrada pura do Velez no ouro perde nos dois lados: as barreiras da checagem não estão escondendo lucro — estão evitando perda. A regra da mesa não muda.
+
+## H105 (01/12/2026, dono: "mude as regras; nenhum agente esperando 15 minutos para decidir; use cálculo") — PRÉ-REGISTRO: busca sistemática de regra rápida no ouro
+- **Dados:** ouro GC=F (Yahoo), velas de **5 min** (decisão a cada 5 min ou menos) e de 15 min, 60 dias. **Escolha** nos primeiros 40 dias corridos; **validação** nos últimos 20 dias, usados UMA vez, só para a regra escolhida.
+- **Famílias (grade fixa, todas as combinações):**
+  1. cruzamento de médias exponenciais (rápida 5/9/13 × lenta 21/34/55);
+  2. rompimento de N velas (N = 6/12/24) a favor da MMA50;
+  3. reversão à média: RSI(2 ou 3) abaixo de 10/20 compra, acima de 80/90 vende, só a favor da MMA100 (Connors);
+  4. Bollinger (20, 2 desvios): fecha fora da banda e volta para dentro → entra rumo à média;
+  5. recuo do Velez (H104) no tempo de 5 min.
+  Saídas para cada sinal: stop {1; 1,5} ATR × alvo {1; 1,5; 2} × o stop; prazo 12 velas. Total ≈ 450 regras.
+- **Custo:** 0,12% por operação. Uma operação por vez.
+- **Seleção (nos 40 dias):** maior t por dia, com ≥ 60 operações e as duas metades positivas.
+- **Critério na validação (escrito antes):** média líquida > 0, ≥ 20 operações, t por dia ≥ 2 e acerto do sinal acima da moeda ao ar nas mesmas entradas. Com ~450 regras olhadas, a escolha nos 40 dias tem viés; por isso só a validação decide. Passou → vira a regra de entrada da mesa no ouro (demo), decidindo a cada vela de 5 min. Não passou → nenhuma regra muda e o dono recebe os números.
+- **Previsão:** nenhuma passa (H102–H104: o ouro curto não pagou 0,12%).
