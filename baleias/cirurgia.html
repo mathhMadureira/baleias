@@ -201,7 +201,8 @@ function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
  const c=d.carteira||{},cap=+c.capital||10,pat=+c.patrimonio||cap,vivo=d.ligada&&agora()-d.t<20;
  $('wk').className='pill '+(vivo?'on':'');$('wkt').textContent=vivo?'Mesa ligada · mercado ao vivo':d.ligada?'Sem sinal da mesa':'Mesa desligada';$('conta').textContent=d.conta||'demo';
  const [i,fr]=pat.toFixed(2).split('.');$('bal').innerHTML=`$${i}<span class="c">.${fr}</span>`;$('patn').innerHTML=`<span class="${pat>=cap?'up':'dn'}">$${pat.toFixed(2)}</span>`;
- let n=0,g=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}$('wl').innerHTML=`<span class="${pat>=cap?'up':'dn'}">${(pat/cap).toFixed(3)}×</span> · ${n} op · <span class="up">${g}W</span> <span class="dn">${n-g}L</span>`;
+ let n=0,g=0,nh=0,rh=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}for(const k in (d.placar_hoje||{})){nh+=d.placar_hoje[k].n;rh+=d.placar_hoje[k].resultado}
+ $('wl').innerHTML=`<span class="${pat>=cap?'up':'dn'}">${(pat/cap).toFixed(3)}×</span> · ${n} op desde ${d.placar_desde?new Date(d.placar_desde*1e3).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—'} · <span class="up">${g}W</span> <span class="dn">${n-g}L</span> · hoje ${nh} op <span class="${rh>=0?'up':'dn'}">${usd(rh)}</span>`;
  const cv=(d.curva||[]).map(x=>({time:Math.round(x[0]),value:x[1]})).filter((x,i,a)=>i===0||x.time>a[i-1].time);if(cv.length){eqs.setData(cv);eqc.timeScale().fitContent()}
  const fo=d.foco||{};if(seguir&&fo.base&&fo.base!==ultBase){ultBase=fo.base;sel=fo.base;velasDe(sel)}if(!sel){sel='NCCOGOLD2USD';velasDe(sel)}
  desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);desenharExp(d);document.body.classList.toggle('foco',(d.analises||[]).length<=2);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;

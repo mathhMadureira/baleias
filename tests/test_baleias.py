@@ -4192,3 +4192,110 @@ class EntradaLimitadaNoMotor(CorretoraDemoH71):
         M = self._mod()
         f, c = self._rodar(M, None, erro=True)
         self.assertEqual(c.e["abertas"]["AUSDT"]["entrada_via"], "mercado")
+
+
+class PlacarFixo(unittest.TestCase):
+    """01/12: o placar conta pela hora da SAÍDA desde um início fixo; operação aberta antes e fechada depois entra; religar não zera."""
+
+    def test_placar(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_pl", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        f = [{"moeda": "NCCOGOLD2USDUSDT", "por": "mesa", "entrada_t": 90, "saida_t": 110, "resultado_usd": 0.2},
+             {"moeda": "NCCOGOLD2USDUSDT", "por": "mesa", "entrada_t": 120, "saida_t": 130, "resultado_usd": -0.1, "conf": "exp:ORB Nova York"},
+             {"moeda": "NCCOGOLD2USDUSDT", "por": "dono", "entrada_t": 120, "saida_t": 130, "resultado_usd": 5.0},
+             {"moeda": "NCCOGOLD2USDUSDT", "por": "mesa", "entrada_t": 10, "saida_t": 50, "resultado_usd": -9.0}]
+        pl = M.placar(f, 100)
+        self.assertEqual(pl["forex"]["n"], 1)                         # aberta antes do início, fechada depois: conta
+        self.assertEqual(pl["forex · experimento"]["n"], 1)
+        self.assertNotIn("outros", pl)
+        self.assertAlmostEqual(sum(v["resultado"] for v in pl.values()), 0.1)   # a do dono e a anterior ao início ficam fora
+
+
+class LacoDaMesa(unittest.TestCase):
+    """01/12 (plano de 24 h, item 7: laço da mesa com 29% de cobertura): roda o main() de verdade por 3 voltas com corretora,
+    checagem, fluxo, sombra e livro FALSOS e arquivos em pasta temporária. Nada sai da máquina; nenhuma ordem real."""
+
+    class _Fim(BaseException):
+        pass
+
+    def test_tres_voltas(self):
+        import importlib.util as _iu, threading, time as _t, tempfile as _tmp, json as _j
+        spec = _iu.spec_from_file_location("mesa_laco", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        d = pathlib.Path(_tmp.mkdtemp())                                      # fica até o fim do processo (o batimento ainda grava)
+        (d / "operar" / "corretoras").mkdir(parents=True)
+        (d / "equipe").mkdir()
+        M.SHARED, M.EQUIPE = d, d / "equipe"
+        M.ESTADO, M.CMD = d / "equipe" / "mesa_estado.json", d / "equipe" / "mesa_cmd.json"
+        M.ORDENS, M.ORDENS_EST = d / "equipe" / "ordens_bingx.jsonl", d / "equipe" / "ordens_bingx_estado.json"
+        M.CONTA = d / "operar" / "corretoras" / "laboratorio.json"
+        agora = _t.time()
+        M.CMD.write_text(_j.dumps({"ligada": True, "t": agora - 60}))
+        M.CONTA.write_text(_j.dumps({"capital_inicial": 10, "patrimonio": 9.9, "caixa": 9.9, "abertas": {},
+                                     "fechadas": [{"moeda": "NCCOGOLD2USDUSDT", "por": "mesa", "lado": "compra", "entrada": 3600.0, "saida": 3610.8,
+                                                   "stop_pct": 0.003, "alvo_pct": 0.003, "entrada_t": agora - 9000, "saida_t": agora - 8000,
+                                                   "resultado_usd": 0.1, "motivo_saida": "alvo", "conf": "média", "entrada_via": "limitada"}]}))
+
+        class Chk:
+            def checar(s, base, dd):
+                dd.update(moeda=base, preco=3600.0, atr15=4.0, forca=1.1, livro=1.0, sup=3590.0, res=3640.0,
+                          v2={"15m": {"eventos": [("pavio", "compra")], "local": ["na MMA20 subindo"], "estado": "tendência",
+                                      "maximas_seguidas": 1, "minimas_seguidas": 0, "longe_mma20_atr": 0.5}},
+                          veredito={"compra": [], "venda": ["preço acima da MME20"]})
+                return "txt", dd["veredito"]
+
+        class Prot:
+            def avaliar(s, fechadas, capital):
+                return {"pode_operar": True, "travas": []}
+
+        class Livro:
+            def registrar(s, *a, **k):
+                pass
+
+        class Sombra:
+            def registrar(s, *a, **k):
+                pass
+
+            def rotular(s, **k):
+                return 0
+
+            def relatorio(s):
+                return {"rotulados": 0}
+
+        class Fluxo:
+            def ler(s, base):
+                return {}
+
+            def voto(s, flx, lado):
+                return {"ok": False, "motivo": "sem dados"}
+        falsos = {"checagem_m": Chk(), "protecoes_m": Prot(), "livro_m": Livro(), "sombra_m": Sombra()}
+        M._mod = lambda nome, caminho: falsos[nome]
+        M._fluxo = lambda: Fluxo()
+        M._get = lambda caminho, tentativas=3: ([{"symbol": "NCCOGOLD2USD-USDT", "quoteVolume": "0", "priceChangePercent": "0.5", "lastPrice": "3600"}]
+                                                if "ticker" in caminho else [])
+        v5 = [[int(agora) - 300 * (160 - i), 3600.0, 3601.0, 3599.0, 3600.0 + (i % 3) * 0.1] for i in range(160)]
+        M.velas_t = lambda base, iv, n: v5
+        voltas, real_sleep, principal = [0], _t.sleep, threading.main_thread()
+
+        def dormir(s):
+            if threading.current_thread() is principal:
+                voltas[0] += 1
+                if voltas[0] >= 3:
+                    raise self._Fim()
+                return
+            real_sleep(min(s, 0.05))
+        with unittest.mock.patch.object(M.time, "sleep", dormir):
+            with self.assertRaises(self._Fim):
+                M.main()
+        ordens = [_j.loads(l) for l in M.ORDENS.read_text().splitlines() if l.strip()]
+        self.assertEqual(len(ordens), 1)                                     # 1 ordem: depois "já há posição" (pendente conta)
+        self.assertEqual((ordens[0]["moeda"], ordens[0]["lado"], ordens[0]["por"]), ("NCCOGOLD2USDUSDT", "compra", "mesa"))
+        self.assertGreaterEqual(ordens[0]["stop_pct"], M.STOP_MIN["forex"])   # toda ordem com stop
+        est = _j.loads(M.ESTADO.read_text())
+        self.assertEqual(est["funil"]["ordens"], 1)
+        self.assertEqual(est["placar_hoje"]["forex"]["n"], 1)                 # a fechada de hoje entra no placar do dia
+        self.assertEqual(est["placar"], {})                                    # instalação nova: o início fixo é agora
+        self.assertEqual(est["diario"][0]["conferencia"]["veredito"], "conforme: alvo")
+        self.assertTrue(est["sem_regras"])
+        self.assertEqual([m["de"] for m in est["conversa"]], ["radar", "analista", "risco", "operador"])   # a passagem completa

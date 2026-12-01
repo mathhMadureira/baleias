@@ -10,5 +10,7 @@ Ordem = peso no resultado. Cada item: feito / em curso / pendente, com o número
 | 4 | SEM_REGRAS ligado: entra em qualquer evento do Velez (ordem do dono) | Manter até a H110 dar uma regra medida; então propor ao dono trocar | pendente |
 | 5 | Stop de segurança da corretora mais largo que o plano (IMX: −0,77% com stop planejado de −0,50%) | Causa: IMX a 0,0904 com degrau de 0,0001 (= 0,11% por degrau); stop 0,5% arredondado + 1 degrau de escorregão = 0,77%. Não é defeito do motor; no ouro o degrau é 0,0003% | **explicado** |
 | 6 | Máquina dormiu 429 min (hospedeiro do VirtualBox) | baleias-acordado (feito); hospedeiro depende do dono | parcial |
-| 7 | Cobertura baixa no que decide: laço da mesa 29%, motor 30% | Testes do laço com corretora falsa | pendente |
-| 8 | Placar do Juiz zera a cada "ligar" | Placar desde o início do experimento, não do "ligar" | pendente |
+| 7 | Cobertura baixa no que decide: laço da mesa 29%, motor 30% | Teste do laço inteiro (3 voltas, corretora/checagem/arquivos falsos): mesa.py 29% → 72% | **feito** |
+| 8 | Placar do Juiz zera a cada "ligar" | Placar pela hora da SAÍDA desde início fixo + placar do dia; curva parte do saldo real | **feito** |
+
+- Ordem limitada post-only conferida na conta demo (01/12 ~21:30 UTC): aceita, ficou PENDING, cancelamento OK. A 1ª entrada real com ela vem quando a compra das 19:33 fechar.

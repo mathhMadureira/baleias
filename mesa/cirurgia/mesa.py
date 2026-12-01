@@ -457,9 +457,10 @@ def conferir(f):
 
 
 def placar(fechadas, desde):
+    """01/12 (bug: zerava a cada "ligar"): conta pelas operações FECHADAS desde `desde` (hora da saída), não pela hora da entrada."""
     out = {}
     for f in fechadas:
-        if float(f.get("entrada_t") or 0) < desde or f.get("por") != "mesa":
+        if float(f.get("saida_t") or 0) < desde or f.get("por") != "mesa":
             continue
         seg = (segmento(f["moeda"][:-4]) or "outros") + (" · faixa" if f.get("conf") == "faixa" else " · experimento" if str(f.get("conf") or "").startswith("exp") else "")
         s = out.setdefault(seg, {"n": 0, "ganhas": 0, "resultado": 0.0})
@@ -588,13 +589,17 @@ def main():
                           "abertas": [{"par": k, "base": k[:-4], "nome": nome_curto(k[:-4]), "lado": v.get("lado"), "entrada": v.get("entrada"),
                                        "stop": (v.get("stop") or {}).get("preco"), "alvo": (v.get("alvo") or {}).get("preco"),
                                        "resultado": v.get("resultado_aberto"), "preco": v.get("preco_corretora")} for k, v in abertas.items()]}
-        st["placar"] = placar(fechadas, st["inicio"])
+        st["placar"] = placar(fechadas, st["funil_desde"])              # 01/12: desde um início FIXO (não zera ao religar)
+        st["placar_hoje"] = placar(fechadas, agora - agora % 86400)     # e o do dia (UTC)
+        st["placar_desde"] = st["funil_desde"]
         st["saude"] = _json(EQUIPE / "saude.json", {}) or {}            # vigia de saúde (timer baleias-vigia, sem IA)
-        eq, curva = float(conta.get("capital_inicial") or 10), []
-        for f in sorted((f for f in fechadas if float(f.get("saida_t") or 0) >= st["inicio"]), key=lambda f: f["saida_t"]):
+        eq0 = float(conta.get("capital_inicial") or 10) + sum(float(f.get("resultado_usd") or 0) for f in fechadas
+                                                              if float(f.get("saida_t") or 0) < st["funil_desde"])
+        eq, curva = eq0, []                                             # 01/12: a curva parte do saldo REAL no início fixo
+        for f in sorted((f for f in fechadas if float(f.get("saida_t") or 0) >= st["funil_desde"]), key=lambda f: f["saida_t"]):
             eq += float(f.get("resultado_usd") or 0)
             curva.append([f["saida_t"], round(eq, 4)])
-        st["curva"] = [[st["inicio"], float(conta.get("capital_inicial") or 10)]] + curva + [[agora, float(conta.get("patrimonio") or eq)]]
+        st["curva"] = [[st["funil_desde"], round(eq0, 4)]] + curva + [[agora, float(conta.get("patrimonio") or eq)]]
         st["diario"] = [{"t": f.get("saida_t"), "nome": nome_curto(f["moeda"][:-4]), "lado": f["lado"], "resultado": f.get("resultado_usd"),
                          "motivo": f.get("motivo_saida"), "tese": str(f.get("motivo") or "")[:140], "entrada": f.get("entrada"), "saida": f.get("saida"),
                          "conf": f.get("conf"), "conferencia": conferir(f), "via": f.get("entrada_via"),
@@ -788,9 +793,11 @@ def main():
                 acao("vigia", "sair", f"mandou sair de {nome_curto(par[:-4])}", par[:-4])
                 livro.registrar("saida", f"pedido de saída {par}: {motivo}")
             if not st["papeis"]["juiz"]["t"] or agora - st["papeis"]["juiz"]["t"] > 120:
-                pl = st["placar"]
-                papel("juiz", "placar desde que a mesa ligou: " + (", ".join(f"{k} {v['n']} op, {v['ganhas']} ganhas, {v['resultado']:+.4f} US$"
-                                                                             for k, v in pl.items()) or "nenhuma operação fechada ainda"))
+                tot = lambda pl: (sum(v["n"] for v in pl.values()), sum(v["ganhas"] for v in pl.values()), sum(v["resultado"] for v in pl.values()))
+                n_, g_, r_ = tot(st["placar"])
+                nh, gh, rh = tot(st.get("placar_hoje") or {})
+                papel("juiz", f"placar desde {time.strftime('%d/%m %H:%M', time.gmtime(st['funil_desde']))} UTC: {n_} op, {g_} ganhas, {r_:+.4f} US$"
+                              f" · hoje: {nh} op, {gh} ganhas, {rh:+.4f} US$")
             if not SECO and agora - ult_sombra[0] > 60:              # ⚖️ Juiz: rotula casos vencidos e refaz o placar da sombra
                 ult_sombra[0] = agora
                 try:
