@@ -2109,3 +2109,11 @@ A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. A
 | S2 rompimento | 717 | 12,4 | 26,4% | −0,127% | −15,86 | −0,057% | não |
 
 - **Leitura:** previsão confirmada. As duas perdem nas duas metades e mesmo com a taxa menor; antes do custo o resultado é ~0 (S1 ≈ +0,004%, S2 ≈ −0,007% por operação). Com o ATR de 5 min (0,117%) do tamanho do custo, scalper no ouro paga a taxa e não ganha. **O scalper não entra na mesa** sem decisão explícita do dono.
+- **Resultado H102 (01/12/2026, `lab/h102_ouro_modelo.py`, 4.489 velas de 15 min, 49 dias previstos fora da amostra):**
+
+| Versão | Sinais | Acerto | Média líquida | t por dia | Metades | Moeda ao ar | Passa |
+|---|---|---|---|---|---|---|---|
+| Com ajuste fino (principal) | 761 | 26,9% | −0,134% | −8,32 | −0,128% / −0,139% | −0,127% | não |
+| Fixa (comparação) | 818 | 28,4% | −0,126% | −6,91 | −0,121% / −0,132% | −0,123% | não |
+
+- **Leitura:** previsão confirmada. O modelo não ganha da moeda ao ar (fica igual ou pior): não há sinal aproveitável no ouro de 15 min com 60 dias de histórico. O ajuste fino escolheu árvores pequenas (7 folhas) e não ajudou (−0,134% contra −0,126% da fixa). **Nada muda na mesa.**
