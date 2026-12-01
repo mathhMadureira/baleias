@@ -2051,3 +2051,11 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 - **Medida:** na sombra (casos independentes), resultado das entradas da mesa com v4 a favor × contra; e o acerto do v4 sozinho nos casos da sombra (lado do v4 × resultado).
 - **Critério para virar filtro:** ≥ 200 casos independentes com voto do v4; diferença a favor ≥ 0,15% por operação e t por dia ≥ 2, nas duas metades.
 - **Previsão registrada:** o v4 acerta a direção ~53% também aqui, mas a diferença no resultado das entradas fica abaixo de 0,15% (o custo e o stop comem a vantagem de 3 pontos de acerto).
+
+## H100 (01/12/2026, dono: "não tem operação" → escolheu "testar regra mais solta") — PRÉ-REGISTRO: afrouxar as barreiras da entrada principal
+- **Fato que motiva:** em 910 leituras da mesa (30/11 19:19 → 01/12) a regra principal deu 0 entradas; num corte ao vivo de 28 ativos, os 56 lados tinham ≥ 1 barreira da checagem.
+- **O quê:** reproduzir a entrada principal nas velas de 15 min (20 moedas da H90, ~31 dias, BingX): evento de Velez a favor (leitura_v2) + local + estado ≠ largo + menos de 3 máximas/mínimas seguidas. Barreiras que dá para refazer com velas: colado em suporte/resistência (< 1 ATR), vela de reversão contra no 15 min, lado errado da MME20, contra o estado 20/200 do 1 h. **Não dá para refazer** (sem histórico): força dos 500 negócios, livro, pavios/retração do 5 min — ficam de fora; o teste mede só a parte das velas.
+- **Variantes fixas:** A = 0 barreiras (a regra de hoje, parte das velas); B = até 1 barreira; C = ignora barreiras.
+- **Plano igual para todas:** entra na abertura da vela seguinte; stop = max(0,5%, 1,2 ATR 15 min); alvo 2× o stop; prazo 240 min (16 velas); stop e alvo na mesma vela = stop; custo 0,12%. Um sinal por moeda a cada 4 h (sem sobreposição).
+- **Critério (escrito antes):** passa a variante com ≥ 60 sinais, média líquida > 0, **t por dia ≥ 2,4** (3 variantes) e as duas metades positivas. Só a que passar pode entrar na mesa (demo). Se nenhuma passar, a regra não muda.
+- **Previsão:** nenhuma passa (todas as regras de velas testadas até hoje caíram na H98).
