@@ -2091,3 +2091,13 @@ A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. A
 - **Critério (escrito antes):** passa com ≥ 100 sinais, média líquida > 0, **t por dia ≥ 2**, as duas metades positivas e média acima da moeda ao ar nos mesmos sinais. Se passar → entra na mesa só como **voto informativo** no ouro (como o v4, H99). Se não passar → nada muda.
 - **Previsão:** não passa (60 dias é pouco e o custo de 0,12% é grande para o movimento de 60 min do ouro).
 - **Emenda H102 antes de rodar (01/12/2026, dono: "faça um ajuste fino nos modelos"):** a versão PRINCIPAL passa a ser a com ajuste fino aninhado. Em cada dia previsto, os 5 últimos dias do treino viram validação interna; a grade fixa {num_leaves 7/15/31} × {min_child_samples 20/40/80} × {learning_rate 0,03/0,06} (18 combinações, n_estimators 200) é avaliada pela perda logarítmica na validação interna; a melhor é retreinada com todo o treino e prevê o dia seguinte. A versão fixa (parâmetros acima) é relatada ao lado só como comparação. O critério é o mesmo e vale para a versão com ajuste.
+
+## H103 (01/12/2026, dono: "agentes operando sem parar, em scalper", só XAU/USD) — PRÉ-REGISTRO: scalper no ouro
+- **Dados:** ouro futuro GC=F, velas de 5 min do Yahoo (60 dias). Só o passado em cada decisão; entra na abertura da vela seguinte.
+- **Variantes fixas (5 min):**
+  - **S1 recuo na tendência:** MMA20 > MMA50 e a vela toca a MMA20 (mínima ≤ MMA20) e fecha acima dela → compra; espelho para venda.
+  - **S2 rompimento:** fechamento acima da máxima das 12 velas anteriores com MMA50 subindo (vs 6 velas atrás) → compra; espelho para venda.
+- **Plano igual:** stop 1 ATR(14, 5 min), alvo 1,5 ATR, prazo 12 velas (1 h); stop e alvo na mesma vela = stop; um sinal por vez (sem sobreposição).
+- **Custo:** 0,12% por operação (padrão do protocolo). Relatado ao lado, só como informação, o resultado com 0,05% (taxa de mercado aproximada da corretora).
+- **Critério (escrito antes):** passa a variante com ≥ 100 sinais, média líquida > 0 a 0,12%, **t por dia ≥ 2,4** (2 variantes) e as duas metades positivas. Só a que passar entra na mesa (demo). Se nenhuma passar, o scalper não entra sem decisão explícita do dono.
+- **Previsão:** nenhuma passa a 0,12% (o ATR de 5 min do ouro é da ordem do custo).
