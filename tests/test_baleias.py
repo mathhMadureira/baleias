@@ -4151,3 +4151,44 @@ class EntradaLimitada(unittest.TestCase):
         M = self._mod()
         b, _ = self._bingx(M, "PARTIALLY_FILLED", 40)
         self.assertEqual(b.entrada_limitada("NCCOGOLD2USDUSDT", "compra", 100)["contratos"], 40)
+
+
+class EntradaLimitadaNoMotor(CorretoraDemoH71):
+    """01/12 (H110): o motor tenta a ordem limitada; completa a mercado o que faltar; se a corretora recusar, entra a mercado."""
+
+    def _rodar(self, M, enche, erro=False):
+        import time
+        f = self._falsa(M)
+        base = f.mercado
+
+        def limitada(par, lado, q):
+            if erro:
+                raise M.ErroCorretora("PostOnly não suportado")
+            n = min(q, enche if enche is not None else q)
+            if n:
+                base(par, lado, n)                                       # a posição de verdade aumenta só no que encheu
+            return {"id": "L1", "preco": f.px[par], "contratos": n}
+        f.entrada_limitada = limitada
+        c = self._conta(M, f)
+        c.rodada({"t": time.time() - 5, "posicoes": [{"moeda": "AUSDT", "lado": "compra", "motivo": "teste", "stop_pct": 0.01, "alvo_pct": 0.02, "max_min": 120}]})
+        return f, c
+
+    def test_encheu_tudo(self):
+        M = self._mod()
+        f, c = self._rodar(M, None)
+        a = c.e["abertas"]["AUSDT"]
+        self.assertEqual(a["entrada_via"], "limitada")
+        self.assertEqual(f.pos["AUSDT"]["contratos"], a["contratos"])
+
+    def test_encheu_em_parte_completa_a_mercado(self):
+        M = self._mod()
+        f, c = self._rodar(M, 1)
+        a = c.e["abertas"]["AUSDT"]
+        self.assertEqual(a["entrada_via"], "limitada + mercado")
+        self.assertEqual(f.pos["AUSDT"]["contratos"], a["contratos"])             # a posição na corretora = a do estado
+        self.assertTrue(any(g[1] == "stop" for g in f.gat.values()))              # e o stop foi posto
+
+    def test_recusada_entra_a_mercado(self):
+        M = self._mod()
+        f, c = self._rodar(M, None, erro=True)
+        self.assertEqual(c.e["abertas"]["AUSDT"]["entrada_via"], "mercado")

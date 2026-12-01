@@ -4,11 +4,11 @@ Ordem = peso no resultado. Cada item: feito / em curso / pendente, com o número
 
 | # | Defeito (com número) | Ação | Situação |
 |---|---|---|---|
-| 1 | Custo: toda ordem a mercado = 0,05% + 0,05% (taxa TradFi da BingX, usuário comum; ordem limitada = 0,02%). Taxas = 28% da perda da mesa (US$ 0,29 de −US$ 1,01). Antes do custo várias regras ficam ~0 ou positivas (ORB NY +0,09%) | H110: medir as famílias com custo real e entrada por ordem limitada; se passar, motor com ordem limitada (post-only) | em curso |
-| 2 | Prazo curto: 5–15 min o movimento ≈ custo | H110 inclui 1 h e 4 h (2 anos de dados) | em curso |
+| 1 | Custo: toda ordem a mercado = 0,05% + 0,05% (taxa TradFi da BingX, usuário comum; ordem limitada = 0,02%). Taxas = 28% da perda da mesa (US$ 0,29 de −US$ 1,01). Antes do custo várias regras ficam ~0 ou positivas (ORB NY +0,09%) | H110 medida: ordem limitada melhora TODAS as regras em 0,03–0,05%/op.; nenhuma regra tem vantagem significativa. Motor entra por ordem limitada post-only (20 s, resto a mercado), com testes da corretora e do motor | **feito** (01/12 ~20:10 UTC) |
+| 2 | Prazo curto: 5–15 min o movimento ≈ custo | H110: EMA 1 h −0,015%, EMA 4 h −0,104%, Donchian 4 h +0,066% (t 0,25) com ordem limitada — nenhuma significativa | **feito** |
 | 3 | Regras trocadas ~8× no dia: nenhuma versão juntou amostra | Depois da H110, congelar UMA versão por ≥ 2 semanas e só julgar no fim | pendente |
 | 4 | SEM_REGRAS ligado: entra em qualquer evento do Velez (ordem do dono) | Manter até a H110 dar uma regra medida; então propor ao dono trocar | pendente |
-| 5 | Stop de segurança da corretora mais largo que o plano (IMX: −0,77% com stop planejado de −0,50%) | Investigar no motor por que o stop da corretora não é o do plano | pendente |
+| 5 | Stop de segurança da corretora mais largo que o plano (IMX: −0,77% com stop planejado de −0,50%) | Causa: IMX a 0,0904 com degrau de 0,0001 (= 0,11% por degrau); stop 0,5% arredondado + 1 degrau de escorregão = 0,77%. Não é defeito do motor; no ouro o degrau é 0,0003% | **explicado** |
 | 6 | Máquina dormiu 429 min (hospedeiro do VirtualBox) | baleias-acordado (feito); hospedeiro depende do dono | parcial |
 | 7 | Cobertura baixa no que decide: laço da mesa 29%, motor 30% | Testes do laço com corretora falsa | pendente |
 | 8 | Placar do Juiz zera a cada "ligar" | Placar desde o início do experimento, não do "ligar" | pendente |
