@@ -2101,3 +2101,11 @@ A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. A
 - **Custo:** 0,12% por operação (padrão do protocolo). Relatado ao lado, só como informação, o resultado com 0,05% (taxa de mercado aproximada da corretora).
 - **Critério (escrito antes):** passa a variante com ≥ 100 sinais, média líquida > 0 a 0,12%, **t por dia ≥ 2,4** (2 variantes) e as duas metades positivas. Só a que passar entra na mesa (demo). Se nenhuma passar, o scalper não entra sem decisão explícita do dono.
 - **Previsão:** nenhuma passa a 0,12% (o ATR de 5 min do ouro é da ordem do custo).
+- **Resultado H103 (01/12/2026, `lab/h103_scalper_ouro.py`, 13.419 velas de 5 min; ATR de 5 min médio 0,117%):**
+
+| Variante | Sinais | Sinais/dia | Acerto | Média a 0,12% | t por dia | Média a 0,05% (info) | Passa |
+|---|---|---|---|---|---|---|---|
+| S1 recuo na tendência | 828 | 15,1 | 28,7% | −0,116% | −16,99 | −0,046% | não |
+| S2 rompimento | 717 | 12,4 | 26,4% | −0,127% | −15,86 | −0,057% | não |
+
+- **Leitura:** previsão confirmada. As duas perdem nas duas metades e mesmo com a taxa menor; antes do custo o resultado é ~0 (S1 ≈ +0,004%, S2 ≈ −0,007% por operação). Com o ATR de 5 min (0,117%) do tamanho do custo, scalper no ouro paga a taxa e não ganha. **O scalper não entra na mesa** sem decisão explícita do dono.
