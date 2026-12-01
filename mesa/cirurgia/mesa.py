@@ -369,7 +369,7 @@ def main():
         livro.registrar = lambda *a, **k: None
     st = {"papeis": {p["id"]: {**p, "agora": "parada", "t": 0} for p in PAPEIS}, "feed": [], "analises": {}, "voltas": 0, "inicio": time.time()}
     analisados, ultimo_vigia, n_fech = {}, {}, None
-    radar_ant, leitura_ant = set(), {}                           # 01/12: ação de cursor só quando há novidade
+    radar_ant = set()                                            # 01/12: ação do Radar só quando a lista muda
     ant = _json(ESTADO, {}) or {}                                # 30/11: reinício não apaga leituras, decisões e placar do painel
     if not SECO and ant:
         st["feed"] = (ant.get("feed") or [])[:80]
@@ -378,6 +378,8 @@ def main():
         for p in ant.get("papeis") or []:
             if p.get("id") in st["papeis"]:
                 st["papeis"][p["id"]].update({"agora": p.get("agora", ""), "t": p.get("t", 0)})
+    st["funil"] = {k: int((ant.get("funil") or {}).get(k, 0)) for k in ("escolhidos", "lidos", "achados", "vetos", "aprovados", "ordens", "fechadas")}
+    st["funil_desde"] = float((ant.get("funil_desde")) or time.time())  # 01/12 (painel estilo Grok Bot): contadores reais do funil
 
     def papel(pid, texto, agora=None):
         st["papeis"][pid].update({"agora": texto, "t": agora or time.time()})
@@ -454,6 +456,7 @@ def main():
             papel("juiz", txt)
             acao("juiz", "registrar", txt, f["moeda"][:-4])
             evento("juiz", txt, "saida")
+            st["funil"]["fechadas"] += 1
         n_fech = len(fechadas)
         if not cmd.get("ligada"):
             for p in st["papeis"].values():
@@ -470,6 +473,7 @@ def main():
             novos = [c for c in cands if c["base"] not in radar_ant]  # 01/12 (dono: setas repetitivas): UMA ação por volta, só se a lista mudou
             if novos:
                 acao("radar", "escolher", f"escolheu {len(novos)}: " + ", ".join(c["nome"] for c in novos), novos[0]["base"], novos[0]["preco"])
+            st["funil"]["escolhidos"] += len(cands)
             radar_ant.clear()
             radar_ant.update(c["base"] for c in cands)
             prt = prot.avaliar(fechadas, float(conta.get("capital_inicial") or 10))
@@ -514,10 +518,8 @@ def main():
                                           "barreiras": {k: list(v) for k, v in (d.get("veredito") or {}).items()}, "fluxo_ok": fl.get("ok") if fl and "sem dados" not in str(fl.get("motivo")) else None})
                     except OSError:
                         pass
-                chave = (d["lado"], v2.get("estado"), d.get("evento"), bool(v2.get("local")))
-                if leitura_ant.get(c["base"]) != chave:                # 01/12: seta do Analista só quando a leitura MUDOU
-                    acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])
-                leitura_ant[c["base"]] = chave
+                st["funil"]["lidos"] += 1
+                acao("analista", "ler", resumo, c["base"], d["preco"], d["lado"])   # cada leitura real (moedas mudam a cada volta)
                 st["candidato"] = {"t": time.time(), "base": c["base"], "nome": c["nome"], "seg": c["seg"], "preco": d["preco"],
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
                 st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
@@ -525,18 +527,21 @@ def main():
                 if not d["lado"]:
                     continue
                 evento("analista", resumo, "achado")
+                st["funil"]["achados"] += 1
                 plano, veto = risco(d, abertas, prt)
                 if veto:
                     txt = f"VETO {c['nome']} {d['lado']}: {veto}"
                     papel("risco", txt)
                     acao("risco", "vetar", txt, c["base"], d.get("sup") if d["lado"] == "compra" else d.get("res"), d["lado"])
                     evento("risco", txt, "veto")
+                    st["funil"]["vetos"] += 1
                     livro.registrar("recusa", txt)
                     continue
                 txt = f"APROVA {c['nome']} {d['lado']}: stop {plano['stop']:.2%}, alvo {plano['alvo']:.2%}, risco {RISCO:.0%} da carteira"
                 papel("risco", txt)
                 acao("risco", "aprovar", txt, c["base"], d.get("sup") if d["lado"] == "compra" else d.get("res"), d["lado"])
                 evento("risco", txt, "aprova")
+                st["funil"]["aprovados"] += 1
                 if SECO:
                     papel("operador", f"(teste) mandaria {d['lado']} {c['nome']} ao motor; nada enviado")
                     evento("operador", f"(teste) ordem NÃO enviada: {d['lado']} {c['nome']}", "ordem")
@@ -546,6 +551,7 @@ def main():
                 papel("operador", txt)
                 acao("operador", "clicar", txt, c["base"], d["preco"], d["lado"])
                 evento("operador", txt, "ordem")
+                st["funil"]["ordens"] += 1
                 livro.registrar("ordem", txt, {"ordem": o["id"], "par": o["moeda"]})
                 abertas = {**abertas, o["moeda"]: {"lado": d["lado"]}}       # não abre duas no mesmo ativo nesta volta
             est = _json(ORDENS_EST, {}) or {}
