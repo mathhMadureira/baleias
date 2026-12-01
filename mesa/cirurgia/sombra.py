@@ -65,7 +65,15 @@ def rotular(agora=None, max_n=15, arq=ARQ, buscar=_velas_1m):
     """Rotula até max_n casos vencidos (mais antigos primeiro). Regrava o arquivo inteiro de forma atômica."""
     agora = agora or time.time()
     casos = ler(arq)
-    feitos = 0
+    feitos, mudou = 0, False
+    # 01/12: só os casos independentes entram na estatística (relatorio); os repetidos (mesmo ativo dentro da mesma janela) são
+    # marcados sem baixar velas — antes a fila de 12/min nunca alcançava os ~700 casos/h que nascem. Mesma regra de relatorio().
+    ind = {(c["t"], c["base"]) for c in independentes([c for c in casos if c.get("lado")]) + independentes([c for c in casos if not c.get("lado")])}
+    for c in casos:
+        if "r_compra" not in c and (c["t"], c["base"]) not in ind:
+            c["r_compra"] = c["r_venda"] = None
+            c["duplicado"] = True
+            mudou = True
     for c in casos:
         if feitos >= max_n:
             break
@@ -83,7 +91,7 @@ def rotular(agora=None, max_n=15, arq=ARQ, buscar=_velas_1m):
             s, a = plano(c)
             c["r_compra"], c["r_venda"] = simular(v, c["preco"], "compra", s, a), simular(v, c["preco"], "venda", s, a)
         feitos += 1
-    if feitos:
+    if feitos or mudou:
         tmp = arq.with_suffix(".tmp")
         tmp.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in casos))
         tmp.replace(arq)

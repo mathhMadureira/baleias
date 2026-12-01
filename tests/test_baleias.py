@@ -3553,6 +3553,25 @@ class Sombra(unittest.TestCase):
         S = _iu.module_from_spec(spec); spec.loader.exec_module(S)
         return S
 
+    def test_rotular_marca_repetidos_sem_baixar(self):
+        """01/12: caso repetido (mesmo ativo dentro da janela) é marcado sem baixar velas; só o independente gasta download."""
+        import tempfile, json as _j
+        S = self._s()
+        sobe = [[(1000 + 60 * i) * 1000, 100, 100.2, 99.9, 100.1] for i in range(70)]
+        baixou = []
+        with tempfile.TemporaryDirectory() as d:
+            arq = pathlib.Path(d) / "s.jsonl"
+            casos = [{"t": 1000, "base": "BTC", "preco": 100, "atr15": 0.5, "seg": "cripto", "lado": None},
+                     {"t": 1090, "base": "BTC", "preco": 100, "atr15": 0.5, "seg": "cripto", "lado": None},
+                     {"t": 1000 + S.HORIZONTE_S, "base": "BTC", "preco": 100, "atr15": 0.5, "seg": "cripto", "lado": None}]
+            arq.write_text("".join(_j.dumps(c) + "\n" for c in casos))
+            S.rotular(agora=1_000_000, arq=arq, buscar=lambda b, t: baixou.append(t) or sobe)
+            out = [_j.loads(l) for l in arq.read_text().splitlines()]
+        self.assertEqual(len(baixou), 2)
+        self.assertTrue(out[1].get("duplicado"))
+        self.assertIsNone(out[1]["r_compra"])
+        self.assertFalse(out[0].get("duplicado") or out[2].get("duplicado"))
+
     def test_simular_e_relatorio(self):
         import tempfile
         S = self._s()

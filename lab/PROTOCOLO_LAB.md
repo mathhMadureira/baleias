@@ -2069,3 +2069,15 @@ Critério pré-registrado (ajuste 2, 10/11): ≥ 500 apostas ao vivo e limite in
 
 - **Leitura:** nenhuma passa (previsão confirmada). Afrouxar piora: cada barreira tirada baixa o resultado, ou seja, as barreiras protegem. A regra NÃO muda.
 - **Achado extra:** só com as barreiras de velas a regra daria ~13 sinais/dia nas 20 moedas; ao vivo deu 0 em 910 leituras. Então quem zera as entradas ao vivo são as barreiras sem histórico (força dos 500 negócios, livro, pavios e retração do 5 min) — que nunca foram medidas. Próximo passo possível: gravar força/livro/5 min na sombra (H97) para poder medi-las.
+
+### Emenda H97 (01/12/2026) — rotulagem
+A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. Agora os casos repetidos (mesmo ativo dentro da janela de 60 min, a MESMA regra de `independentes()` usada no relatório) são marcados `duplicado` sem baixar velas, e os downloads vão só para os independentes. O critério da H97 não muda (já usava só independentes); muda apenas o número "rotulados_brutos", que era informativo.
+
+## H101 (01/12/2026, depois da H100) — PRÉ-REGISTRO: as barreiras ao vivo protegem ou só bloqueiam?
+- **Fato que motiva:** na H100, só com as barreiras de velas a regra daria ~13 sinais/dia; ao vivo deu 0 em 910 leituras. Quem zera são as barreiras sem histórico: força dos 500 negócios, parede no livro, pavio e repique do 5 min. Elas nunca foram medidas.
+- **Dados:** casos independentes da sombra (H97) com o campo `barreiras` (gravado desde 01/12 ~01:45 UTC), rotulados com o plano simétrico da H97 (stop 1,2 ATR, alvo 2×, 60 min, custo 0,12%). Cada caso dá 2 lados (compra e venda), cada um com seu resultado `r_compra`/`r_venda`.
+- **Grupos (por lado):** **L** = lado barrado SÓ por barreiras ao vivo (força, livro, pavio, repique) e por nenhuma de velas; **V** = lado sem nenhuma barreira ao vivo (pode ter de velas); **T** = todos os lados.
+- **Pergunta:** a média de L é pior que a de T? Se as barreiras ao vivo protegem, L perde mais que a média.
+- **Critério (escrito antes):** com ≥ 150 lados em L e ≥ 3 dias: se média(L) − média(T) ≤ −0,05% com t por dia ≤ −2 → **protegem** (ficam). Se média(L) ≥ média(T) com as duas metades ≥ → **só bloqueiam** (proposta: tirar da regra de entrada, com novo pré-registro de operação). Qualquer outro caso: inconclusivo, ficam como estão.
+- **Previsão:** inconclusivo na primeira medida (amostra curta).
+- **Script:** `lab/h101_barreiras_vivo.py` (escrito antes de olhar os resultados).
