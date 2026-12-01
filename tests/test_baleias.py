@@ -3476,9 +3476,22 @@ class MesaCirurgica(unittest.TestCase):
               {"symbol": "XYZ-USDT", "quoteVolume": "100", "priceChangePercent": "50", "lastPrice": "1"},
               {"symbol": "NCFXEUR2USD-USDT", "quoteVolume": "0", "priceChangePercent": "0.3", "lastPrice": "1.1"},
               {"symbol": "DOGE-USDT", "quoteVolume": "6e7", "priceChangePercent": "-3", "lastPrice": "0.2"}]
+        M.SO_FIXOS = False
         c, tam = M.radar(tk, {"DOGE": 1e12}, 1e12 + 10)
         self.assertEqual(tam, {"cripto": 1, "memecoins": 1, "forex": 1})
         self.assertEqual([x["base"] for x in c], ["BTC", "NCFXEUR2USD"])      # DOGE lido há 10 s: não relê; XYZ sem liquidez
+
+    def test_so_ouro(self):
+        """01/12 (dono: "operar somente xauusd"): com SO_FIXOS o Radar só escolhe o ouro, a cada 30 s."""
+        M = self._m()
+        self.assertTrue(M.SO_FIXOS)
+        tk = [{"symbol": "BTC-USDT", "quoteVolume": "9e8", "priceChangePercent": "5", "lastPrice": "1"},
+              {"symbol": "NCCOGOLD2USD-USDT", "quoteVolume": "0", "priceChangePercent": "-0.5", "lastPrice": "3600"},
+              {"symbol": "NCFXEUR2USD-USDT", "quoteVolume": "0", "priceChangePercent": "0.9", "lastPrice": "1.1"}]
+        c, _ = M.radar(tk, {}, 1e12)
+        self.assertEqual([x["base"] for x in c], ["NCCOGOLD2USD"])
+        c, _ = M.radar(tk, {"NCCOGOLD2USD": 1e12 - 10}, 1e12)                  # lido há 10 s: espera os 30 s
+        self.assertEqual(c, [])
 
     def test_risco(self):
         M = self._m()

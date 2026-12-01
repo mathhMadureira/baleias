@@ -41,6 +41,7 @@ LIQ_MIN = 5_000_000
 POR_SEGMENTO = {"cripto": 4, "memecoins": 2, "forex": 2}   # candidatos analisados por volta
 REANALISE_S, VIGIA_S, PAUSA_S = 90, 60, 3
 FIXOS = ["NCCOGOLD2USD"]                                   # 30/11: o dono acompanha o ouro; entra em toda volta
+SO_FIXOS = True                                              # 01/12 (dono: "operar somente xauusd, comecem agora"): o Radar só escolhe o ouro
 PARALELO = 4
 FAIXA_LIGADA = False                                         # H95 desligada (dono 30/11, depois de 5 perdas seguidas)
 MAX_POS, RISCO, STOP_MAX = 3, 0.02, 0.04
@@ -125,6 +126,8 @@ def radar(tickers, analisados, agora):
         por[seg].append({"base": base, "seg": seg, "nome": nome_curto(base), "preco": float(t.get("lastPrice") or 0), "var24h": ch,
                          "vol24h": vol, "nota": round(nota, 2)})
     escolhidos = [x for xs in por.values() for x in xs if x["base"] in FIXOS and agora - analisados.get(x["base"], 0) >= 30]
+    if SO_FIXOS:
+        return escolhidos, {k: len(v) for k, v in por.items()}
     for seg, xs in por.items():
         xs = [x for x in xs if x["base"] not in FIXOS]
         xs.sort(key=lambda x: -x["nota"])
