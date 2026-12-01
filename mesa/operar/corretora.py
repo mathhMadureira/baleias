@@ -685,6 +685,10 @@ class Conta:
                     p["stop"] = self.c.gatilho(par, p["lado"], p["contratos"], preco, "stop")
                     self.anotar(f"🛡 {par[:-4]}: stop não estava na corretora; guardei de novo a {p['stop']['preco']}")
                 except ErroCorretora as ex:
+                    if "109420" in str(ex) or "position not exist" in str(ex):   # 01/12 (bug): corrida — o stop executou entre a leitura
+                        self.anotar(f"✅ {par[:-4]}: a corretora já fechou a posição (stop ou alvo executado)")   # e o pedido; não é recusa
+                        self.fechar(par, "fechada pela corretora (stop ou alvo executado)")
+                        continue
                     self.anotar(f"🚨 {par[:-4]}: sem stop e a corretora recusou ({str(ex)[:100]}); fecho")
                     self.fechar(par, "stop recusado pela corretora: fechada na hora")
                     continue
