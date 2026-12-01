@@ -36,6 +36,9 @@ CAPITAL, PISO, MAX_POS, MAX_NOC, VALIDADE_S, MAX_HORAS = 10.0, 5.0, 8, 1.5, 75 *
 TRAILER = "Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>"
 
 
+ENTRADA_LIMITADA = True   # 01/12 (H110): entrada por ordem limitada post-only, com 20 s de espera e o resto a mercado
+
+
 class ErroCorretora(Exception):
     pass
 
@@ -425,6 +428,33 @@ class BingX:
                                                                  **self._lado_pos(lado_pos, reduzir)})["order"]
         return {"id": str(o["orderId"]), "preco": float(o.get("avgPrice") or 0), "contratos": round(float(o.get("executedQty") or 0) / mult)}
 
+    ESPERA_LIMITADA_S = 20      # 01/12 (H110): quanto a entrada por ordem limitada espera antes de cancelar e completar a mercado
+    CONSULTA_S = 2
+
+    def entrada_limitada(self, par, lado, contratos):
+        """01/12 (H110: ordem limitada melhora todas as regras 0,03–0,05%/op.; taxa TradFi 0,02% maker × 0,05% taker):
+        ordem LIMIT post-only no melhor preço do próprio lado (compra no melhor comprador, venda no melhor vendedor); espera até
+        ESPERA_LIMITADA_S; o que não encher é cancelado. Devolve {"id", "preco", "contratos"} com o que encheu (pode ser 0)."""
+        c = self.contrato(par)
+        d = self._pedir("GET", "/openApi/swap/v2/quote/depth", {"symbol": self.simbolo(par), "limit": 5}, assinado=False) or {}
+        topo = (d.get("bids") or [[0]])[0][0] if lado == "compra" else (d.get("asks") or [[0]])[0][0]
+        px = round(round(float(topo) / c["tick"]) * c["tick"], 10)
+        if px <= 0:
+            return {"id": "", "preco": 0.0, "contratos": 0}
+        o = self._pedir("POST", "/openApi/swap/v2/trade/order", {"symbol": self.simbolo(par), "side": "BUY" if lado == "compra" else "SELL",
+                                                                 "type": "LIMIT", "price": f"{px:.10g}", "timeInForce": "PostOnly",
+                                                                 "quantity": f"{contratos * c['mult']:.10g}", **self._lado_pos(lado, False)})["order"]
+        oid, fim, st = str(o["orderId"]), time.time() + self.ESPERA_LIMITADA_S, {}
+        while time.time() < fim:
+            time.sleep(self.CONSULTA_S)
+            st = (self._pedir("GET", "/openApi/swap/v2/trade/order", {"symbol": self.simbolo(par), "orderId": oid}) or {}).get("order") or {}
+            if str(st.get("status")).upper() in ("FILLED", "CANCELLED", "CANCELED", "EXPIRED"):
+                break
+        if str(st.get("status")).upper() != "FILLED":
+            self.cancelar(oid, par)
+            st = (self._pedir("GET", "/openApi/swap/v2/trade/order", {"symbol": self.simbolo(par), "orderId": oid}) or {}).get("order") or st
+        return {"id": oid, "preco": float(st.get("avgPrice") or 0) or px, "contratos": round(float(st.get("executedQty") or 0) / c["mult"])}
+
     def gatilho(self, par, lado_pos, contratos, preco, tipo):
         c = self.contrato(par)
         px = round(round(preco / c["tick"]) * c["tick"], 10)
@@ -621,7 +651,23 @@ class Conta:
         if contratos * px * ctr["mult"] > MAX_NOC * noc or noc <= 0:
             return self.anotar(f"{par[:-4]}: lote mínimo da corretora (US$ {contratos * px * ctr['mult']:.2f}) passa de {MAX_NOC} × a posição (US$ {noc:.2f}); não entra (H71)")
         t0 = time.time() * 1000
-        o = self.c.mercado(par, lado, contratos)
+        o, via = None, "mercado"
+        if ENTRADA_LIMITADA and hasattr(self.c, "entrada_limitada"):         # 01/12 (H110): tenta pagar 0,02% (maker) em vez de 0,05%
+            try:
+                o = self.c.entrada_limitada(par, lado, contratos)
+            except (ErroCorretora, KeyError, ValueError, TypeError) as ex_:
+                self.anotar(f"{par[:-4]}: ordem limitada recusada ({str(ex_)[:80]}); entro a mercado")
+                o = None
+        if o and 0 < o["contratos"] < contratos:                           # encheu em parte: completa a mercado
+            r = self.c.mercado(par, lado, contratos - o["contratos"])
+            q_ = o["contratos"] + r["contratos"]
+            o = {"id": o["id"], "preco": (o["preco"] * o["contratos"] + r["preco"] * r["contratos"]) / q_ if q_ else 0, "contratos": q_}
+            via = "limitada + mercado"
+        elif o and o["contratos"] >= contratos:
+            via = "limitada"
+        else:
+            o = self.c.mercado(par, lado, contratos)
+        self.anotar(f"{par[:-4]}: entrada por ordem {via}")
         if o["contratos"] <= 0 or o["preco"] <= 0:
             return self.anotar(f"{par[:-4]}: ordem a mercado {o['id']} não executou")
         ent, q = o["preco"], o["contratos"]
@@ -636,7 +682,7 @@ class Conta:
         self.e["abertas"][par] = {"moeda": par, "lado": lado, "entrada": ent, "entrada_t": t0 / 1000, "entrada_ms": t0,
                                   "contratos": q, "mult": ctr["mult"], "nocional": q * ent * ctr["mult"], "gasto": gasto, "alav": usada, "motivo": str(motivo)[:300],
                                   "decisao_t": decisao_t, "entrada_id": o["id"], "pico": 0.0, "stop_tipo": "segurança",
-                                  "taxa_entrada": taxa_ent, **prm, **plano}
+                                  "taxa_entrada": taxa_ent, "entrada_via": via, **prm, **plano}
         self.salvar()                                                      # a posição existe na corretora: fica no estado antes do próximo passo
         sp, ap = prm["stop_pct"], prm.get("alvo_pct")
         try:

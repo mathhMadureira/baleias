@@ -4099,3 +4099,55 @@ class SemRegras(unittest.TestCase):
         self.assertIsNone(E.orb(v5, dia + 15 * 3600, 13 * 60 + 30, "ORB Nova York"))   # fora da janela: não entra atrasado
         self.assertEqual(E.noite(dia + 22 * 3600 + 120)["lado"], "compra")
         self.assertIsNone(E.noite(dia + 12 * 3600))
+
+
+class EntradaLimitada(unittest.TestCase):
+    """01/12 (H110): entrada por ordem limitada post-only (0,02%) com 20 s de espera; o que não encher sai a mercado."""
+
+    def _mod(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("corretora_lim", pathlib.Path(__file__).resolve().parent.parent / "mesa" / "operar" / "corretora.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        return M
+
+    def _bingx(self, M, status, executado):
+        b = M.BingX("k", "s")
+        b.ESPERA_LIMITADA_S, b.CONSULTA_S = 0.05, 0.01
+        b.contrato = lambda par: {"mult": 0.0001, "tick": 0.01, "minimo": 1, "alav_max": 50}
+        b._hedge = False
+        pedidos = []
+
+        def pedir(metodo, caminho, params=None, assinado=True, _de_novo=True):
+            pedidos.append((metodo, caminho, dict(params or {})))
+            if "depth" in caminho:
+                return {"bids": [["3600.10", "1"]], "asks": [["3600.20", "1"]]}
+            if metodo == "POST":
+                return {"order": {"orderId": 77}}
+            if metodo == "GET":
+                return {"order": {"status": status, "avgPrice": "3600.1", "executedQty": str(executado * 0.0001)}}
+            return {}
+        b._pedir = pedir
+        return b, pedidos
+
+    def test_encheu_tudo(self):
+        M = self._mod()
+        b, pedidos = self._bingx(M, "FILLED", 100)
+        o = b.entrada_limitada("NCCOGOLD2USDUSDT", "compra", 100)
+        self.assertEqual((o["contratos"], o["preco"]), (100, 3600.1))
+        post = [p for p in pedidos if p[0] == "POST"][0][2]
+        self.assertEqual((post["type"], post["timeInForce"], post["price"]), ("LIMIT", "PostOnly", "3600.1"))   # melhor comprador
+        self.assertFalse([p for p in pedidos if p[0] == "DELETE"])
+
+    def test_nao_encheu_cancela(self):
+        M = self._mod()
+        b, pedidos = self._bingx(M, "NEW", 0)
+        o = b.entrada_limitada("NCCOGOLD2USDUSDT", "venda", 100)
+        self.assertEqual(o["contratos"], 0)
+        self.assertTrue([p for p in pedidos if p[0] == "DELETE"])                 # cancelou a ordem que não encheu
+        post = [p for p in pedidos if p[0] == "POST"][0][2]
+        self.assertEqual(post["price"], "3600.2")                                  # venda no melhor vendedor
+
+    def test_encheu_em_parte(self):
+        M = self._mod()
+        b, _ = self._bingx(M, "PARTIALLY_FILLED", 40)
+        self.assertEqual(b.entrada_limitada("NCCOGOLD2USDUSDT", "compra", 100)["contratos"], 40)

@@ -597,7 +597,8 @@ def main():
         st["curva"] = [[st["inicio"], float(conta.get("capital_inicial") or 10)]] + curva + [[agora, float(conta.get("patrimonio") or eq)]]
         st["diario"] = [{"t": f.get("saida_t"), "nome": nome_curto(f["moeda"][:-4]), "lado": f["lado"], "resultado": f.get("resultado_usd"),
                          "motivo": f.get("motivo_saida"), "tese": str(f.get("motivo") or "")[:140], "entrada": f.get("entrada"), "saida": f.get("saida"),
-                         "conf": f.get("conf"), "conferencia": conferir(f)}
+                         "conf": f.get("conf"), "conferencia": conferir(f), "via": f.get("entrada_via"),
+                         "taxas": round(float(f.get("taxa_entrada") or 0) + float(f.get("taxa_saida") or 0), 4) if f.get("taxa_entrada") is not None else None}
                         for f in sorted(fechadas, key=lambda f: -float(f.get("saida_t") or 0)) if f.get("por") == "mesa"][:30]   # 01/12: o diário mostra a história; o placar conta desde o "ligar"
         if n_fech is None:
             n_fech = len(fechadas)
