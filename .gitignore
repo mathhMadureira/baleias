@@ -3,3 +3,6 @@ dados/
 __pycache__/
 *.pyc
 /openbot/
+.venv-dev/
+.coverage
+htmlcov/

@@ -144,6 +144,9 @@ def _velas(caminho):
     return out
 
 
+INICIO = time.time()
+
+
 class Manipulador(BaseHTTPRequestHandler):
     conexao = None
     motor = None
@@ -193,13 +196,23 @@ class Manipulador(BaseHTTPRequestHandler):
                 corpo = {"erro": type(e).__name__}
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
         elif self.path.startswith("/api/rapido"):
-            corpo = self.motor.rapido if self.motor and self.motor.rapido else {"carregando": True}
+            if self.motor and self.motor.rapido:
+                corpo = self.motor.rapido
+            elif os.environ.get("BALEIAS_ROBOS_LOCAIS") != "1":     # 01/12 (bugfix): antes respondia "carregando" para sempre
+                corpo = {"desligado": True, "motivo": "robô desligado: só a mesa cirúrgica opera (docs/INVENTARIO.md)"}
+            else:
+                corpo = {"carregando": True}
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
         elif self.path.startswith("/api/replay"):
             from . import terminal_api
             self._enviar(200, json.dumps(terminal_api.replay()).encode(), "application/json")
         elif self.path.startswith("/api/scalper"):
-            corpo = self.motor.scalper if self.motor and self.motor.scalper else {"carregando": True}
+            if self.motor and self.motor.scalper:
+                corpo = self.motor.scalper
+            elif os.environ.get("BALEIAS_ROBOS_LOCAIS") != "1":     # 01/12 (bugfix): antes respondia "carregando" para sempre
+                corpo = {"desligado": True, "motivo": "robô desligado: só a mesa cirúrgica opera (docs/INVENTARIO.md)"}
+            else:
+                corpo = {"carregando": True}
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
         elif self.path.startswith("/api/varredura"):
             if self.motor:
@@ -324,7 +337,12 @@ class Manipulador(BaseHTTPRequestHandler):
                 corpo = {"erro": type(e).__name__}
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
         elif self.path.startswith("/api/cerebro"):
-            corpo = self.motor.cerebro if self.motor and self.motor.cerebro else {"carregando": True}
+            if self.motor and self.motor.cerebro:
+                corpo = self.motor.cerebro
+            elif time.time() - INICIO > 180:                         # 01/12 (bugfix): a nuvem do cérebro está desligada; o v4 roda local
+                corpo = {"desligado": True, "motivo": "cérebro da nuvem desligado; o v4 roda nesta máquina (baleias-v4, equipe/v4_previsoes.json)"}
+            else:
+                corpo = {"carregando": True}
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
         elif self.path.startswith("/api/vortice"):
             corpo = self.motor.vortice if self.motor and self.motor.vortice else {"carregando": True}

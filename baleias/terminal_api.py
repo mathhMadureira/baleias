@@ -121,12 +121,33 @@ def lab():
         return []
 
 
+_replay = {"rodando": False}
+
+
 def replay():
-    """Quadros do replay (o mesmo código do robô sobre o histórico). Gera na primeira vez e renova uma vez por dia."""
+    """Quadros do replay (o mesmo código do robô sobre o histórico). Renova uma vez por dia.
+    01/12 (bugfix): o recálculo rodava dentro do pedido HTTP e passava de 25 s; agora roda em segundo plano e o pedido
+    responde na hora com a última versão (ou {"calculando": true} na primeira vez)."""
+    import threading
     from executor import replay as R
-    if R.ARQUIVO.exists() and time.time() - R.ARQUIVO.stat().st_mtime < 86400:
-        return json.loads(R.ARQUIVO.read_text())
-    return R.rodar()
+    velho = not R.ARQUIVO.exists() or time.time() - R.ARQUIVO.stat().st_mtime >= 86400
+    if velho and not _replay["rodando"]:
+        _replay["rodando"] = True
+
+        def _rodar():
+            try:
+                R.rodar()
+            except Exception as ex:                          # registra e segue: o pedido seguinte tenta de novo
+                print("replay falhou:", type(ex).__name__, str(ex)[:150], flush=True)
+            finally:
+                _replay["rodando"] = False
+        threading.Thread(target=_rodar, daemon=True, name="replay").start()
+    if R.ARQUIVO.exists():
+        try:
+            return json.loads(R.ARQUIVO.read_text())
+        except ValueError:
+            pass
+    return {"calculando": True}
 
 
 def funding():

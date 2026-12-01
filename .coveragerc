@@ -1,0 +1,8 @@
+[run]
+source = .
+omit =
+    .venv*/*
+    tests/*
+    openbot/*
+[report]
+skip_empty = true

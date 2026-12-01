@@ -21,6 +21,7 @@ import subprocess
 import sys
 import time
 import traceback
+import urllib.error
 import urllib.request
 import uuid
 from pathlib import Path
@@ -70,9 +71,19 @@ def _json(p, d=None):
         return d
 
 
-def _get(caminho):
-    r = json.load(urllib.request.urlopen(urllib.request.Request(API + caminho, headers={"User-Agent": "Mozilla/5.0"}), timeout=15))
-    return r.get("data")
+REDE = (urllib.error.URLError, TimeoutError, ConnectionError, OSError)
+
+
+def _get(caminho, tentativas=3):
+    """01/12 (bugfix): quedas curtas de DNS/SSL derrubavam a volta inteira com traceback; agora tenta 3× (1 s, 2 s)."""
+    for k in range(tentativas):
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(API + caminho, headers={"User-Agent": "Mozilla/5.0"}), timeout=15))
+            return r.get("data")
+        except REDE:
+            if k == tentativas - 1:
+                raise
+            time.sleep(1 + k)
 
 
 def segmento(base):
@@ -582,7 +593,10 @@ def main():
                     print(f"sombra: {type(ex_s).__name__}: {ex_s}", flush=True)
         except Exception as ex:
             evento("radar", f"erro na volta: {type(ex).__name__}: {str(ex)[:120]}", "erro")
-            traceback.print_exc()
+            if isinstance(ex, REDE):                             # rede fora do ar: uma linha, sem traceback (a volta seguinte tenta de novo)
+                print(f"rede: {type(ex).__name__}: {str(ex)[:120]}", flush=True)
+            else:
+                traceback.print_exc()
         salvar(True)
         time.sleep(PAUSA_S)
 

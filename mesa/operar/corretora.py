@@ -350,8 +350,8 @@ class BingX:
             try:
                 with urllib.request.urlopen(f"{self.BASE}/openApi/swap/v2/server/time", timeout=15) as r:
                     self.desvio_ms = int(json.load(r)["data"]["serverTime"]) - int(time.time() * 1000)
-            except (OSError, ValueError, KeyError, TypeError):
-                self.desvio_ms = 0
+            except (OSError, ValueError, KeyError, TypeError):      # 01/12 (bugfix): não grava 0 para sempre; mede de novo no próximo pedido
+                return int(time.time() * 1000)
         return int(time.time() * 1000) + self.desvio_ms
 
     def _pedir(self, metodo, caminho, params=None, assinado=True, _de_novo=True):
@@ -372,7 +372,7 @@ class BingX:
                 if tentativa == (2 if metodo == "GET" else 0):
                     raise ErroCorretora(f"BingX {caminho}: {type(ex).__name__}") from None
                 time.sleep(1.5)
-        if d.get("code") == 109400 and _de_novo and assinado:             # horário fora da janela: mede o relógio de novo e tenta uma vez
+        if d.get("code") in (109400, 100421) and _de_novo and assinado:   # horário fora da janela (01/12: 100421 é o mesmo erro): mede o relógio de novo e tenta uma vez
             self.desvio_ms = None
             return self._pedir(metodo, caminho, {k: v for k, v in params.items() if k not in ("timestamp", "recvWindow")}, assinado, _de_novo=False)
         if d.get("code") not in (0, None):

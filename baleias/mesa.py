@@ -75,24 +75,33 @@ _git = {"trava": threading.Lock(), "t": 0.0}
 
 
 def _buscar_estado():
-    """git fetch do ramo `estado` no máximo a cada 30 s e nunca dois ao mesmo tempo (vários pedidos disputavam a trava do git)."""
+    """git fetch do ramo `estado` EM SEGUNDO PLANO, no máximo a cada 30 s e nunca dois ao mesmo tempo.
+    01/12 (bugfix): antes o fetch rodava dentro do pedido HTTP e travava /api/mesa, /api/nuvem e /api/painel-mesa por 60 s
+    quando o GitHub demorava ("early EOF"). Agora o pedido responde na hora com a última cópia local de origin/estado."""
     with _git["trava"]:
-        if time.time() - _git["t"] < 30:
+        if _git.get("rodando") or time.time() - _git["t"] < 30:
             return
+        _git["rodando"] = True
+
+    def _fetch():
         try:
-            subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "estado"], capture_output=True, timeout=60)
-        except subprocess.SubprocessError:
+            subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "estado"], capture_output=True, timeout=120,
+                           env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        except (subprocess.SubprocessError, OSError):
             pass
-        _git["t"] = time.time()
+        finally:
+            with _git["trava"]:
+                _git["t"], _git["rodando"] = time.time(), False
+    threading.Thread(target=_fetch, daemon=True, name="git-fetch-estado").start()
 
 
 def _git_json(caminho):
-    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/estado:{caminho}"], capture_output=True, text=True, timeout=60)
+    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/estado:{caminho}"], capture_output=True, text=True, timeout=15)
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout else None
 
 
 def _git_texto(caminho):
-    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/estado:{caminho}"], capture_output=True, text=True, timeout=60)
+    r = subprocess.run(["git", "-C", str(REPO), "show", f"origin/estado:{caminho}"], capture_output=True, text=True, timeout=15)
     return r.stdout if r.returncode == 0 else ""
 
 

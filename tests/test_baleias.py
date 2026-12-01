@@ -3641,3 +3641,156 @@ class VigiaSaude(unittest.TestCase):
         texto = (pathlib.Path(__file__).parent.parent / "mesa" / "vigia_saude.py").read_text()
         self.assertNotIn("acordar(", texto)
         self.assertIn("saude.json", texto)
+
+
+import tempfile  # noqa: E402  (01/12: testes de rotas)
+
+
+class RotasPainel(unittest.TestCase):
+    """01/12 (dono: "muitos erros; resolva os problemas de API e de rotas"): todas as rotas GET do painel num servidor de verdade,
+    com a rede de fora cortada — cada uma tem de responder (200/204/404) em menos de 5 s, sem travar e sem derrubar a conexão."""
+
+    ROTAS = ["/", "/sala", "/baleias", "/ao-vivo", "/favicon.ico", "/api/estado", "/api/ao-vivo", "/api/robo", "/api/velas?par=BTCUSDT",
+             "/api/backtest", "/api/velas-rapidas", "/api/rapido", "/api/replay", "/api/scalper", "/api/varredura", "/api/cirurgia",
+             "/api/mesa", "/api/versao", "/static/lightweight-charts-5.0.8.js", "/api/candles?par=BTCUSDT&int=5m", "/api/nuvem",
+             "/api/painel-mesa", "/api/vivo", "/api/placar", "/api/sala", "/api/licoes", "/api/realizados", "/api/moedas-cerebros",
+             "/api/cerebro", "/api/vortice", "/api/mapa", "/api/funding", "/api/lab", "/nao-existe"]
+
+    def test_todas_as_rotas_respondem_rapido(self):
+        import threading, time as _t, urllib.error, urllib.request
+        from http.server import ThreadingHTTPServer
+        from baleias import banco as Bn, mesa as M, painel
+        real_urlopen = urllib.request.urlopen
+
+        def sem_rede(req, *a, **k):                              # só o próprio servidor de teste responde
+            url = req if isinstance(req, str) else req.full_url
+            if url.startswith("http://127.0.0.1:"):
+                return real_urlopen(req, *a, **k)
+            raise urllib.error.URLError("rede cortada no teste")
+        with tempfile.TemporaryDirectory() as d, \
+                unittest.mock.patch("urllib.request.urlopen", sem_rede), \
+                unittest.mock.patch.object(M, "_buscar_estado", lambda: None):
+            arq = pathlib.Path(d) / "b.db"
+            Bn.abrir(str(arq)).close()
+            painel.Manipulador.conexao = painel.abrir_leitura(str(arq))
+            painel.Manipulador.motor = None
+            srv = ThreadingHTTPServer(("127.0.0.1", 0), painel.Manipulador)
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            porta, lentas, ruins = srv.server_address[1], [], []
+            try:
+                for r in self.ROTAS:
+                    t0 = _t.time()
+                    try:
+                        resp = real_urlopen(f"http://127.0.0.1:{porta}{r}", timeout=8)
+                        cod, corpo, tipo = resp.status, resp.read(), resp.headers.get("Content-Type", "")
+                    except urllib.error.HTTPError as e:
+                        cod, corpo, tipo = e.code, e.read(), ""
+                    except Exception as e:
+                        cod, corpo, tipo = f"{type(e).__name__}", b"", ""
+                    dt = _t.time() - t0
+                    if dt > 5:
+                        lentas.append((r, round(dt, 1)))
+                    if cod not in (200, 204, 404) or (cod == 200 and r.startswith("/api/") and not r.startswith("/api/candles") and not corpo.strip()):
+                        ruins.append((r, cod))
+                    if cod == 200 and "json" in tipo and corpo.strip():
+                        try:
+                            json.loads(corpo)                    # toda rota de API devolve JSON válido
+                        except ValueError:
+                            ruins.append((r, "JSON inválido: " + corpo[:60].decode("utf-8", "replace")))
+            finally:
+                srv.shutdown()
+                srv.server_close()
+                painel.Manipulador.conexao.close()
+        self.assertEqual(lentas, [], "rotas lentas")
+        self.assertEqual(ruins, [], "rotas com erro")
+
+
+class BugfixRotas(unittest.TestCase):
+    """01/12: nada de rede ou cálculo pesado dentro do pedido HTTP."""
+
+    def test_git_fetch_nao_trava_o_pedido(self):
+        import time as _t
+        from baleias import mesa as M
+        M._git.update(t=0.0, rodando=False)
+        with unittest.mock.patch("subprocess.run", lambda *a, **k: _t.sleep(1.5)):
+            t0 = _t.time()
+            M._buscar_estado()
+            M._buscar_estado()                                   # o segundo não abre outro fetch
+            self.assertLess(_t.time() - t0, 0.3)
+            self.assertTrue(M._git["rodando"])
+            _t.sleep(1.8)
+            self.assertFalse(M._git["rodando"])
+
+    def test_replay_nao_calcula_dentro_do_pedido(self):
+        import time as _t
+        from baleias import terminal_api as TA
+        from executor import replay as R
+        with tempfile.TemporaryDirectory() as d, \
+                unittest.mock.patch.object(R, "ARQUIVO", pathlib.Path(d) / "replay.json"), \
+                unittest.mock.patch.object(R, "rodar", lambda: _t.sleep(1.5)):
+            TA._replay["rodando"] = False
+            t0 = _t.time()
+            self.assertEqual(TA.replay(), {"calculando": True})
+            self.assertLess(_t.time() - t0, 0.3)
+            _t.sleep(1.8)
+            self.assertFalse(TA._replay["rodando"])
+
+    def test_mesa_tenta_de_novo_na_queda_de_rede(self):
+        import importlib.util as _iu, io, urllib.error
+        spec = _iu.spec_from_file_location("mesa_rede_t", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        Mz = _iu.module_from_spec(spec)
+        spec.loader.exec_module(Mz)
+        chamadas = []
+
+        def falha_duas(req, timeout=None):
+            chamadas.append(1)
+            if len(chamadas) < 3:
+                raise urllib.error.URLError("Temporary failure in name resolution")
+            return io.BytesIO(b'{"data": [1]}')
+        with unittest.mock.patch.object(Mz.urllib.request, "urlopen", falha_duas), unittest.mock.patch.object(Mz.time, "sleep", lambda s: None):
+            self.assertEqual(Mz._get("/x"), [1])
+        self.assertEqual(len(chamadas), 3)
+        with unittest.mock.patch.object(Mz.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError("x"))), \
+                unittest.mock.patch.object(Mz.time, "sleep", lambda s: None):
+            with self.assertRaises(urllib.error.URLError):
+                Mz._get("/x")
+
+    def test_rotas_de_robos_desligados_dizem_o_motivo(self):
+        texto = (RAIZ / "painel.py").read_text()
+        self.assertIn('"desligado": True', texto)
+        self.assertNotIn('self.motor.rapido if self.motor and self.motor.rapido else {"carregando": True}', texto)
+
+
+class BingXRelogio(unittest.TestCase):
+    """01/12: 100421 ("Null timestamp or timestamp mismatch") é horário fora da janela, como o 109400: mede o relógio e repete uma vez.
+    Sem resposta do /server/time, o desvio não fica 0 para sempre."""
+
+    def _mod(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("corretora_relogio", pathlib.Path(__file__).resolve().parent.parent / "mesa" / "operar" / "corretora.py")
+        M = _iu.module_from_spec(spec)
+        spec.loader.exec_module(M)
+        return M
+
+    def test_100421_mede_o_relogio_e_repete(self):
+        import io
+        M = self._mod()
+        b = M.BingX("chave-falsa", "segredo-falso")
+        respostas = [b'{"data": {"serverTime": 0}}', b'{"code": 100421, "msg": "Null timestamp or timestamp mismatch"}',
+                     b'{"data": {"serverTime": 0}}', b'{"code": 0, "data": {"ok": 1}}']
+        pedidos = []
+
+        def falso(req, timeout=None):
+            pedidos.append(req if isinstance(req, str) else req.full_url)
+            return io.BytesIO(respostas.pop(0))
+        with unittest.mock.patch.object(M.urllib.request, "urlopen", falso):
+            self.assertEqual(b._pedir("GET", "/openApi/swap/v2/user/balance"), {"ok": 1})
+        self.assertEqual(sum("/server/time" in p for p in pedidos), 2)       # mediu o relógio de novo antes de repetir
+
+    def test_sem_server_time_nao_fixa_desvio_zero(self):
+        import urllib.error
+        M = self._mod()
+        b = M.BingX("chave-falsa", "segredo-falso")
+        with unittest.mock.patch.object(M.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError("x"))):
+            b._relogio()
+        self.assertIsNone(b.desvio_ms)
