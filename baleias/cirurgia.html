@@ -102,6 +102,11 @@ body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #
 .ib b{font-size:12px}.ib .e{display:flex;align-items:center;gap:5px;margin:3px 0 4px;color:var(--mu)}.ib .e i{width:7px;height:7px;border-radius:50%;background:#555}
 .ib.trab .e i{background:#fbbf24;animation:bl 1s infinite}.ib.pronto .e i{background:#4ade80}.ib .x{color:#d6d6dc;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:1200px){.iag{grid-template-columns:repeat(3,1fr)}}
+
+.exp{margin:0 14px 10px;padding:9px 11px;border:1px dashed #a78bfa66;border-radius:10px;font-size:12px;background:#120f1f}.exp b{color:var(--lav)}
+.exp .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.exp .g small{display:block;color:var(--mu);font-size:10px;text-transform:uppercase}
+.exp .rs{height:6px;border-radius:3px;background:linear-gradient(90deg,#4ade80 0 15%,#26262d 15% 85%,#f87171 85%);position:relative;margin-top:8px}.exp .rs i{position:absolute;top:-3px;width:3px;height:12px;background:#fff;border-radius:2px}
+.ian{margin-top:6px;padding-top:6px;border-top:1px dashed #26262d;font-size:11px;color:#bdb6e8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:1200px){.ags{grid-template-columns:repeat(3,1fr)}.mid,.low,.hero{grid-template-columns:1fr}.fun{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div id="cur"></div>
@@ -123,12 +128,14 @@ body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #
   <div class="card chw"><div class="chh"><h2 id="cn">—</h2><span class="num" id="cp" style="font-size:16px;font-weight:700"></span><span id="cv" class="num"></span><span class="mu" id="cs" style="margin-left:auto;font-size:11px"></span></div>
    <div id="chart"></div>
    <div class="tk"><button class="buy dim" id="bB">Comprar</button><button class="sell dim" id="bS">Vender</button><div class="fl"><span class="mu">Stop</span><b class="num" id="fs">—</b></div><div class="fl"><span class="mu">Alvo</span><b class="num" id="fa">—</b></div></div>
+   <div class="exp" id="exp"></div>
    <div class="ct" style="padding-top:0"><b style="font-size:12px">Posições abertas</b><span class="mu">risco 2% da carteira por operação</span></div><div class="pos" id="pos"></div></div>
  </div>
  <div class="low">
   <div class="card"><div class="ct"><b>Toda decisão, registrada com o motivo</b><span class="mu" id="lgn"></span></div><div class="lg" id="lg"></div></div>
   <div style="display:grid;gap:14px;align-content:start">
    <div class="card"><div class="ct"><b>Avaliação em sombra (H97)</b><span class="mu" id="sbn"></span></div><div class="sb" id="sb"></div></div>
+   <div class="card"><div class="ct"><b>Últimas mudanças no sistema</b><span class="mu" id="mdn"></span></div><div class="lg" id="md" style="max-height:220px"></div></div>
    <div class="card"><div class="ct"><b>Operações fechadas</b><span class="mu" id="jrn"></span></div><div class="lg" id="jr" style="max-height:220px"></div></div>
   </div>
  </div>
@@ -141,7 +148,7 @@ const AG=[{id:'radar',n:'Radar',f:'escolhe o que ler',c:'#38bdf8',e:'🔭'},{id:
  {id:'risco',n:'Risco',f:'aprova ou veta, com stop e alvo',c:'#fbbf24',e:'🛡️'},{id:'operador',n:'Operador',f:'o único que clica',c:'#34d399',e:'🩺'},
  {id:'vigia',n:'Vigia',f:'cuida das posições abertas',c:'#f472b6',e:'👁️'},{id:'juiz',n:'Juiz',f:'registra e julga o resultado',c:'#e5e7eb',e:'⚖️'}];
 const ghost=c=>`<svg class="gh" viewBox="0 0 64 64"><defs><linearGradient id="g${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><path d="M10 30a22 22 0 0 1 44 0v26l-7-5-7 5-8-5-8 5-7-5-7 5z" fill="url(#g${c.slice(1)})"/><g class="ey"><rect x="23" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/><rect x="35" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/></g></svg>`;
-$('ags').innerHTML=AG.map(g=>`<div class="ag" id="a_${g.id}" style="--c:${g.c}"><div class="top">${ghost(g.c)}<div><h3>${g.n}</h3><div class="fn">${g.f}</div></div></div><div class="st" id="as_${g.id}"><i></i><span>—</span></div><div class="now" id="ao_${g.id}">—</div><span class="n num" id="an_${g.id}"></span></div>`).join('');
+$('ags').innerHTML=AG.map(g=>`<div class="ag" id="a_${g.id}" style="--c:${g.c}"><div class="top">${ghost(g.c)}<div><h3>${g.n}</h3><div class="fn">${g.f}</div></div></div><div class="st" id="as_${g.id}"><i></i><span>—</span></div><div class="now" id="ao_${g.id}">—</div><span class="n num" id="an_${g.id}"></span><div class="ian" id="ia_${g.id}"></div></div>`).join('');
 $('cur').innerHTML=AG.map(g=>`<div class="cu" id="c_${g.id}" style="opacity:0"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M1 1l15 8-7 2-3 7z" fill="${g.c}" stroke="#000" stroke-width="1"/></svg><span class="lb" style="background:${g.c}">${g.e} ${g.n}</span></div>`).join('');
 setInterval(()=>{$('utc').textContent=new Date().toISOString().slice(11,19)+' UTC'},1000);
 let D=null,sel=null,velas=[],chart,cs,m20,eqc,eqs,linhas=[],seguir=true,ultBase=null,tAnal={},ultFeed=0,funAnt={},acaoT={},nAcoes={};
@@ -192,7 +199,7 @@ function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
  let n=0,g=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}$('wl').innerHTML=`<span class="${pat>=cap?'up':'dn'}">${(pat/cap).toFixed(3)}×</span> · ${n} op · <span class="up">${g}W</span> <span class="dn">${n-g}L</span>`;
  const cv=(d.curva||[]).map(x=>({time:Math.round(x[0]),value:x[1]})).filter((x,i,a)=>i===0||x.time>a[i-1].time);if(cv.length){eqs.setData(cv);eqc.timeScale().fitContent()}
  const fo=d.foco||{};if(seguir&&fo.base&&fo.base!==ultBase){ultBase=fo.base;sel=fo.base;velasDe(sel)}if(!sel){sel='NCCOGOLD2USD';velasDe(sel)}
- desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);document.body.classList.toggle('foco',(d.analises||[]).length<=2);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;
+ desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);desenharExp(d);document.body.classList.toggle('foco',(d.analises||[]).length<=2);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;
  const an=d.analises||[],a=an.find(x=>x.base===sel);$('cn').textContent=a?a.nome:sel;$('cv').innerHTML=a?`<span class="${a.var24h>=0?'up':'dn'}">${(+a.var24h).toFixed(2)}% 24 h</span>`:'';
  $('cs').textContent=seguir?'seguindo o que a mesa lê':'você escolheu · clique no nome para voltar a seguir';$('cn').onclick=()=>{seguir=true;ultBase=null;desenhar()};
  const lado=a&&a.lado;$('bB').classList.toggle('dim',lado!=='compra');$('bS').classList.toggle('dim',lado!=='venda');
@@ -226,6 +233,21 @@ function mercado(M){const L=M.livro;if(L&&L.compra&&L.venda){const mx=Math.max(1
   const cp=N.filter(x=>x.lado==='compra').reduce((a,x)=>a+x.usd,0),vd=N.filter(x=>x.lado==='venda').reduce((a,x)=>a+x.usd,0);
   $('ngn').innerHTML=`<span class="up">compra ${cp.toFixed(0)} $</span> · <span class="dn">venda ${vd.toFixed(0)} $</span>`;ultNeg=Math.max(ultNeg,novo)}}
 
+
+// 01/12 (dono: "toda mudança no back e nos agentes aparece também no painel")
+function desenharExp(d){const x=d.exp_info,el=$('exp');if(!el)return;if(!x&&!d.exp_parado){el.style.display='none';return}el.style.display='block';
+ const r=x&&x.rsi3,res=d.exp_resultado??(x&&x.resultado)??0,parado=!!d.exp_parado;
+ el.innerHTML=`<b>⚡ Regra rápida — ${esc((x&&x.nome)||'H106')}</b> <span class="mu">experimento seu, não aprovado pelo teste · ${parado?'<span class="dn">DESLIGADO pela trava</span>':'ligado'}</span>
+ <div class="g"><div><small>RSI3 (5 min)</small><b class="num">${r!=null?r:'—'}</b></div><div><small>compra / vende</small><span class="num">&lt; ${x?x.baixo:15} / &gt; ${x?x.alto:85}</span></div>
+ <div><small>resultado</small><span class="num ${res>=0?'up':'dn'}">${usd(res)}</span></div><div><small>trava</small><span class="num">−$${(x?x.limite:1).toFixed(2)}</span></div></div>
+ <div class="rs">${r!=null?`<i style="left:calc(${Math.max(0,Math.min(100,r))}% - 1px)"></i>`:''}</div>`}
+const IA_MESA={radar:'radar',risco:'risco',operador:'operador',juiz:'juiz',analista:'engenheiro'};
+async function notasIA(){try{const d=await (await fetch('/api/equipe-ia',{cache:'no-store'})).json();
+ for(const [m,ia] of Object.entries(IA_MESA)){const a=d[ia],el=$('ia_'+m);if(!el)continue;if(!a){el.textContent='';continue}
+  const tx=a.estado==='trabalhando'?a.tarefa:a.estado==='pronto'?a.resultado:a.motivo;el.textContent=`🧠 ${ia==='engenheiro'?'Engenheiro':''}${ia==='engenheiro'?' · ':''}IA ${a.estado}: ${tx||'—'}`}}catch(e){}}
+async function mudancas(){try{const d=await (await fetch('/api/mudancas',{cache:'no-store'})).json();$('mdn').textContent=`${d.length} mais recentes`;
+ $('md').innerHTML=d.map(m=>`<div class="r" style="grid-template-columns:44px 74px 1fr"><span class="mu num">${hm(m.t)}</span><span class="tg t-info">${esc(m.id)}</span><span>${esc(m.titulo)}</span></div>`).join('')}catch(e){}}
+setInterval(notasIA,5000);setInterval(mudancas,30000);
 // setas: só ações reais gravadas pela mesa (d.acoes com seq); sem ação nova, a seta fica parada e some depois de 8 s
 let ultSeq=null;const fila=[];
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();const y=Math.min(innerHeight-28,Math.max(8,r.top+r.height*fy));return[Math.min(innerWidth-60,r.left+r.width*fx),y]}
@@ -254,6 +276,6 @@ function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()
 setInterval(()=>D&&desenharAgentes(D),1000);
 // 01/12 (dono: "o painel está desatualizado"): a aba aberta recarrega sozinha quando o arquivo do painel muda no servidor
 let versaoMesa=null;async function versao(){try{const r=await fetch('/api/versao',{cache:'no-store'});const v=(await r.json()).mesa;if(versaoMesa&&v&&v!==versaoMesa)location.reload();versaoMesa=versaoMesa||v}catch(e){}}
-setInterval(versao,15000);versao();setInterval(vivo,1000);
+setInterval(versao,15000);versao();notasIA();mudancas();setInterval(vivo,1000);
 init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),5000);setInterval(tique,1000);
 </script></body></html>

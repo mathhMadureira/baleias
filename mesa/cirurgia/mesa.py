@@ -228,6 +228,7 @@ def sinal_rapido(v5):
     r, m100 = _rsi(c[-60:], 3), sum(c[-100:]) / 100
     tr = [max(v[i][1] - v[i][2], abs(v[i][1] - v[i - 1][3]), abs(v[i][2] - v[i - 1][3])) for i in range(len(v) - 14, len(v))]
     a, px = sum(tr) / 14, c[-1]
+    sinal_rapido.ultimo = {"rsi3": round(r, 1) if r is not None else None, "preco": px, "t": time.time()}   # 01/12: o painel mostra
     # 01/12 14:45 (dono: "o ouro subiu e não houve compra"): o filtro da MMA100 barrou a compra com RSI3 em 4,9 abaixo da média.
     # Ordem do dono: sem filtro de tendência, limites 15/85 (mais sinais). Continua experimento declarado, com a trava de −US$ 1.
     lado = "compra" if r is not None and r < EXP_RSI_BAIXO else "venda" if r is not None and r > EXP_RSI_ALTO else None
@@ -670,6 +671,10 @@ def main():
                         except Exception as ex_r:
                             sr = None
                             papel("analista", f"regra rápida: velas de 5 min falharam ({type(ex_r).__name__})")
+                        n_exp = sum(1 for f in fechadas if f.get("por") == "mesa" and f.get("conf") == "experimento"
+                                    and float(f.get("entrada_t") or 0) >= st["exp_desde"])
+                        st["exp_info"] = {**(getattr(sinal_rapido, "ultimo", None) or {}), "nome": EXP_NOME, "limite": EXP_LIMITE_USD,
+                                          "baixo": EXP_RSI_BAIXO, "alto": EXP_RSI_ALTO, "fechadas": n_exp, "resultado": st.get("exp_resultado")}
                         vela5 = int(time.time() // 300)
                         if sr and st.get("exp_vela", {}).get(c["base"]) != vela5:          # um sinal por vela de 5 min
                             st.setdefault("exp_vela", {})[c["base"]] = vela5

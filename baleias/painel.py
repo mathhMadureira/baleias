@@ -3,6 +3,7 @@
 Escuta só em 127.0.0.1. O banco é aberto em modo somente leitura.
 """
 import json
+import subprocess
 import os
 import time
 import sqlite3
@@ -236,6 +237,22 @@ def _tique(caminho):
     return {**{k: v for k, v in ult.items() if k != "t_busca"}, "idade_s": round(time.time() - ult["t_busca"], 1)}
 
 
+_MUD = {"t": 0.0, "dados": []}
+
+
+def _mudancas():
+    """Últimas 8 mudanças do repositório (hash, hora, título), em cache por 30 s; só leitura local do git."""
+    if time.time() - _MUD["t"] > 30:
+        try:
+            r = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent.parent), "log", "-8", "--format=%h%x1f%ct%x1f%s"],
+                               capture_output=True, text=True, timeout=5)
+            _MUD["dados"] = [{"id": h, "t": int(t), "titulo": m[:160]} for h, t, m in (l.split("\x1f", 2) for l in r.stdout.splitlines() if l.count("\x1f") == 2)]
+        except (OSError, subprocess.SubprocessError, ValueError):
+            pass
+        _MUD["t"] = time.time()
+    return _MUD["dados"]
+
+
 def _mercado(caminho):
     """GET /api/mercado?par=… → preço + livro + negócios da memória (o laço de fundo renova a cada ~1 s)."""
     pr = _tique(caminho)
@@ -380,6 +397,8 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._enviar(200, arq.read_bytes(), "application/javascript" if nome.endswith(".js") else "text/plain; charset=utf-8")
             else:
                 self._enviar(404, b"", "text/plain")
+        elif self.path.startswith("/api/mudancas"):      # 01/12 (dono: "toda mudança no back aparece também no painel"): últimos commits
+            self._enviar(200, json.dumps(_mudancas(), ensure_ascii=False).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/equipe-ia"):     # 01/12: o que cada agente de IA do OpenBot está fazendo (ferramentas/registrar.py)
             try:
                 corpo = json.loads((ESTADO_MESA.parent / "agentes_ia.json").read_text())
