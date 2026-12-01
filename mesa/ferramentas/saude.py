@@ -15,7 +15,8 @@ SERVICOS = ("baleias-mesa", "baleias-motor", "baleias-painel", "baleias-v4")    
 TIMERS = ("baleias-vigia.timer", "baleias-backup.timer", "baleias-h79.timer", "baleias-h79-juiz.timer")
 ESTADO_MAX_S = 90          # a mesa grava o estado a cada 2 s; 90 s sem gravar = travada (mesmo limite do vigia_saude.py)
 BACKUP_MAX_S = 2 * 86400   # a cópia roda 1×/dia; 2 dias = perdeu uma
-ROTAS = ("/", "/api/cirurgia", "/api/mesa", "/api/nuvem", "/api/replay", "/api/candles?par=NCCOGOLD2USDUSDT&int=5m")
+ROTAS = ("/", "/api/cirurgia", "/api/mesa", "/api/nuvem", "/api/replay", "/api/candles?par=NCCOGOLD2USDUSDT&int=5m",
+         "/api/tique?par=NCCOGOLD2USDUSDT", "/api/mercado?par=NCCOGOLD2USDUSDT", "/api/equipe-ia")   # 01/12: sugestão do Engenheiro
 ROTA_MAX_S = 5             # mesmo limite do teste RotasPainel
 
 
