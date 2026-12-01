@@ -240,12 +240,14 @@ function mercado(M){const L=M.livro;if(L&&L.compra&&L.venda){const mx=Math.max(1
 
 
 // 01/12 (dono: "toda mudança no back e nos agentes aparece também no painel")
-function desenharExp(d){const x=d.exp_info,el=$('exp');if(!el)return;if(!x&&!d.exp_parado){el.style.display='none';return}el.style.display='block';
+function desenharExp(d){const x=d.exp_info,el=$('exp');if(!el)return;if(!x&&!d.exp_parado&&!d.estrategias){el.style.display='none';return}el.style.display='block';
+ const E=d.estrategias||{};const tabela=Object.entries(E).map(([n,v])=>`<div style="display:grid;grid-template-columns:1fr 60px 70px;gap:6px;font-size:11px;padding:3px 0;border-top:1px solid #1d1d22"><span>${esc(n)}${v.ultimo?` <span class="mu">· último sinal ${hm(v.ultimo.t)} ${esc(v.ultimo.lado)}</span>`:''}</span><span class="num mu">${v.fechadas} op.</span><span class="num ${v.resultado>=0?'up':'dn'}" style="text-align:right">${usd(v.resultado)}</span></div>`).join('');
  const r=x&&x.rsi3,res=d.exp_resultado??(x&&x.resultado)??0,parado=!!d.exp_parado;
- el.innerHTML=`<b>⚡ Regra rápida — ${esc((x&&x.nome)||'H106')}</b> <span class="mu">experimento seu, não aprovado pelo teste · ${parado?'<span class="dn">DESLIGADO pela trava</span>':'ligado'}</span>
+ el.innerHTML=`<b>⚡ Estratégias ao vivo · ${esc((x&&x.nome)||'H106')}</b> <span class="mu">experimento seu, não aprovado pelo teste · ${parado?'<span class="dn">DESLIGADO pela trava</span>':'ligado'}</span>
  <div class="g"><div><small>RSI3 (5 min)</small><b class="num">${r!=null?r:'—'}</b></div><div><small>compra / vende</small><span class="num">&lt; ${x?x.baixo:15} / &gt; ${x?x.alto:85}</span></div>
- <div><small>resultado</small><span class="num ${res>=0?'up':'dn'}">${usd(res)}</span></div><div><small>trava</small><span class="num">−$${(x?x.limite:1).toFixed(2)}</span></div></div>
- <div class="rs">${r!=null?`<i style="left:calc(${Math.max(0,Math.min(100,r))}% - 1px)"></i>`:''}</div>`}
+ <div><small>resultado</small><span class="num ${res>=0?'up':'dn'}">${usd(res)}</span></div><div><small>trava</small><span class="num">${d.sem_regras?'desligada':'−$'+(x?x.limite:1).toFixed(2)}</span></div></div>
+ <div class="rs">${r!=null?`<i style="left:calc(${Math.max(0,Math.min(100,r))}% - 1px)"></i>`:''}</div>
+ <div style="margin-top:8px"><b style="font-size:11px">Estratégias ao vivo (demo)</b>${d.sem_regras?' <span class="tg t-veto">REGRAS DESLIGADAS: só stop, 1 posição, demo</span>':''}${tabela}</div>`}
 const IA_MESA={radar:'radar',risco:'risco',operador:'operador',juiz:'juiz',analista:'engenheiro'};
 async function notasIA(){try{const d=await (await fetch('/api/equipe-ia',{cache:'no-store'})).json();
  for(const [m,ia] of Object.entries(IA_MESA)){const a=d[ia],el=$('ia_'+m);if(!el)continue;if(!a){el.textContent='';continue}

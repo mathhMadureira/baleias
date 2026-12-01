@@ -420,7 +420,7 @@ def vigiar(chk, abertas, ultimo_vigia, agora):
         res_ab = p.get("resultado_aberto")
         leituras.append(f"{nome_curto(base)} {lado}: preço {px:g}, aberto {res_ab:+.4f} US$" if isinstance(res_ab, (int, float))
                         else f"{nome_curto(base)} {lado}: preço {px:g}")
-        if perto and (rev or contra):
+        if perto and (rev or contra) and not SEM_REGRAS:       # 01/12: sem regras, a posição sai só no stop, no alvo ou no prazo
             motivo = f"Vigia: chegou ao nível oposto ({'resistência ' + str(d['res']) if lado == 'compra' else 'suporte ' + str(d['sup'])}) com {rev[0] if rev else 'o lado oposto liberado'}"
             saidas.append((par, motivo, sair(par, motivo)))
     vigiar.olhares = olhares                                     # 01/12: para onde o Vigia olhou (o painel leva a seta até lá)
@@ -560,7 +560,7 @@ def main():
     def _salvar(ligada):
         an = [a for a in st["analises"].values() if not SO_FIXOS or a.get("base") in FIXOS]   # 01/12: só ouro → o scanner não mostra ativos velhos
         out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(an, key=lambda x: (x.get("base") not in FIXOS, -x["t"]))[:30],
-               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)", "modo": ("só " + ", ".join(nome_curto(b) for b in FIXOS)) if SO_FIXOS else "todos os mercados"}
+               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)", "modo": ("só " + ", ".join(nome_curto(b) for b in FIXOS)) if SO_FIXOS else "todos os mercados", "sem_regras": SEM_REGRAS}
         tmp = (ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO).with_suffix(".tmp")
         tmp.write_text(json.dumps(out, ensure_ascii=False))
         tmp.replace(ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO)
