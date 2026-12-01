@@ -88,7 +88,13 @@ tr.reading td:first-child:after{content:" lendo…";color:var(--lav);font-size:1
 .cv{max-height:330px;overflow:auto;padding:0 14px 12px}.cv .m{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #141418;font-size:12px}
 .cv .m.new{animation:fh 1.6s}.cv .q{font-weight:700}.cv .q span{color:var(--mu);font-weight:500}
 @media(max-width:1200px){.duo{grid-template-columns:1fr}}
-body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #chart{height:380px}body.foco .sc{max-height:none}body.foco thead{display:none}body.foco #tb tr{display:grid;grid-template-columns:1fr 1fr}body.foco #tb td{border:0;padding:9px 14px;white-space:normal}body.foco #tb td:before{content:attr(data-k);display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}body.foco #tb td:first-child{grid-column:1/-1;font-size:15px}
+body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #chart{height:380px}body.foco .sc{max-height:none}body.foco thead{display:none}body.foco #tb tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body.foco #tb td{border:0;padding:5px 10px;white-space:normal;font-size:12px}body.foco #tb td:before{content:attr(data-k);display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}body.foco #tb td:first-child{grid-column:1/-1;font-size:14px}body.foco #tb td:last-child{grid-column:span 2}body.foco #tb td:before{font-size:9px!important}
+
+.mkt{padding:4px 14px 12px;border-top:1px solid var(--ln)}.mh{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 6px;font-size:12px}
+.lv .r,.ng .r{display:grid;grid-template-columns:1fr 1fr;position:relative;font-size:12px;padding:2px 6px;font-family:ui-monospace,Menlo,monospace}
+.lv .r i{position:absolute;right:0;top:0;bottom:0;opacity:.22;border-radius:3px}.lv .r span:last-child{text-align:right;color:#cfcfd6}
+.lv .s{display:flex;justify-content:center;gap:10px;font-size:12px;padding:4px 0;color:var(--mu)}
+.ng{max-height:230px;overflow:hidden}.ng .r{grid-template-columns:52px 1fr 1fr}.ng .r span:last-child{text-align:right;color:#cfcfd6}.ng .r.nv{animation:fh 1s}
 @media(max-width:1200px){.ags{grid-template-columns:repeat(3,1fr)}.mid,.low,.hero{grid-template-columns:1fr}.fun{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div id="cur"></div>
@@ -105,7 +111,8 @@ body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #
   <div class="ct" style="padding-top:0"><span class="mu">Por que não entrou — barreiras nas leituras atuais</span></div><div class="why" id="why"></div></div>
  <div class="mid">
   <div class="card"><div class="ct"><b>O scanner, rodando agora</b><span class="mu" id="scn"></span></div>
-   <div class="sc"><table><thead><tr><th>Ativo</th><th>Preço</th><th>24 h</th><th>Estado</th><th>Força</th><th>Livro</th><th title="barreiras da checagem: compra · venda">Barreiras C·V</th><th>Veredito</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+   <div class="sc"><table><thead><tr><th>Ativo</th><th>Preço</th><th>24 h</th><th>Estado</th><th>Força</th><th>Livro</th><th title="barreiras da checagem: compra · venda">Barreiras C·V</th><th>Veredito</th></tr></thead><tbody id="tb"></tbody></table></div><div id="mkt" class="mkt"><div class="mh"><b>Livro de ofertas</b><span class="mu num" id="mkts"></span></div><div class="lv" id="lv"></div>
+   <div class="mh"><b>Negócios ao vivo</b><span class="mu num" id="ngn"></span></div><div class="ng" id="ng"></div></div></div>
   <div class="card chw"><div class="chh"><h2 id="cn">—</h2><span class="num" id="cp" style="font-size:16px;font-weight:700"></span><span id="cv" class="num"></span><span class="mu" id="cs" style="margin-left:auto;font-size:11px"></span></div>
    <div id="chart"></div>
    <div class="tk"><button class="buy dim" id="bB">Comprar</button><button class="sell dim" id="bS">Vender</button><div class="fl"><span class="mu">Stop</span><b class="num" id="fs">—</b></div><div class="fl"><span class="mu">Alvo</span><b class="num" id="fa">—</b></div></div>
@@ -189,7 +196,7 @@ function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
 let ultPx=null;
 let tiqueVoando=false,pxVivo={},tiqueErros=0;
 async function tique(){if(!sel||!velas.length||tiqueVoando)return;tiqueVoando=true;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),2500);
- try{const r=await fetch(`/api/tique?par=${sel}USDT`,{cache:'no-store',signal:ac.signal});if(!r.ok)throw 0;const t=await r.json();if(!t.preco)throw 0;tiqueErros=0;
+ try{const r=await fetch(`/api/mercado?par=${sel}USDT`,{cache:'no-store',signal:ac.signal});if(!r.ok)throw 0;const M=await r.json();const t=M.preco||{};if(!t.preco)throw 0;tiqueErros=0;mercado(M);
  const px=+t.preco,u=velas.at(-1),mn=Math.floor(t.t/60)*60;pxVivo[sel]={px,idade:t.idade_s,em:agora()};
  if(mn>u.time){const nv={time:mn,open:u.close,high:Math.max(u.close,px),low:Math.min(u.close,px),close:px};velas.push(nv);cs.update(nv)}
  else{u.close=px;u.high=Math.max(u.high,px);u.low=Math.min(u.low,px);cs.update(u)}
@@ -199,6 +206,18 @@ async function tique(){if(!sel||!velas.length||tiqueVoando)return;tiqueVoando=tr
 // indicador de tempo real: idade do preço e do estado da mesa, medida no navegador
 function vivo(){const pv=pxVivo[sel],ip=pv?(agora()-pv.em)+(pv.idade||0):null,ie=D?agora()-D.t:null;const el=$('aov');if(!el)return;
  const ok=ip!=null&&ip<5&&ie!=null&&ie<10;el.className='pill num '+(ok?'on':'');el.querySelector('span').textContent=ip==null?'sem preço':`preço há ${ip.toFixed(1)} s · mesa há ${ie!=null?ie.toFixed(0):'—'} s`}
+
+// 01/12: livro de ofertas e negócios ao vivo (dados públicos da BingX, renovados no servidor a cada ~1 s)
+let ultNeg=0;
+function mercado(M){const L=M.livro;if(L&&L.compra&&L.venda){const mx=Math.max(1e-9,...L.compra.map(x=>x[1]),...L.venda.map(x=>x[1]));
+  const lin=(x,c)=>`<div class="r"><i style="width:${Math.min(100,100*x[1]/mx)}%;background:${c}"></i><span style="color:${c}">${fx(x[0])}</span><span>${x[1].toFixed(4)}</span></div>`;
+  const v=L.venda.slice(0,8).reverse(),c=L.compra.slice(0,8),spr=v.length&&c.length?(L.venda[0][0]-L.compra[0][0]):null;
+  $('lv').innerHTML=v.map(x=>lin(x,'#f87171')).join('')+`<div class="s"><span>spread</span><b class="num">${spr!=null?spr.toFixed(2):'—'}</b></div>`+c.map(x=>lin(x,'#4ade80')).join('');
+  $('mkts').textContent=`há ${(M.idade_s??0).toFixed(1)} s`}
+ const N=(M.negocios||[]).slice().reverse();if(N.length){const novo=N[0].t;
+  $('ng').innerHTML=N.slice(0,16).map((x,k)=>`<div class="r ${x.t>ultNeg&&ultNeg?'nv':''}"><span class="mu">${new Date(x.t*1e3).toLocaleTimeString('pt-BR')}</span><span class="${x.lado==='compra'?'up':'dn'}">${fx(x.p)}</span><span>${x.usd.toFixed(2)} $</span></div>`).join('');
+  const cp=N.filter(x=>x.lado==='compra').reduce((a,x)=>a+x.usd,0),vd=N.filter(x=>x.lado==='venda').reduce((a,x)=>a+x.usd,0);
+  $('ngn').innerHTML=`<span class="up">compra ${cp.toFixed(0)} $</span> · <span class="dn">venda ${vd.toFixed(0)} $</span>`;ultNeg=Math.max(ultNeg,novo)}}
 // setas: só ações reais gravadas pela mesa (d.acoes com seq); sem ação nova, a seta fica parada e some depois de 8 s
 let ultSeq=null;const fila=[];
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();const y=Math.min(innerHeight-28,Math.max(8,r.top+r.height*fy));return[Math.min(innerWidth-60,r.left+r.width*fx),y]}

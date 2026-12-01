@@ -144,7 +144,7 @@ def _velas(caminho):
     return out
 
 
-_TIQUE = {"precos": {}, "pedidos": {}, "trava": None, "laco": False}
+_TIQUE = {"precos": {}, "pedidos": {}, "trava": None, "laco": False, "mercado": {}}
 TIQUE_S = 1.0          # 1 busca por segundo na BingX, não importa quantos navegadores abram o painel
 TIQUE_INATIVO_S = 60   # par que ninguém pede há 60 s sai do laço
 TIQUE_TIMEOUT_S = 3    # a BingX responde em ~0,3–1,5 s daqui; 3 s cobre a lentidão sem travar o laço
@@ -156,6 +156,24 @@ def _tique_buscar(par):
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=TIQUE_TIMEOUT_S) as r:
         d = json.load(r).get("data") or {}
     return {"par": par, "preco": float(d["price"]), "t": int(d.get("time") or time.time() * 1000) // 1000, "t_busca": time.time()}
+
+
+def _mercado_buscar(par):
+    """Livro (20 níveis) e últimos 40 negócios do par, dados públicos da BingX."""
+    import urllib.request
+    s = par[:-4] + "-USDT"
+
+    def get(caminho):
+        with urllib.request.urlopen(urllib.request.Request(f"https://open-api.bingx.com/openApi/swap/v2/quote/{caminho}",
+                                                           headers={"User-Agent": "Mozilla/5.0"}), timeout=TIQUE_TIMEOUT_S) as r:
+            return json.load(r).get("data")
+    d = get(f"depth?symbol={s}&limit=20") or {}
+    t = get(f"trades?symbol={s}&limit=40") or []
+    return {"livro": {"compra": [[float(p), float(q)] for p, q in (d.get("bids") or [])[:12]],
+                      "venda": sorted([[float(p), float(q)] for p, q in (d.get("asks") or [])], key=lambda x: x[0])[:12]},
+            "negocios": [{"t": int(x["time"]) // 1000, "p": float(x["price"]), "q": float(x["qty"]), "usd": float(x.get("quoteQty") or 0),
+                          "lado": "venda" if x.get("isBuyerMaker") else "compra"} for x in t][-40:],
+            "t_busca": time.time()}
 
 
 def _tique_laco():
@@ -175,6 +193,22 @@ def _tique_laco():
         time.sleep(max(0.05, TIQUE_S - (time.time() - t0)))
 
 
+def _mercado_laco():
+    """Laço separado do preço (livro + negócios fazem 2 pedidos; no mesmo laço atrasavam o preço para ~10 s)."""
+    while True:
+        t0 = time.time()
+        with _TIQUE["trava"]:
+            pares = [p for p, t in _TIQUE["pedidos"].items() if t0 - t < TIQUE_INATIVO_S]
+        for par in pares:
+            try:
+                m = _mercado_buscar(par)
+                with _TIQUE["trava"]:
+                    _TIQUE["mercado"][par] = m
+            except Exception:
+                pass
+        time.sleep(max(0.05, TIQUE_S - (time.time() - t0)))
+
+
 def _tique(caminho):
     """GET /api/tique?par=NCCOGOLD2USDUSDT → {"preco", "t", "idade_s"} da memória (responde na hora)."""
     import re
@@ -190,6 +224,7 @@ def _tique(caminho):
         if not _TIQUE["laco"]:
             _TIQUE["laco"] = True
             threading.Thread(target=_tique_laco, daemon=True, name="tique").start()
+            threading.Thread(target=_mercado_laco, daemon=True, name="mercado").start()
         ult = _TIQUE["precos"].get(par)
     if ult is None:                                       # primeiro pedido deste par: busca uma vez agora
         try:
@@ -199,6 +234,17 @@ def _tique(caminho):
         except Exception as ex:
             return {"par": par, "erro": type(ex).__name__}
     return {**{k: v for k, v in ult.items() if k != "t_busca"}, "idade_s": round(time.time() - ult["t_busca"], 1)}
+
+
+def _mercado(caminho):
+    """GET /api/mercado?par=… → preço + livro + negócios da memória (o laço de fundo renova a cada ~1 s)."""
+    pr = _tique(caminho)
+    par = pr.get("par")
+    with _TIQUE["trava"]:
+        m = dict(_TIQUE["mercado"].get(par) or {})
+    if m:
+        m["idade_s"] = round(time.time() - m.pop("t_busca"), 1)
+    return {"preco": pr, **m}
 
 
 INICIO = time.time()
@@ -334,6 +380,8 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._enviar(200, arq.read_bytes(), "application/javascript" if nome.endswith(".js") else "text/plain; charset=utf-8")
             else:
                 self._enviar(404, b"", "text/plain")
+        elif self.path.startswith("/api/mercado"):
+            self._enviar(200, json.dumps(_mercado(self.path)).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/tique"):
             self._enviar(200, json.dumps(_tique(self.path)).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/candles"):        # velas da BingX (dado público) para o gráfico da posição

@@ -199,6 +199,7 @@ EXPERIMENTO = True
 EXP_NOME = "H106 RSI3 5 min"
 EXP_LIMITE_USD = 1.0
 EXP_STOP_ATR, EXP_ALVO_X = 1.5, 2.0                           # a saída menos ruim da H105 para esta regra
+EXP_RSI_BAIXO, EXP_RSI_ALTO = 15, 85                          # 01/12 14:45: sem filtro da MMA100 (ordem do dono)
 
 
 def _rsi(c, n):
@@ -218,7 +219,7 @@ def _rsi(c, n):
 
 
 def sinal_rapido(v5):
-    """RSI3 nas velas de 5 min FECHADAS: < 10 compra e > 90 vende, só a favor da MMA100; stop 1,5 ATR(14), alvo 2× o stop.
+    """RSI3 nas velas de 5 min FECHADAS: < 15 compra e > 85 vende (sem filtro de tendência desde 01/12 14:45); stop 1,5 ATR(14), alvo 2× o stop.
     v5 = [[abertura, máxima, mínima, fechamento, volume], ...] (a última vela, ainda aberta, é descartada)."""
     v = v5[:-1]
     if len(v) < 110:
@@ -227,7 +228,9 @@ def sinal_rapido(v5):
     r, m100 = _rsi(c[-60:], 3), sum(c[-100:]) / 100
     tr = [max(v[i][1] - v[i][2], abs(v[i][1] - v[i - 1][3]), abs(v[i][2] - v[i - 1][3])) for i in range(len(v) - 14, len(v))]
     a, px = sum(tr) / 14, c[-1]
-    lado = "compra" if r is not None and r < 10 and px > m100 else "venda" if r is not None and r > 90 and px < m100 else None
+    # 01/12 14:45 (dono: "o ouro subiu e não houve compra"): o filtro da MMA100 barrou a compra com RSI3 em 4,9 abaixo da média.
+    # Ordem do dono: sem filtro de tendência, limites 15/85 (mais sinais). Continua experimento declarado, com a trava de −US$ 1.
+    lado = "compra" if r is not None and r < EXP_RSI_BAIXO else "venda" if r is not None and r > EXP_RSI_ALTO else None
     if not lado or not (a > 0 and px > 0):
         return None
     stop = EXP_STOP_ATR * a / px
