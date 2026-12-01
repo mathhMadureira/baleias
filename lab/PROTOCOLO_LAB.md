@@ -2148,3 +2148,12 @@ A fila rotulava 12 casos/min e nasciam ~700/h: 903 casos vencidos sem rótulo. A
 - **Trava:** desliga sozinho quando as operações do experimento somarem −US$ 1. Marcadas `conf = experimento` no placar ("forex · experimento").
 - **Expectativa escrita antes:** perder (H105). O Juiz relata o resultado com o número de operações; isto NÃO conta como aprovação da regra.
 - **H106, mudança 01/12 14:45 (ordem do dono: "o ouro subiu e não houve compra"):** o filtro da MMA100 barrou a compra com RSI3 em 4,9 e 7,2 (preço abaixo da média). Sem filtro de tendência; limites 15/85. Continua experimento declarado, não aprovado, trava de −US$ 1.
+
+## H107 (01/12/2026, ideia do agente Radar) — PRÉ-REGISTRO: ouro noite × dia
+- **Fonte:** "Overnight versus day returns in gold and gold related assets", J. Econ. Finance (2018), https://link.springer.com/article/10.1007/s12197-017-9403-0 (retorno noturno positivo, diurno negativo).
+- **Dados:** ouro GC=F, velas de 1 h do Yahoo (~2 anos).
+- **Regra A:** compra na abertura da vela das 22:00 UTC, sai na abertura da vela das 07:00 UTC; stop 0,5%. **Regra B:** venda na abertura das 08:00 UTC, sai na abertura das 16:00 UTC; stop 0,5%. Dias úteis; 1 operação por dia por regra.
+- **Custo:** 0,12% por operação.
+- **Critério:** passa a regra com ≥ 100 operações, média líquida > 0, t por dia ≥ 2,4 (2 regras) e as duas metades positivas.
+- **Previsão (do Radar e minha):** não passa com 0,12% (blog: ≈ 0,025% por noite antes do custo).
+- **Resultado H107 (01/12/2026, `lab/h107_ouro_noite.py`, 13.739 velas de 1 h):** A (compra 22→07 UTC): 410 op., bruto −0,001%, líquido −0,121%, t −4,15. B (venda 08→16 UTC): 596 op., bruto +0,019%, líquido −0,101%, t −3,13. **Não passa.** O efeito noite × dia do artigo não aparece nos últimos 2 anos (A ≈ 0 antes do custo); B tem +0,02% antes do custo, seis vezes menor que o custo de 0,12%.
