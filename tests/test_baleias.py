@@ -4047,3 +4047,22 @@ class RegistroAgentesIA(unittest.TestCase):
                 R.registrar("inicio", "hacker", "x", equipe=eq)
             with self.assertRaises(ValueError):
                 R.registrar("abrir", "juiz", "x", equipe=eq)
+
+
+class PortaoFechamento(unittest.TestCase):
+    """01/12 (post do AI Pirate, "no fill, no done"): toda operação fechada é conferida contra o plano."""
+
+    def test_vereditos(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_conf", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        base = {"lado": "compra", "entrada": 3650.40, "stop_pct": 0.003, "alvo_pct": 0.005}
+        c = M.conferir({**base, "saida": 3639.41, "motivo_saida": "stop recusado pela corretora: fechada na hora"})
+        self.assertEqual(c["veredito"], "conforme: stop")                     # o caso real de 01/12
+        self.assertIn("nota", c)
+        self.assertEqual(M.conferir({**base, "saida": 3668.65, "motivo_saida": "alvo"})["veredito"], "conforme: alvo")
+        self.assertEqual(M.conferir({**base, "saida": 3652.0, "motivo_saida": "pedido de laboratorio: Vigia: ..."})["veredito"], "saída da regra")
+        self.assertEqual(M.conferir({**base, "saida": 3600.0, "motivo_saida": "x"})["veredito"], "divergente")
+        self.assertEqual(M.conferir({**base, "saida": None})["veredito"], "sem dado")
+        v = M.conferir({"lado": "venda", "entrada": 100.0, "stop_pct": 0.003, "alvo_pct": 0.006, "saida": 99.4, "motivo_saida": "alvo"})
+        self.assertEqual(v["veredito"], "conforme: alvo")

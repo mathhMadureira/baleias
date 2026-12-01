@@ -408,6 +408,34 @@ def vigiar(chk, abertas, ultimo_vigia, agora):
 
 
 # ---------------------------------------------------------------- ⚖️ Juiz
+CONF_TOL = 0.0008     # 0,08%: escorregão aceito entre o preço do plano e o da execução (ouro anda ~0,02% por tique)
+
+
+def conferir(f):
+    """01/12 (post do AI Pirate, "no fill, no done"): o plano (entrada, stop, alvo) ao lado do que a corretora executou.
+    Veredito: "conforme: stop" | "conforme: alvo" | "saída da regra" (Vigia/prazo/mesa) | "divergente" | "sem dado"."""
+    e, sa, sp, ap = f.get("entrada"), f.get("saida"), f.get("stop_pct"), f.get("alvo_pct")
+    if not all(isinstance(x, (int, float)) and x > 0 for x in (e, sa)):
+        return {"veredito": "sem dado"}
+    ret = (sa / e - 1) * (1 if f.get("lado") == "compra" else -1)
+    out = {"ret_pct": round(100 * ret, 3), "stop_pct": round(100 * sp, 3) if sp else None, "alvo_pct": round(100 * ap, 3) if ap else None}
+    mot = str(f.get("motivo_saida") or "").lower()
+    if sp and abs(ret + sp) <= CONF_TOL:
+        out["veredito"] = "conforme: stop"
+        if "recus" in mot:                              # o caso de 01/12: o rótulo dizia "recusado", mas foi o stop executado
+            out["nota"] = "rótulo antigo dizia 'stop recusado'; pelos preços foi o stop"
+    elif ap and abs(ret - ap) <= CONF_TOL:
+        out["veredito"] = "conforme: alvo"
+    elif any(k in mot for k in ("vigia", "prazo", "pedido de laboratorio", "dono", "mesa")):
+        out["veredito"] = "saída da regra"
+    elif sp and ret < -(sp + CONF_TOL):
+        out["veredito"] = "divergente"
+        out["nota"] = f"perdeu {100 * ret:.2f}%, mais que o stop de {100 * sp:.2f}%"
+    else:
+        out["veredito"] = "divergente"
+    return out
+
+
 def placar(fechadas, desde):
     out = {}
     for f in fechadas:
@@ -548,7 +576,8 @@ def main():
             curva.append([f["saida_t"], round(eq, 4)])
         st["curva"] = [[st["inicio"], float(conta.get("capital_inicial") or 10)]] + curva + [[agora, float(conta.get("patrimonio") or eq)]]
         st["diario"] = [{"t": f.get("saida_t"), "nome": nome_curto(f["moeda"][:-4]), "lado": f["lado"], "resultado": f.get("resultado_usd"),
-                         "motivo": f.get("motivo_saida"), "tese": str(f.get("motivo") or "")[:140], "entrada": f.get("entrada"), "saida": f.get("saida")}
+                         "motivo": f.get("motivo_saida"), "tese": str(f.get("motivo") or "")[:140], "entrada": f.get("entrada"), "saida": f.get("saida"),
+                         "conf": f.get("conf"), "conferencia": conferir(f)}
                         for f in sorted(fechadas, key=lambda f: -float(f.get("saida_t") or 0)) if f.get("por") == "mesa"][:30]   # 01/12: o diário mostra a história; o placar conta desde o "ligar"
         if n_fech is None:
             n_fech = len(fechadas)
