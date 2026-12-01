@@ -76,6 +76,7 @@ tr.reading td:first-child:after{content:" lendo…";color:var(--lav);font-size:1
 #cur{position:fixed;inset:0;pointer-events:none;z-index:50}
 .cu{position:absolute;left:0;top:0;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .cu svg{filter:drop-shadow(0 2px 3px #000c)}.cu .lb{position:absolute;left:16px;top:14px;white-space:nowrap;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;color:#0b0b0e;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.cu.esq .lb{left:auto;right:6px}
 .cu.click:after{content:"";position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;animation:rp .5s ease-out}
 @keyframes rp{from{transform:scale(.3);opacity:1}to{transform:scale(2.2);opacity:0}}
 
@@ -87,13 +88,14 @@ tr.reading td:first-child:after{content:" lendo…";color:var(--lav);font-size:1
 .cv{max-height:330px;overflow:auto;padding:0 14px 12px}.cv .m{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid #141418;font-size:12px}
 .cv .m.new{animation:fh 1.6s}.cv .q{font-weight:700}.cv .q span{color:var(--mu);font-weight:500}
 @media(max-width:1200px){.duo{grid-template-columns:1fr}}
+body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #chart{height:380px}body.foco .sc{max-height:none}body.foco thead{display:none}body.foco #tb tr{display:grid;grid-template-columns:1fr 1fr}body.foco #tb td{border:0;padding:9px 14px;white-space:normal}body.foco #tb td:before{content:attr(data-k);display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}body.foco #tb td:first-child{grid-column:1/-1;font-size:15px}
 @media(max-width:1200px){.ags{grid-template-columns:repeat(3,1fr)}.mid,.low,.hero{grid-template-columns:1fr}.fun{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div id="cur"></div>
 <div class="wrap">
  <nav><div class="logo"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M10 30a22 22 0 0 1 44 0v26l-7-5-7 5-8-5-8 5-7-5-7 5z" fill="#ede9fe"/><rect x="23" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/><rect x="35" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/></svg>Baleias</div>
   <span class="mu" id="modo">mesa de day trade · 6 agentes · 1 executor</span><div class="sp"></div>
-  <div class="pill" id="wk"><i></i><span id="wkt">…</span></div><div class="pill num" id="utc">--:--:-- UTC</div><div class="pill" id="conta">demo BingX</div><div class="pill num" id="patn">$—</div></nav>
+  <div class="pill" id="wk"><i></i><span id="wkt">…</span></div><div class="pill num" id="aov"><i></i><span>…</span></div><div class="pill num" id="utc">--:--:-- UTC</div><div class="pill" id="conta">demo BingX</div><div class="pill num" id="patn">$—</div></nav>
  <div id="alerta"></div>
  <div class="hero"><div><h1><span>Sua mesa, operada por agentes.</span></h1>
   <p>O Radar escolhe, o Analista lê, o Risco aprova ou veta, só o Operador clica, o Vigia cuida das posições e o Juiz registra. Tudo o que aparece aqui foi gravado pela mesa agora — nenhum número é de enfeite.</p></div>
@@ -147,7 +149,7 @@ function desenharAgentes(d){const P=Object.fromEntries((d.papeis||[]).map(p=>[p.
  const cont={radar:fu.escolhidos,analista:fu.lidos,risco:(fu.vetos||0)+(fu.aprovados||0),operador:fu.ordens,vigia:null,juiz:fu.fechadas};
  const rot={radar:'escolhidos',analista:'leituras',risco:'decisões',operador:'ordens',juiz:'fechadas'};
  AG.forEach(g=>{const p=P[g.id]||{},ta=acaoT[g.id]||0,tp=+p.t||0;const st=agora()-ta<4?'a':agora()-tp<90?'w':'';
-  $('a_'+g.id).classList.toggle('act',st==='a');const s=$('as_'+g.id);s.className='st '+st;s.querySelector('span').textContent=st==='a'?'agindo agora':st==='w'?'trabalhando · '+hm(tp):'esperando'+(tp?' · última '+hm(tp):'');
+  $('a_'+g.id).classList.toggle('act',st==='a');const s=$('as_'+g.id);s.className='st '+st;const ha=t=>{const x=Math.max(0,Math.round(agora()-t));return x<60?`há ${x} s`:x<3600?`há ${Math.round(x/60)} min`:hm(t)};s.querySelector('span').textContent=st==='a'?'agindo agora':st==='w'?'trabalhando · '+ha(Math.max(tp,ta)):'esperando'+(tp||ta?' · última '+ha(Math.max(tp,ta)):'');
   $('ao_'+g.id).textContent=p.agora||'—';$('an_'+g.id).textContent=cont[g.id]!=null?`${cont[g.id]} ${rot[g.id]}`:''})}
 function desenharFunil(d){const f=d.funil||{};const E=[['escolhidos','Radar escolheu','ativos'],['lidos','Analista leu','leituras'],['achados','Com entrada','sinal do método'],['vetos','Risco vetou','com motivo'],['aprovados','Risco aprovou','stop e alvo'],['ordens','Operador clicou','ordens à corretora'],['fechadas','Juiz registrou','fechadas']];
  const fus=+d.funil_desde||0;$('fund').textContent=fus?'desde '+new Date(fus*1e3).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
@@ -158,7 +160,7 @@ function desenharScanner(d){const an=d.analises||[],lendo=new Set((d.lendo||[]).
  $('tb').innerHTML=an.map(a=>{const b=a.barreiras||{},bc=(b.compra||[]).length,bv=(b.venda||[]).length,nov=tAnal[a.base]&&tAnal[a.base]!==a.t;
   const vd=a.lado?`<span class="vd ${a.lado==='compra'?'vB':'vS'}">${a.lado.toUpperCase()}</span>`:`<span class="vd vN" title="${esc([...(b.compra||[]),...(b.venda||[])].join(' · '))}">sem entrada</span>`;
   const br=n=>`<span class="bar5">${[0,1,2,3,4].map(i=>`<i class="${i<n?'r':''}"></i>`).join('')}</span>`;
-  return `<tr data-b="${a.base}" class="${a.base===sel?'sel':''} ${nov?'flash':''} ${lendo.has(a.base)?'reading':''}"><td><b>${esc(a.nome)}</b> <span class="mk">${a.seg}</span></td><td class="num">${fx(a.preco)}</td><td class="num ${a.var24h>=0?'up':'dn'}">${(+a.var24h).toFixed(2)}%</td><td>${esc(a.estado||'—')}</td><td class="num">${a.forca!=null?(+a.forca).toFixed(2)+'×':'—'}</td><td class="num">${a.livro!=null?(+a.livro).toFixed(2)+'×':'—'}</td><td>${br(bc)} ${br(bv)}</td><td>${vd}</td></tr>`}).join('');
+  return `<tr data-b="${a.base}" class="${a.base===sel?'sel':''} ${nov?'flash':''} ${lendo.has(a.base)?'reading':''}"><td data-k="ativo"><b>${esc(a.nome)}</b> <span class="mk">${a.seg}</span></td><td data-k="preço" class="num">${fx(pxVivo[a.base]?pxVivo[a.base].px:a.preco)}</td><td data-k="24 h" class="num ${a.var24h>=0?'up':'dn'}">${(+a.var24h).toFixed(2)}%</td><td data-k="estado">${esc(a.estado||'—')}</td><td data-k="força compradora" class="num">${a.forca!=null?(+a.forca).toFixed(2)+'×':'—'}</td><td data-k="livro compra/venda" class="num">${a.livro!=null?(+a.livro).toFixed(2)+'×':'—'}</td><td data-k="barreiras compra · venda">${br(bc)} ${br(bv)}</td><td data-k="veredito · ${hm(a.t)}">${vd}</td></tr>`}).join('');
  an.forEach(a=>tAnal[a.base]=a.t);[...$('tb').children].forEach(e=>e.onclick=()=>{seguir=false;sel=e.dataset.b;velasDe(sel);desenhar()})}
 function desenharLog(d){const fe=d.feed||[],P=Object.fromEntries(AG.map(g=>[g.id,g]));$('lgn').textContent=`${fe.length} registros`;
  $('lg').innerHTML=fe.slice(0,60).map(x=>`<div class="r ${x.t>ultFeed&&ultFeed?'new':''}"><span class="mu num">${hm(x.t)}</span><span>${P[x.papel]?.e||'•'}</span><span class="tg t-${x.tipo||'info'}">${esc((x.tipo||'info').toUpperCase())}</span><span>${esc(x.texto)}</span></div>`).join('')||'<div class="mu" style="padding:10px 0">Nada registrado ainda.</div>';
@@ -176,7 +178,7 @@ function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
  let n=0,g=0;for(const k in (d.placar||{})){n+=d.placar[k].n;g+=d.placar[k].ganhas}$('wl').innerHTML=`<span class="${pat>=cap?'up':'dn'}">${(pat/cap).toFixed(3)}×</span> · ${n} op · <span class="up">${g}W</span> <span class="dn">${n-g}L</span>`;
  const cv=(d.curva||[]).map(x=>({time:Math.round(x[0]),value:x[1]})).filter((x,i,a)=>i===0||x.time>a[i-1].time);if(cv.length){eqs.setData(cv);eqc.timeScale().fitContent()}
  const fo=d.foco||{};if(seguir&&fo.base&&fo.base!==ultBase){ultBase=fo.base;sel=fo.base;velasDe(sel)}if(!sel){sel='NCCOGOLD2USD';velasDe(sel)}
- desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;
+ desenharAgentes(d);desenharFunil(d);desenharScanner(d);desenharLog(d);document.body.classList.toggle('foco',(d.analises||[]).length<=2);if(d.modo)$('modo').textContent=`mesa de day trade · ${d.modo} · 6 agentes · 1 executor`;
  const an=d.analises||[],a=an.find(x=>x.base===sel);$('cn').textContent=a?a.nome:sel;$('cv').innerHTML=a?`<span class="${a.var24h>=0?'up':'dn'}">${(+a.var24h).toFixed(2)}% 24 h</span>`:'';
  $('cs').textContent=seguir?'seguindo o que a mesa lê':'você escolheu · clique no nome para voltar a seguir';$('cn').onclick=()=>{seguir=true;ultBase=null;desenhar()};
  const lado=a&&a.lado;$('bB').classList.toggle('dim',lado!=='compra');$('bS').classList.toggle('dim',lado!=='venda');
@@ -185,13 +187,18 @@ function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
 
 // 01/12 (dono: "o gráfico e os números aparecem estáticos"): preço ao vivo a cada 1 s mexe a última vela de 1 min e os números
 let ultPx=null;
-async function tique(){if(!sel||!velas.length)return;try{const r=await fetch(`/api/tique?par=${sel}USDT`,{cache:'no-store'});if(!r.ok)return;const t=await r.json();if(!t.preco)return;
- const px=+t.preco,u=velas.at(-1),mn=Math.floor(t.t/60)*60;
+let tiqueVoando=false,pxVivo={},tiqueErros=0;
+async function tique(){if(!sel||!velas.length||tiqueVoando)return;tiqueVoando=true;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),2500);
+ try{const r=await fetch(`/api/tique?par=${sel}USDT`,{cache:'no-store',signal:ac.signal});if(!r.ok)throw 0;const t=await r.json();if(!t.preco)throw 0;tiqueErros=0;
+ const px=+t.preco,u=velas.at(-1),mn=Math.floor(t.t/60)*60;pxVivo[sel]={px,idade:t.idade_s,em:agora()};
  if(mn>u.time){const nv={time:mn,open:u.close,high:Math.max(u.close,px),low:Math.min(u.close,px),close:px};velas.push(nv);cs.update(nv)}
  else{u.close=px;u.high=Math.max(u.high,px);u.low=Math.min(u.low,px);cs.update(u)}
  const e=$('cp');e.textContent=fx(px);if(ultPx!=null&&px!==ultPx){e.style.color=px>ultPx?'#4ade80':'#f87171';clearTimeout(e._t);e._t=setTimeout(()=>e.style.color='',600)}
- const L=[...$('tb').children].find(x=>x.dataset.b===sel);if(L){L.children[1].textContent=fx(px)}
- $('patn')&&D&&0;ultPx=px}catch(e){}}
+ const L=[...$('tb').children].find(x=>x.dataset.b===sel);if(L){L.children[1].textContent=fx(px)}ultPx=px}
+ catch(e){tiqueErros++}finally{clearTimeout(to);tiqueVoando=false;vivo()}}
+// indicador de tempo real: idade do preço e do estado da mesa, medida no navegador
+function vivo(){const pv=pxVivo[sel],ip=pv?(agora()-pv.em)+(pv.idade||0):null,ie=D?agora()-D.t:null;const el=$('aov');if(!el)return;
+ const ok=ip!=null&&ip<5&&ie!=null&&ie<10;el.className='pill num '+(ok?'on':'');el.querySelector('span').textContent=ip==null?'sem preço':`preço há ${ip.toFixed(1)} s · mesa há ${ie!=null?ie.toFixed(0):'—'} s`}
 // setas: só ações reais gravadas pela mesa (d.acoes com seq); sem ação nova, a seta fica parada e some depois de 8 s
 let ultSeq=null;const fila=[];
 function alvo(el,fx=.5,fy=.5){if(!el)return[null,null];const r=el.getBoundingClientRect();const y=Math.min(innerHeight-28,Math.max(8,r.top+r.height*fy));return[Math.min(innerWidth-60,r.left+r.width*fx),y]}
@@ -207,7 +214,7 @@ function alvoDaAcao(a){if(a.tipo==='olhar'||a.tipo==='ler'){const g=noGrafico(a.
 function receberAcoes(d){const ac=d.acoes||[];if(ultSeq===null){ultSeq=ac.length?ac[ac.length-1].seq:0;return}
  ac.filter(a=>a.seq>ultSeq).forEach(a=>fila.push(a));if(ac.length)ultSeq=Math.max(ultSeq,ac[ac.length-1].seq)}
 function tocar(a){const g=AG.find(x=>x.id===a.papel);if(!g)return;acaoT[a.papel]=agora();const [x,y]=alvoDaAcao(a);const e=$('c_'+a.papel);
- if(x!=null){e.style.opacity=1;e.style.transform=`translate(${x}px,${y}px)`;if(/clicar|vetar|aprovar|sair|olhar/.test(a.tipo)){e.classList.remove('click');void e.offsetWidth;e.classList.add('click')}
+ if(x!=null){e.style.opacity=1;e.style.transform=`translate(${x}px,${y}px)`;e.classList.toggle('esq',x>innerWidth-380);if(/clicar|vetar|aprovar|sair|olhar/.test(a.tipo)){e.classList.remove('click');void e.offsetWidth;e.classList.add('click')}
   const lb=e.querySelector('.lb');lb.textContent=`${g.e} ${g.n} · ${a.texto.slice(0,60)}`;clearTimeout(e._t);e._t=setTimeout(()=>{lb.textContent=`${g.e} ${g.n}`;e.style.opacity=.0},20000)}
  if(a.tipo==='clicar'){const b=a.lado==='venda'?$('bS'):$('bB');b.classList.add('clk');setTimeout(()=>b.classList.remove('clk'),300)}
  if(a.base&&a.tipo==='ler'){const L=linha(a.base);if(L){L.classList.remove('flash');void L.offsetWidth;L.classList.add('flash')}}
@@ -218,5 +225,8 @@ async function ciclo(){if(window._sseVivo){setTimeout(ciclo,3000);return}const a
  try{const r=await fetch('/api/cirurgia',{cache:'no-store',signal:ac.signal});if(r.ok)aplicar(await r.json())}catch(e){}finally{clearTimeout(to)}setTimeout(ciclo,3000)}
 function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()=>{window._sseVivo=true};es.onmessage=ev=>{try{aplicar(JSON.parse(ev.data))}catch(e){}};es.onerror=()=>{window._sseVivo=false}}catch(e){window._sseVivo=false}}
 setInterval(()=>D&&desenharAgentes(D),1000);
+// 01/12 (dono: "o painel está desatualizado"): a aba aberta recarrega sozinha quando o arquivo do painel muda no servidor
+let versaoMesa=null;async function versao(){try{const r=await fetch('/api/versao',{cache:'no-store'});const v=(await r.json()).mesa;if(versaoMesa&&v&&v!==versaoMesa)location.reload();versaoMesa=versaoMesa||v}catch(e){}}
+setInterval(versao,15000);versao();setInterval(vivo,1000);
 init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),5000);setInterval(tique,1000);
 </script></body></html>

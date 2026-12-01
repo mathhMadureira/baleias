@@ -3928,3 +3928,34 @@ class PainelHTML(unittest.TestCase):
         ids = _re.findall(r'\bid="([^"$]+)"', t)
         rep = [k for k, n in Counter(ids).items() if n > 1]
         self.assertEqual(rep, [], f"ids repetidos: {rep}")
+
+
+class TiquePainel(unittest.TestCase):
+    """01/12 (REA: 10 de 32 pedidos de preço sem resposta): um laço de fundo busca o preço; a rota responde da memória, com a idade."""
+
+    def test_rota_responde_da_memoria(self):
+        import time as _t
+        from baleias import painel
+        chamadas = []
+
+        def falso(par):
+            chamadas.append(par)
+            return {"par": par, "preco": 3650.0, "t": int(_t.time()), "t_busca": _t.time()}
+        painel._TIQUE.update(precos={}, pedidos={}, laco=True)          # sem laço de fundo no teste
+        with unittest.mock.patch.object(painel, "_tique_buscar", falso):
+            a = painel._tique("/api/tique?par=NCCOGOLD2USDUSDT")
+            t0 = _t.time()
+            b = painel._tique("/api/tique?par=NCCOGOLD2USDUSDT")
+            self.assertLess(_t.time() - t0, 0.05)
+        self.assertEqual(len(chamadas), 1)                                # o 2º pedido não foi à corretora
+        self.assertEqual((a["preco"], b["preco"]), (3650.0, 3650.0))
+        self.assertIn("idade_s", b)
+        self.assertNotIn("t_busca", b)
+
+    def test_par_e_saneado(self):
+        from baleias import painel
+        painel._TIQUE.update(precos={}, pedidos={}, laco=True)
+        with unittest.mock.patch.object(painel, "_tique_buscar", lambda par: (_ for _ in ()).throw(OSError("x"))):
+            r = painel._tique("/api/tique?par=../../etc;rm")
+        self.assertEqual(r["par"], "ETCRMUSDT")
+        self.assertEqual(r["erro"], "OSError")

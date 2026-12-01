@@ -144,29 +144,61 @@ def _velas(caminho):
     return out
 
 
-_TIQUE = {}
+_TIQUE = {"precos": {}, "pedidos": {}, "trava": None, "laco": False}
+TIQUE_S = 1.0          # 1 busca por segundo na BingX, não importa quantos navegadores abram o painel
+TIQUE_INATIVO_S = 60   # par que ninguém pede há 60 s sai do laço
+TIQUE_TIMEOUT_S = 3    # a BingX responde em ~0,3–1,5 s daqui; 3 s cobre a lentidão sem travar o laço
+
+
+def _tique_buscar(par):
+    import urllib.request
+    url = f"https://open-api.bingx.com/openApi/swap/v2/quote/price?symbol={par[:-4]}-USDT"
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=TIQUE_TIMEOUT_S) as r:
+        d = json.load(r).get("data") or {}
+    return {"par": par, "preco": float(d["price"]), "t": int(d.get("time") or time.time() * 1000) // 1000, "t_busca": time.time()}
+
+
+def _tique_laco():
+    """01/12 (dono: "o painel não parece em tempo real"; REA mostrou 10 de 32 pedidos de preço sem resposta): UM laço de fundo busca o
+    preço de cada par pedido a cada 1 s; a rota só lê a memória. Antes cada navegador batia na BingX por pedido e eles se acumulavam."""
+    while True:
+        t0 = time.time()
+        with _TIQUE["trava"]:
+            pares = [p for p, t in _TIQUE["pedidos"].items() if t0 - t < TIQUE_INATIVO_S]
+        for par in pares:
+            try:
+                out = _tique_buscar(par)
+                with _TIQUE["trava"]:
+                    _TIQUE["precos"][par] = out
+            except Exception:
+                pass                                      # mantém o último preço; a idade do dado mostra ao painel que está velho
+        time.sleep(max(0.05, TIQUE_S - (time.time() - t0)))
 
 
 def _tique(caminho):
-    """GET /api/tique?par=NCCOGOLD2USDUSDT → {"preco", "t"} ao vivo da BingX (cache de 1 s). 01/12 (dono: "o gráfico e os números
-    aparecem estáticos"): o painel pergunta a cada segundo e mexe a última vela; antes só via velas a cada 15 s."""
+    """GET /api/tique?par=NCCOGOLD2USDUSDT → {"preco", "t", "idade_s"} da memória (responde na hora)."""
     import re
+    import threading
     import urllib.parse
-    import urllib.request
     q = urllib.parse.parse_qs(urllib.parse.urlparse(caminho).query)
-    par = re.sub(r"[^A-Z0-9]", "", (q.get("par") or ["NCCOGOLD2USDUSDT"])[0].upper())
+    par = re.sub(r"[^A-Z0-9]", "", (q.get("par") or ["NCCOGOLD2USDUSDT"])[0].upper())[:40]
     par = par if par.endswith("USDT") else par + "USDT"
-    if par in _TIQUE and time.time() - _TIQUE[par]["t_busca"] < 1:
-        return _TIQUE[par]
-    url = f"https://open-api.bingx.com/openApi/swap/v2/quote/price?symbol={par[:-4]}-USDT"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=5) as r:
-            d = json.load(r).get("data") or {}
-        out = {"par": par, "preco": float(d["price"]), "t": int(d.get("time") or time.time() * 1000) // 1000, "t_busca": time.time()}
-    except Exception as ex:
-        return {"erro": f"{type(ex).__name__}"[:60], **({k: v for k, v in _TIQUE.get(par, {}).items() if k != "t_busca"})}
-    _TIQUE[par] = out
-    return out
+    if _TIQUE["trava"] is None:
+        _TIQUE["trava"] = threading.Lock()
+    with _TIQUE["trava"]:
+        _TIQUE["pedidos"][par] = time.time()
+        if not _TIQUE["laco"]:
+            _TIQUE["laco"] = True
+            threading.Thread(target=_tique_laco, daemon=True, name="tique").start()
+        ult = _TIQUE["precos"].get(par)
+    if ult is None:                                       # primeiro pedido deste par: busca uma vez agora
+        try:
+            ult = _tique_buscar(par)
+            with _TIQUE["trava"]:
+                _TIQUE["precos"][par] = ult
+        except Exception as ex:
+            return {"par": par, "erro": type(ex).__name__}
+    return {**{k: v for k, v in ult.items() if k != "t_busca"}, "idade_s": round(time.time() - ult["t_busca"], 1)}
 
 
 INICIO = time.time()
@@ -293,7 +325,8 @@ class Manipulador(BaseHTTPRequestHandler):
             self._enviar(200, json.dumps(corpo).encode(), "application/json")
         elif self.path.startswith("/api/versao"):
             import hashlib
-            self._enviar(200, json.dumps({"versao": hashlib.sha1(HTML_TERMINAL.read_bytes()).hexdigest()[:12]}).encode(), "application/json")
+            self._enviar(200, json.dumps({"versao": hashlib.sha1(HTML_TERMINAL.read_bytes()).hexdigest()[:12],
+                                          "mesa": hashlib.sha1(HTML_MESA.read_bytes()).hexdigest()[:12]}).encode(), "application/json")
         elif self.path.startswith("/static/"):           # 27/11: painel de terminal — biblioteca de gráficos guardada aqui (sem CDN)
             nome = self.path.split("?")[0].rsplit("/", 1)[-1]
             arq = Path(__file__).with_name("static") / nome
@@ -406,6 +439,14 @@ class Manipulador(BaseHTTPRequestHandler):
         except Exception as ex:
             corpo = {"erro": f"{type(ex).__name__}: {ex}"}
         self._enviar(200 if corpo.get("ok") else 400, json.dumps(corpo, ensure_ascii=False).encode("utf-8"), "application/json")
+
+    def do_HEAD(self):
+        """01/12 (bugfix): HEAD respondia 501; monitores e proxies usam HEAD para saber se o painel está de pé."""
+        conhecidas = ("/", "/index.html", "/sala", "/baleias", "/ao-vivo")
+        self.send_response(200 if self.path.split("?")[0] in conhecidas or self.path.startswith("/api/") else 404)
+        self.send_header("Content-Type", "text/html; charset=utf-8" if not self.path.startswith("/api/") else "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
 
     def log_message(self, *a):
         pass

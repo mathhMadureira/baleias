@@ -518,7 +518,7 @@ def main():
             tick = _get("/v2/quote/ticker") or []
             cands, tam = radar(tick, analisados, agora)
             if SO_FIXOS:                                           # 01/12: só o ouro — o texto antigo ("115 ativos") confundia o painel
-                papel("radar", "modo só ouro: " + (", ".join(c["nome"] for c in cands) + " escolhido" if cands else "esperando 30 s desde a última leitura"))
+                papel("radar", "modo só ouro: " + (", ".join(c["nome"] for c in cands) + " escolhido" if cands else f"esperando {LEITURA_FIXO_S} s desde a última leitura"))
             else:
                 papel("radar", f"{sum(tam.values())} ativos ao vivo ({tam['cripto']} cripto, {tam['memecoins']} memecoins, {tam['forex']} forex); "
                                f"lendo agora: {', '.join(c['nome'] for c in cands) or 'nenhum novo'}")
