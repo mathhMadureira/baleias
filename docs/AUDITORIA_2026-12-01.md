@@ -13,3 +13,5 @@
 | Serviços | systemd | 5 serviços e 4 agendamentos ativos, 0 com falha | — |
 | Testes | `unittest` + coverage | todos passam; cobertura: mesa.py 29% → 72%, painel 70% → 80%, `baleias/mesa.py` 83%, corretora 54% → 61%, motor 31% → ver PLANO | teste `VoltaDoMotor`: ordem da mesa → volta → posição com stop → "executada" |
 | Placar | leitura do código | zerava a cada "ligar" e perdia operação aberta antes do "ligar" | placar pela saída desde início fixo + placar do dia |
+
+**Ordem limitada na conta real (histórico da BingX VST, lido às ~21:55 UTC de 01/12):** desde a mudança (~20:10 UTC) nenhuma entrada real foi feita — a mesa segue com a compra a mercado das 19:33 aberta (1 posição por ativo). A única ordem LIMIT na conta é a de teste das 21:35 (3.432,36, cancelada, 0 executado). A 1ª entrada real por ordem limitada será conferida quando acontecer (campo `entrada_via` no diário).
