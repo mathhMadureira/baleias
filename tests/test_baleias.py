@@ -4460,3 +4460,33 @@ class MotorDex(unittest.TestCase):
         raiz = pathlib.Path(__file__).resolve().parent.parent
         self.assertIn('id="dx"', (raiz / "baleias" / "cirurgia.html").read_text())
         self.assertIn("estado_dex.json", (raiz / "baleias" / "painel.py").read_text())
+
+
+class RedTeam(unittest.TestCase):
+    """02/12/2026: red team ataca a mesa (mesa/ferramentas/red_team.py) e aparece no painel."""
+
+    def setUp(self):
+        import importlib.util
+        raiz = pathlib.Path(__file__).resolve().parent.parent
+        spec = importlib.util.spec_from_file_location("red_team", raiz / "mesa" / "ferramentas" / "red_team.py")
+        self.R = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.R)
+        self.raiz = raiz
+
+    def _op(self, res, v, s=0.5, a=1.0):
+        return {"resultado": res, "conferencia": {"veredito": v, "stop_pct": s, "alvo_pct": a}}
+
+    def test_acaso_e_ruina(self):
+        diario = [self._op(-0.2, "conforme: stop")] * 6 + [self._op(0.4, "conforme: alvo")] * 3 + [self._op(-0.05, "saída da regra")] * 2
+        e = {"diario": diario, "carteira": {"patrimonio": 8.9, "abertas": [{"base": "BTC", "lado": "venda"}, {"base": "ETH", "lado": "compra"}]}}
+        r = self.R.atacar(e, livro=pathlib.Path("/nao/existe"))
+        h = r["ataques"][0]
+        self.assertEqual((h["alvos_batidos"], h["alvos_do_acaso"]), (3, 3.0))
+        self.assertIn("NÃO", h["veredito"])
+        self.assertEqual(r["ataques"][1]["operacoes_ate_o_piso"], round(1.99 / (0.1 / 11)))
+        self.assertTrue(r["ataques"][2]["pares"])
+        self.assertIn("0 ganhas", r["ataques"][3]["veredito"])
+
+    def test_painel(self):
+        self.assertIn('id="rt"', (self.raiz / "baleias" / "cirurgia.html").read_text())
+        self.assertIn("/api/redteam", (self.raiz / "baleias" / "painel.py").read_text())

@@ -135,6 +135,7 @@ body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #
   <div class="card"><div class="ct"><b>Toda decisão, registrada com o motivo</b><span class="mu" id="lgn"></span></div><div class="lg" id="lg"></div></div>
   <div style="display:grid;gap:14px;align-content:start">
    <div class="card"><div class="ct"><b>Avaliação em sombra (H97)</b><span class="mu" id="sbn"></span></div><div class="sb" id="sb"></div></div>
+   <div class="card"><div class="ct"><b>🛡️ Red team: ataques à mesa</b><span class="mu" id="rtn"></span></div><div class="lg" id="rt" style="max-height:260px"></div></div>
    <div class="card"><div class="ct"><b>🦅 Memecoins da Solana pela DexScreener (papel)</b><span class="mu" id="dxn"></span></div><div class="lg" id="dx" style="max-height:220px"></div></div>
    <div class="card"><div class="ct"><b>🐸 Memecoins novas do pump.fun (papel)</b><span class="mu" id="pmn"></span></div><div class="lg" id="pm" style="max-height:220px"></div></div>
    <div class="card"><div class="ct"><b>Estratégias de day trade — o que já medimos</b><span class="mu" id="esn"></span></div><div class="lg" id="es" style="max-height:260px"></div></div>
@@ -265,6 +266,10 @@ async function pump(rota='/api/pump',ca='pm',cn='pmn',regra='alvo +15% / stop �
  const ab=(d.abertas||[]).map(x=>`<div class="r" style="grid-template-columns:70px 1fr 70px"><span class="tg t-aprova">ABERTA</span><span><b>${esc(x.nome)}</b> <span class="mu">${esc(x.motivo||'')}</span></span><span class="num ${(x.resultado||0)>=0?'up':'dn'}" style="text-align:right">${usd(x.resultado)}</span></div>`);
  const fe=(d.fechadas||[]).map(x=>`<div class="r" style="grid-template-columns:70px 1fr 70px"><span class="mu num">${hm(x.saida_t)}</span><span><b>${esc(x.symbol||x.nome||'?')}</b> <span class="mu">${esc(x.motivo||'')}</span></span><span class="num ${(x.resultado_usd||0)>=0?'up':'dn'}" style="text-align:right">${usd(x.resultado_usd)}</span></div>`);
  $(ca).innerHTML=ab.concat(fe).join('')||'<div class="mu" style="padding:6px 0">procurando moedas que passem nos filtros…</div>'}catch(e){}}
+async function redteam(){try{const d=await (await fetch('/api/redteam',{cache:'no-store'})).json();if(d.erro){$('rt').innerHTML=`<div class="mu">${esc(d.erro)}</div>`;return}
+ $('rtn').textContent=`${d.fechadas} fechadas · ${usd(d.resultado_usd)}`;const cor={alta:'t-veto',media:'t-saida',ok:'t-achado',info:'t-info'};
+ $('rt').innerHTML=d.ataques.map(a=>`<div class="r" style="grid-template-columns:62px 1fr"><span class="tg ${cor[a.gravidade]||'t-info'}">${esc(a.gravidade)}</span><span><b>${esc(a.ataque)}</b><div class="mu" style="font-size:11px">${esc(a.veredito)}</div></span></div>`).join('')+`<div class="mu" style="padding:6px 0;font-size:11px">${esc(d.conclusao)}</div>`}catch(e){}}
+setInterval(redteam,60000);
 const dex=()=>pump('/api/pump?dex','dx','dxn','alvo +15% / stop −7% / móvel');
 setInterval(()=>{pump();dex()},10000);
 setInterval(notasIA,5000);setInterval(mudancas,30000);setInterval(estrategias,60000);
@@ -296,6 +301,6 @@ function sse(){try{const es=new EventSource('/api/cirurgia/stream');es.onopen=()
 setInterval(()=>D&&desenharAgentes(D),1000);
 // 01/12 (dono: "o painel está desatualizado"): a aba aberta recarrega sozinha quando o arquivo do painel muda no servidor
 let versaoMesa=null;async function versao(){try{const r=await fetch('/api/versao',{cache:'no-store'});const v=(await r.json()).mesa;if(versaoMesa&&v&&v!==versaoMesa)location.reload();versaoMesa=versaoMesa||v}catch(e){}}
-setInterval(versao,15000);versao();notasIA();mudancas();estrategias();pump();dex();setInterval(vivo,1000);
+setInterval(versao,15000);versao();notasIA();mudancas();estrategias();pump();dex();redteam();setInterval(vivo,1000);
 init();sse();ciclo();tocador();setInterval(()=>sel&&velasDe(sel),5000);setInterval(tique,1000);
 </script></body></html>
