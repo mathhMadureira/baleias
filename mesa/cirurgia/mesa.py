@@ -44,7 +44,12 @@ LEITURA_FIXO_S = 10                          # 01/12: o ouro é relido a cada 10
 FIXOS = ["NCCOGOLD2USD"]                                   # 30/11: o dono acompanha o ouro; entra em toda volta
 SEM_REGRAS = True     # 01/12 (dono: "apague todas as regras"): sem barreiras da checagem, sem local/estado/3 barras do Velez, sem proteções
                       # pós-perda e sem travas dos experimentos. FICA: stop em toda ordem, 1 posição por ativo, só conta demo. Voltar: False.
-SO_FIXOS = True                                              # 01/12 (dono: "operar somente xauusd, comecem agora"): o Radar só escolhe o ouro
+# 02/12 (sabatina com o dono): objetivo = mesa operando muito; ouro + grandes + memecoins; sem regras com filtro de degrau
+# de preço; desliga sozinha se o saldo cair US$ 2 (piso US$ 6,91); até 3 posições (MAX_POS).
+UNIVERSO = {"NCCOGOLD2USD", "BTC", "ETH", "SOL", "NCFXEUR2USD", "NCFXGBP2USD", "NCFXUSD2JPY"}   # + memecoins de maior volume
+DEGRAU_MAX = 0.0002                  # 0,02%: o degrau de preço (tick/preço) máximo; IMX a 0,0904 tinha 0,11% e o stop escorregava
+PISO_SALDO = 6.91                    # saldo 8,91 em 02/12 − US$ 2 (limite do dono)
+SO_FIXOS = False                                              # 01/12 (dono: "operar somente xauusd, comecem agora"): o Radar só escolhe o ouro
 PARALELO = 4
 FAIXA_LIGADA = False                                         # H95 desligada (dono 30/11, depois de 5 perdas seguidas)
 MAX_POS, RISCO, STOP_MAX = 3, 0.02, 0.04
@@ -123,6 +128,20 @@ def nome_curto(base):
 
 
 # ---------------------------------------------------------------- 🔭 Radar
+_TICKS = {"t": 0.0, "d": {}}
+
+
+def degraus():
+    """{base: tamanho do degrau de preço} da tabela de contratos da BingX (cache de 1 h)."""
+    if time.time() - _TICKS["t"] > 3600:
+        try:
+            _TICKS["d"] = {x["symbol"][:-5]: 10 ** -int(x["pricePrecision"]) for x in (_get("/v2/quote/contracts") or []) if x.get("symbol", "").endswith("-USDT")}
+            _TICKS["t"] = time.time()
+        except (KeyError, ValueError, TypeError) + REDE:
+            pass
+    return _TICKS["d"]
+
+
 def radar(tickers, analisados, agora):
     """Escolhe, por mercado, quem está se mexendo agora (variação × liquidez) e ainda não foi lido nos últimos REANALISE_S."""
     por = {"cripto": [], "memecoins": [], "forex": []}
@@ -136,6 +155,12 @@ def radar(tickers, analisados, agora):
             continue
         vol, ch = float(t.get("quoteVolume") or 0), float(t.get("priceChangePercent") or 0)
         if seg != "forex" and vol < LIQ_MIN:
+            continue
+        if not SO_FIXOS and base not in UNIVERSO and seg != "memecoins":       # 02/12: universo do dono
+            continue
+        px_ = float(t.get("lastPrice") or 0)
+        dg = degraus().get(base)
+        if not SO_FIXOS and base not in FIXOS and (not dg or not px_ or dg / px_ > DEGRAU_MAX):   # 02/12: filtro de degrau
             continue
         nota = abs(ch) * (math.log10(max(vol, 10)) if seg != "forex" else 6)
         por[seg].append({"base": base, "seg": seg, "nome": nome_curto(base), "preco": float(t.get("lastPrice") or 0), "var24h": ch,
@@ -561,7 +586,7 @@ def main():
     def _salvar(ligada):
         an = [a for a in st["analises"].values() if not SO_FIXOS or a.get("base") in FIXOS]   # 01/12: só ouro → o scanner não mostra ativos velhos
         out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(an, key=lambda x: (x.get("base") not in FIXOS, -x["t"]))[:30],
-               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)", "modo": ("só " + ", ".join(nome_curto(b) for b in FIXOS)) if SO_FIXOS else "todos os mercados", "sem_regras": SEM_REGRAS}
+               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)", "modo": ("só " + ", ".join(nome_curto(b) for b in FIXOS)) if SO_FIXOS else f"ouro + BTC/ETH/SOL + forex + memecoins · até {MAX_POS} posições · piso US$ {PISO_SALDO:.2f}", "sem_regras": SEM_REGRAS}
         tmp = (ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO).with_suffix(".tmp")
         tmp.write_text(json.dumps(out, ensure_ascii=False))
         tmp.replace(ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO)
@@ -589,6 +614,13 @@ def main():
                           "abertas": [{"par": k, "base": k[:-4], "nome": nome_curto(k[:-4]), "lado": v.get("lado"), "entrada": v.get("entrada"),
                                        "stop": (v.get("stop") or {}).get("preco"), "alvo": (v.get("alvo") or {}).get("preco"),
                                        "resultado": v.get("resultado_aberto"), "preco": v.get("preco_corretora")} for k, v in abertas.items()]}
+        pat_ = conta.get("patrimonio")
+        if cmd.get("ligada") and isinstance(pat_, (int, float)) and 0 < pat_ < PISO_SALDO and not SECO:   # 02/12: limite do dono
+            CMD.write_text(json.dumps({"ligada": False, "t": agora, "motivo": f"piso de saldo: US$ {pat_:.2f} < US$ {PISO_SALDO:.2f}"}, ensure_ascii=False))
+            evento("juiz", f"MESA DESLIGADA SOZINHA: saldo US$ {pat_:.2f} abaixo do piso US$ {PISO_SALDO:.2f} (limite de perda do dono)", "saida")
+            livro.registrar("recusa", f"mesa desligada pelo piso de saldo ({pat_:.2f} < {PISO_SALDO:.2f})")
+            cmd = {"ligada": False}
+            vivo["ligada"] = False
         st["placar"] = placar(fechadas, st["funil_desde"])              # 01/12: desde um início FIXO (não zera ao religar)
         st["placar_hoje"] = placar(fechadas, agora - agora % 86400)     # e o do dia (UTC)
         st["placar_desde"] = st["funil_desde"]

@@ -3477,6 +3477,7 @@ class MesaCirurgica(unittest.TestCase):
               {"symbol": "NCFXEUR2USD-USDT", "quoteVolume": "0", "priceChangePercent": "0.3", "lastPrice": "1.1"},
               {"symbol": "DOGE-USDT", "quoteVolume": "6e7", "priceChangePercent": "-3", "lastPrice": "0.2"}]
         M.SO_FIXOS = False
+        M.degraus = lambda: {"BTC": 0.0001, "NCFXEUR2USD": 0.00001, "DOGE": 0.00001, "XYZ": 0.0001}
         c, tam = M.radar(tk, {"DOGE": 1e12}, 1e12 + 10)
         self.assertEqual(tam, {"cripto": 1, "memecoins": 1, "forex": 1})
         self.assertEqual([x["base"] for x in c], ["BTC", "NCFXEUR2USD"])      # DOGE lido há 10 s: não relê; XYZ sem liquidez
@@ -3484,7 +3485,7 @@ class MesaCirurgica(unittest.TestCase):
     def test_so_ouro(self):
         """01/12 (dono: "operar somente xauusd"): com SO_FIXOS o Radar só escolhe o ouro, a cada LEITURA_FIXO_S."""
         M = self._m()
-        self.assertTrue(M.SO_FIXOS)
+        M.SO_FIXOS = True                                                     # o modo só ouro continua disponível
         tk = [{"symbol": "BTC-USDT", "quoteVolume": "9e8", "priceChangePercent": "5", "lastPrice": "1"},
               {"symbol": "NCCOGOLD2USD-USDT", "quoteVolume": "0", "priceChangePercent": "-0.5", "lastPrice": "3600"},
               {"symbol": "NCFXEUR2USD-USDT", "quoteVolume": "0", "priceChangePercent": "0.9", "lastPrice": "1.1"}]
@@ -4371,3 +4372,24 @@ class VoltaDoMotor(CorretoraDemoH71):
         self.assertTrue(any(g[1] == "stop" for g in f.gat.values()))             # stop na corretora
         self.assertEqual(_j.loads(Mo.ORDENS_EST.read_text())["o1"]["estado"], "executada")
         self.assertTrue((d / "briefing.json").exists())
+
+
+class UniversoDoDono(unittest.TestCase):
+    """02/12 (sabatina): ouro + BTC/ETH/SOL + forex principal + memecoins; degrau de preço ≤ 0,02% (o caso IMX fica fora)."""
+
+    def test_universo_e_degrau(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_uni", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        self.assertFalse(M.SO_FIXOS)
+        M.degraus = lambda: {"BTC": 0.1, "IMX": 0.0001, "DOGE": 0.00001, "ADA": 0.0001, "NCCOGOLD2USD": 0.01}
+        tk = [{"symbol": s, "quoteVolume": "9e8", "priceChangePercent": "3", "lastPrice": px} for s, px in
+              (("BTC-USDT", "90000"), ("IMX-USDT", "0.0904"), ("DOGE-USDT", "0.15"), ("ADA-USDT", "0.7"), ("NCCOGOLD2USD-USDT", "3600"))]
+        c, _ = M.radar(tk, {}, 1e12)
+        bases = {x["base"] for x in c}
+        self.assertIn("BTC", bases)
+        self.assertIn("DOGE", bases)                                          # memecoin de volume
+        self.assertIn("NCCOGOLD2USD", bases)
+        self.assertNotIn("IMX", bases)                                        # degrau 0,11% > 0,02%
+        self.assertNotIn("ADA", bases)                                        # fora do universo
+        self.assertAlmostEqual(M.PISO_SALDO, 6.91)
