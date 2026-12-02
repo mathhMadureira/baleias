@@ -15,3 +15,4 @@
 | Placar | leitura do código | zerava a cada "ligar" e perdia operação aberta antes do "ligar" | placar pela saída desde início fixo + placar do dia |
 
 **Ordem limitada na conta real (histórico da BingX VST, lido às ~21:55 UTC de 01/12):** desde a mudança (~20:10 UTC) nenhuma entrada real foi feita — a mesa segue com a compra a mercado das 19:33 aberta (1 posição por ativo). A única ordem LIMIT na conta é a de teste das 21:35 (3.432,36, cancelada, 0 executado). A 1ª entrada real por ordem limitada será conferida quando acontecer (campo `entrada_via` no diário).
+- **02/12 21:30 UTC — 1ª entrada real por ordem limitada:** venda de MEME, 184.067 contratos a 0,000534 (US$ 9,83); taxa de entrada US$ 0,001966 = **0,020%** do valor (a compra de ouro a mercado pagou 0,050%). Confirmado na conta.
