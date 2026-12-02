@@ -331,6 +331,20 @@ def faixa(d):
 
 
 # ---------------------------------------------------------------- 🛡️ Risco
+CORRELATOS = ({"BTC", "ETH", "SOL"}, MEMES, {"NCFXEUR2USD", "NCFXGBP2USD"})   # andam juntos (red team 02/12)
+
+
+def lado_contrario_correlato(moeda, lado, abertas):
+    """Base de uma posição aberta, do mesmo grupo que anda junto, no lado oposto; ou None."""
+    for g in CORRELATOS:
+        if moeda in g:
+            for par, p in (abertas or {}).items():
+                base = par[:-4] if par.endswith("USDT") else par
+                if base != moeda and base in g and (p or {}).get("lado") not in (None, lado):
+                    return base
+    return None
+
+
 def risco(d, abertas, protecoes):
     """Aprova com stop/alvo da estrutura ou veta com o motivo em números."""
     px, a, lado = d["preco"], d["atr15"], d["lado"]
@@ -342,7 +356,10 @@ def risco(d, abertas, protecoes):
         return None, "já há posição neste ativo"
     if len(abertas) >= MAX_POS:
         return None, f"{len(abertas)} posições abertas (máximo {MAX_POS})"
-    fin = lambda x: isinstance(x, (int, float)) and math.isfinite(x)
+    contra = lado_contrario_correlato(d["moeda"], lado, abertas)
+    if contra:                                                     # 02/12 (red team): BTC vendido + ETH comprado = taxa dobrada, risco ~zero
+        return None, f"lado oposto a {contra}, que anda junto (a posição anularia a outra)"
+    fin =lambda x: isinstance(x, (int, float)) and math.isfinite(x)
     if not (fin(a) and fin(px) and a > 0 and px > 0):           # 30/11 (ataque aleatório, livro ML High-Risk cap. 3): dado quebrado = veto
         return None, "sem ATR ou preço válido"
     parado = ((d.get("fluxo") or {}).get("ultimo_negocio_s"))     # incidente previsível: mercado fechado/sem negócio (forex no fim de semana)

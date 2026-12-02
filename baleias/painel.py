@@ -240,24 +240,6 @@ def _tique(caminho):
 _MUD = {"t": 0.0, "dados": []}
 
 
-_RT = {"t": 0.0, "dados": {"erro": "red team ainda não rodou"}}
-
-
-def _red_team():
-    """Ataques do red team sobre mesa_estado.json, em cache por 60 s."""
-    if time.time() - _RT["t"] > 60:
-        try:
-            import importlib.util
-            spec = importlib.util.spec_from_file_location("red_team", Path(__file__).resolve().parent.parent / "mesa" / "ferramentas" / "red_team.py")
-            rt = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(rt)
-            _RT["dados"] = rt.atacar(json.loads(ESTADO_MESA.read_text()))
-        except Exception as ex:                       # noqa: BLE001 — o painel não cai por causa do red team
-            _RT["dados"] = {"erro": f"red team falhou: {type(ex).__name__}"}
-        _RT["t"] = time.time()
-    return _RT["dados"]
-
-
 def _mudancas():
     """Últimas 8 mudanças do repositório (hash, hora, título), em cache por 30 s; só leitura local do git."""
     if time.time() - _MUD["t"] > 30:
@@ -415,8 +397,6 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._enviar(200, arq.read_bytes(), "application/javascript" if nome.endswith(".js") else "text/plain; charset=utf-8")
             else:
                 self._enviar(404, b"", "text/plain")
-        elif self.path.startswith("/api/redteam"):       # 02/12: red team ataca a mesa com os dados reais (mesa/ferramentas/red_team.py)
-            self._enviar(200, json.dumps(_red_team(), ensure_ascii=False, default=str).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/pump"):          # 02/12: memecoins novas da Solana no PAPEL (motor_pump.py)
             try:
                 arq = "estado_dex.json" if "dex" in self.path else "estado.json"      # 02/12: ?dex = motor da DexScreener (motor_dex.py)

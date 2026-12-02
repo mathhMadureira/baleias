@@ -4487,6 +4487,17 @@ class RedTeam(unittest.TestCase):
         self.assertTrue(r["ataques"][2]["pares"])
         self.assertIn("0 ganhas", r["ataques"][3]["veredito"])
 
-    def test_painel(self):
-        self.assertIn('id="rt"', (self.raiz / "baleias" / "cirurgia.html").read_text())
-        self.assertIn("/api/redteam", (self.raiz / "baleias" / "painel.py").read_text())
+    def test_fora_do_painel(self):                     # 02/12, dono: "não coloque no painel"
+        self.assertNotIn('id="rt"', (self.raiz / "baleias" / "cirurgia.html").read_text())
+        self.assertNotIn("/api/redteam", (self.raiz / "baleias" / "painel.py").read_text())
+
+    def test_mesa_nao_abre_lado_oposto_correlato(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_rt", self.raiz / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        d = {"moeda": "ETH", "preco": 1650.0, "atr15": 5.0, "lado": "compra", "sup": 1640.0, "res": 1700.0}
+        _, veto = M.risco(d, {"BTCUSDT": {"lado": "venda"}}, {"pode_operar": True})
+        self.assertIn("lado oposto a BTC", veto or "")
+        self.assertIsNone(M.lado_contrario_correlato("ETH", "compra", {"BTCUSDT": {"lado": "compra"}}))
+        self.assertIsNone(M.lado_contrario_correlato("NCCOGOLD2USD", "compra", {"BTCUSDT": {"lado": "venda"}}))
+        self.assertEqual(M.lado_contrario_correlato("WIF", "venda", {"BONK": {"lado": "compra"}}), "BONK")
