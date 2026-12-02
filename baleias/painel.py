@@ -399,15 +399,16 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._enviar(404, b"", "text/plain")
         elif self.path.startswith("/api/pump"):          # 02/12: memecoins novas da Solana no PAPEL (motor_pump.py)
             try:
-                e = json.loads(Path("/home/servidor-de-producao/OpenBot/Shared/baleias/pump/estado.json").read_text())
-                corpo = {k: e.get(k) for k in ("capital", "caixa", "patrimonio", "atualizado", "sol")}
-                corpo["abertas"] = [{"mint": m, "nome": (p.get("symbol") or p.get("nome") or m[:6]), **{k: p.get(k) for k in ("entrada", "preco", "resultado", "t")}}
+                arq = "estado_dex.json" if "dex" in self.path else "estado.json"      # 02/12: ?dex = motor da DexScreener (motor_dex.py)
+                e = json.loads((Path("/home/servidor-de-producao/OpenBot/Shared/baleias/pump") / arq).read_text())
+                corpo = {k: e.get(k) for k in ("capital", "caixa", "patrimonio", "atualizado", "sol", "lidas")}
+                corpo["abertas"] = [{"mint": m, "nome": (p.get("symbol") or p.get("nome") or p.get("simbolo") or m[:6]), **{k: p.get(k) for k in ("entrada", "preco", "resultado", "t", "motivo", "url")}}
                                     for m, p in (e.get("abertas") or {}).items()]
-                corpo["fechadas"] = [{k: f.get(k) for k in ("symbol", "nome", "resultado_usd", "motivo", "saida_t", "ret")} for f in (e.get("fechadas") or [])[-10:]][::-1]
+                corpo["fechadas"] = [{k: f.get(k) for k in ("symbol", "nome", "resultado_usd", "motivo", "saida_t", "ret", "url")} for f in (e.get("fechadas") or [])[-10:]][::-1]
                 corpo["conhecidas"] = len(e.get("conhecidas") or {})
                 corpo["eventos"] = (e.get("eventos") or [])[-6:][::-1]
             except (OSError, ValueError):
-                corpo = {"erro": "motor do pump.fun sem estado"}
+                corpo = {"erro": "motor de memecoins sem estado"}
             self._enviar(200, json.dumps(corpo, ensure_ascii=False, default=str).encode("utf-8"), "application/json")
         elif self.path.startswith("/api/estrategias"):   # 01/12: catálogo de estratégias de day trade e o que já foi medido
             try:

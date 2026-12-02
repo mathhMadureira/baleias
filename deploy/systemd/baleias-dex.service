@@ -1,0 +1,13 @@
+[Unit]
+Description=Baleias: memecoins da Solana pela DexScreener NO PAPEL (preços reais, dinheiro simulado)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/servidor-de-producao/OpenBot/Shared/baleias/pump
+ExecStart=/usr/bin/python3 -u motor_dex.py
+Restart=always
+RestartSec=15
+Nice=5
+
+[Install]
+WantedBy=default.target

@@ -4408,3 +4408,55 @@ class SemCentavinho(unittest.TestCase):
             plano, veto = M.risco(d, {}, {"pode_operar": True})
             self.assertIsNone(veto, moeda)
             self.assertGreaterEqual(plano["alvo"], minimo, moeda)
+
+
+class MotorDex(unittest.TestCase):
+    """02/12/2026: memecoins da Solana no papel pela DexScreener (mesa/pump/motor_dex.py)."""
+
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("motor_dex", pathlib.Path(__file__).resolve().parent.parent / "mesa" / "pump" / "motor_dex.py")
+        self.D = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.D)
+        self.e = {"capital": 10.0, "caixa": 10.0, "abertas": {}, "fechadas": [], "conhecidas": {}, "eventos": []}
+
+    def _d(self, **k):
+        d = {"preco": 1.0, "liq": 50_000, "fdv": 500_000, "compras5": 100, "vendas5": 50, "m5": 8.0, "h1": 40.0,
+             "criado": 1_000_000 - 3600, "simbolo": "X", "url": None}
+        d.update(k)
+        return d
+
+    def test_entra_so_quando_passa_nos_filtros(self):
+        lidos = {"a": self._d(), "b": self._d(liq=5_000), "c": self._d(compras5=10, vendas5=20), "d": self._d(m5=60.0),
+                 "e": self._d(h1=500.0), "f": self._d(criado=1_000_000 - 60)}
+        self.D.passo(self.e, lidos, 1_000_000)
+        self.assertEqual(list(self.e["abertas"]), ["a"])
+        self.assertAlmostEqual(self.e["caixa"], 8.0)
+
+    def test_stop_alvo_e_movel(self):
+        D = self.D
+        for preco, motivo in ((0.90, "stop"), (1.20, "alvo")):
+            e = {"capital": 10.0, "caixa": 8.0, "abertas": {"a": {"simbolo": "X", "entrada": 1.0, "usd": 2.0, "t": 0, "liq": 50_000, "pico": 0.0}},
+                 "fechadas": [], "conhecidas": {}, "eventos": []}
+            D.passo(e, {"a": self._d(preco=preco, m5=0.0)}, 100)
+            self.assertFalse(e["abertas"])
+            self.assertIn(motivo, e["fechadas"][-1]["motivo"])
+        e = {"capital": 10.0, "caixa": 8.0, "abertas": {"a": {"simbolo": "X", "entrada": 1.0, "usd": 2.0, "t": 0, "liq": 50_000, "pico": 0.12}},
+             "fechadas": [], "conhecidas": {}, "eventos": []}
+        D.passo(e, {"a": self._d(preco=1.05, m5=0.0)}, 100)
+        self.assertIn("móvel", e["fechadas"][-1]["motivo"])
+        self.assertGreater(e["fechadas"][-1]["resultado_usd"], 0)
+
+    def test_custo_e_sem_reentrada_imediata(self):
+        self.D.passo(self.e, {"a": self._d()}, 1_000_000)
+        self.assertAlmostEqual(self.e["abertas"]["a"]["entrada"], 1.02)
+        self.e["abertas"]["a"]["t"] = 0
+        self.D.passo(self.e, {"a": self._d(m5=0.0)}, 1_000_000)          # prazo: sai
+        self.assertFalse(self.e["abertas"])
+        self.D.passo(self.e, {"a": self._d()}, 1_000_010)                # esfria 30 min
+        self.assertFalse(self.e["abertas"])
+
+    def test_painel_tem_card_e_rota(self):
+        raiz = pathlib.Path(__file__).resolve().parent.parent
+        self.assertIn('id="dx"', (raiz / "baleias" / "cirurgia.html").read_text())
+        self.assertIn("estado_dex.json", (raiz / "baleias" / "painel.py").read_text())

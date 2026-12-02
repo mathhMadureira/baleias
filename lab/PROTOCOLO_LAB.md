@@ -2175,3 +2175,10 @@ Famílias com estudo sério ainda não testadas aqui (catálogo completo em docs
 - **Critério (escrito antes):** passa a regra com ≥ 40 operações, média líquida > 0 no modelo B, t por dia ≥ 2,6 (≈ 7 regras × 2 modelos) e as duas metades positivas. Só a que passar vira a regra congelada da mesa (demo), com ordem limitada.
 - **Previsão:** no máximo uma passa, e no prazo de 1 h ou 4 h.
 - **Resultado H110 (01/12/2026, `lab/h110_custo_real.py`):** nenhuma das 7 passa (t por dia máx. 0,32). Média líquida modelo A → B (ordem limitada): ORB NY +0,006% → +0,014%; Velez 15 min −0,137% → −0,111%; EMA 13×55 15 min −0,120% → −0,085%; RSI3 5 min −0,120% → −0,081% (t −4,67); EMA 20×50 1 h −0,046% → −0,015%; EMA 20×50 4 h −0,158% → −0,104%; Donchian 20 4 h +0,124% → +0,066% (t 0,25). **Leituras:** (1) a ordem limitada melhora TODAS em 0,03–0,05% por operação — vale para qualquer regra; (2) nenhuma regra tem vantagem distinguível do acaso no ouro nesses prazos.
+
+## H111 (02/12/2026, pedido do dono: "memes recém-lançadas, sem centavinho") — PRÉ-REGISTRO: memecoins da Solana no papel pela DexScreener
+- **Motor**: `mesa/pump/motor_dex.py` (serviço baleias-dex). Preços reais da DexScreener, dinheiro simulado, nenhuma carteira.
+- **Entrada**: liquidez ≥ US$ 20 mil; par com 10 min a 24 h; compras > vendas em 5 min; +3% a +25% em 5 min; ≤ +200% em 1 h; valor de mercado ≤ US$ 5 mi.
+- **Saída**: stop −7%, alvo +15%, stop móvel (pico ≥ +8% → sai ao devolver 40% do pico), prazo 30 min, liquidez −30%.
+- **Custo simulado**: 2% por lado. Posição US$ 2, até 3 abertas, capital de papel US$ 10.
+- **Critério (escrito antes)**: depois de ≥ 40 operações fechadas, média por operação > 0 depois do custo, as duas metades positivas e patrimônio acima de US$ 10. Só então se discute levar a regra ao dinheiro real (US$ 5 por ordem, com cartão de aprovação do dono, ordem por ordem).
