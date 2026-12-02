@@ -2182,3 +2182,18 @@ Famílias com estudo sério ainda não testadas aqui (catálogo completo em docs
 - **Saída**: stop −7%, alvo +15%, stop móvel (pico ≥ +8% → sai ao devolver 40% do pico), prazo 30 min, liquidez −30%.
 - **Custo simulado**: 2% por lado. Posição US$ 2, até 3 abertas, capital de papel US$ 10.
 - **Critério (escrito antes)**: depois de ≥ 40 operações fechadas, média por operação > 0 depois do custo, as duas metades positivas e patrimônio acima de US$ 10. Só então se discute levar a regra ao dinheiro real (US$ 5 por ordem, com cartão de aprovação do dono, ordem por ordem).
+
+## H112 (02/12/2026, próximo passo do red team) — PRÉ-REGISTRO: taxa de financiamento (vantagem fora do gráfico)
+- **Conjectura**: quando a taxa de financiamento da última liquidação é extrema, ficar do lado que RECEBE a taxa até a próxima liquidação ganha mais que o acaso, já com custo.
+- **Dados**: BingX, histórico público de taxas (`/v2/quote/fundingRate`, até 1000 liquidações por par, com o preço de marcação), os 30 contratos de maior volume em USDT.
+- **Regra** (sem olhar o futuro): na liquidação i, com taxa f_i conhecida: se |f_i| ≥ L, entra do lado que recebe (vende se f_i > 0, compra se f_i < 0) e sai na liquidação i+1. Resultado = −sinal(f_i)·retorno do preço de marcação + sinal(f_i)·f_{i+1} − custo 0,12%.
+- **Limiares testados (todos relatados)**: L = 0,03%, 0,05%, 0,10%.
+- **Linha de base do acaso**: as mesmas entradas, com lado sorteado (média de 200 sorteios).
+- **Critério (fixo)**: n ≥ 40, média > 0 depois do custo, t por dia ≥ 2,6, as duas metades positivas e média acima do acaso. Se nenhum limiar passar: "não provado", e nada entra na mesa.
+- **Resultado H112 (02/12/2026)**: NÃO PASSOU em nenhum limiar. 0,03%: n 1102, −0,156%/op., z −0,36. 0,05%: n 474, −0,162%, z −0,26. 0,10%: n 141, **−1,73%/op., z −2,11 contra o acaso** (ficar do lado que recebe é PIOR que sortear). Dados: dados/lab/h112_funding.json.
+
+## H113 (02/12/2026) — PRÉ-REGISTRO: seguir a multidão quando a taxa é extrema (ideia nascida da H112, por isso testada em moedas NÃO usadas)
+- **Conjectura**: com |f_i| ≥ 0,10%, ficar do lado que PAGA a taxa (compra se f_i > 0, vende se f_i < 0) até a próxima liquidação ganha do acaso, com custo.
+- **Amostra fora da H112**: os contratos de USDT do 31º ao 100º em volume (os 30 primeiros já foram vistos). Limiar único 0,10%, sem ajuste.
+- **Critério (fixo)**: n ≥ 40, média > 0 depois do custo de 0,12%, t por dia ≥ 2,6, as duas metades positivas, z ≥ 2 contra o acaso, e nenhum par sozinho com mais de 50% do lucro. Passou → vai para o papel ao vivo antes de qualquer dinheiro. Não passou → "não provado".
+- **Resultado H113 (02/12/2026)**: NÃO PASSOU. 70 pares não vistos, n 1202, −0,30%/op., t por dia 0,13, z −0,99 contra o acaso. O sinal oposto da H112 era ruído daquela amostra. Taxa de financiamento extrema, nos dois lados: **não provado**. Dados: dados/lab/h113_multidao.json.

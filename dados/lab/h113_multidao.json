@@ -1,0 +1,16 @@
+{
+ "n": 1202,
+ "dias": 157,
+ "media_pct": -0.3045,
+ "acerto_pct": 51.7,
+ "t_dia": 0.13,
+ "metade1_pct": -0.3325,
+ "metade2_pct": -0.2766,
+ "acaso_media_pct": -0.1019,
+ "acaso_dp_pct": 0.2049,
+ "z_contra_acaso": -0.99,
+ "maior_par": "ARIA-USDT",
+ "maior_par_fatia": 0.17,
+ "passa": false,
+ "pares": 70
+}
