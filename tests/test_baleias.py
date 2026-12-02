@@ -3672,7 +3672,7 @@ class RotasPainel(unittest.TestCase):
              "/api/mesa", "/api/versao", "/static/lightweight-charts-5.0.8.js", "/api/candles?par=BTCUSDT&int=5m", "/api/nuvem",
              "/api/painel-mesa", "/api/vivo", "/api/placar", "/api/sala", "/api/licoes", "/api/realizados", "/api/moedas-cerebros",
              "/api/cerebro", "/api/vortice", "/api/mapa", "/api/funding", "/api/lab", "/api/tique?par=NCCOGOLD2USDUSDT",
-             "/api/mercado?par=NCCOGOLD2USDUSDT", "/api/equipe-ia", "/api/versao", "/api/estrategias", "/api/mudancas", "/nao-existe"]
+             "/api/mercado?par=NCCOGOLD2USDUSDT", "/api/equipe-ia", "/api/versao", "/api/estrategias", "/api/mudancas", "/api/pump", "/nao-existe"]
 
     def test_todas_as_rotas_respondem_rapido(self):
         import threading, time as _t, urllib.error, urllib.request
@@ -3992,7 +3992,7 @@ class ExperimentoRapido(unittest.TestCase):
         plano, veto = M.risco(d, {}, {"pode_operar": True})
         self.assertIsNone(veto)
         self.assertEqual(plano["stop"], M.STOP_MIN["forex"])                 # o stop mínimo do mercado continua valendo
-        self.assertAlmostEqual(plano["alvo"], M.EXP_ALVO_X * plano["stop"], places=4)
+        self.assertAlmostEqual(plano["alvo"], max(M.EXP_ALVO_X * plano["stop"], M.ALVO_MIN["forex"]), places=4)   # 02/12: alvo mínimo
         plano, veto = M.risco(d, {}, {"pode_operar": False, "travas": [{"motivo": "3 stops"}]})
         self.assertIsNone(plano)                                             # as proteções continuam valendo no experimento
 
@@ -4393,3 +4393,18 @@ class UniversoDoDono(unittest.TestCase):
         self.assertNotIn("IMX", bases)                                        # degrau 0,11% > 0,02%
         self.assertNotIn("ADA", bases)                                        # fora do universo
         self.assertAlmostEqual(M.PISO_SALDO, 6.91)
+
+
+class SemCentavinho(unittest.TestCase):
+    """02/12 (dono: "os agentes estão proibidos de fazer centavinhos"): alvo mínimo por mercado e risco de 5% por operação."""
+
+    def test_alvo_minimo(self):
+        import importlib.util as _iu
+        spec = _iu.spec_from_file_location("mesa_cent", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
+        M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        self.assertEqual(M.RISCO, 0.05)
+        for moeda, px, a, minimo in (("BTC", 90000.0, 300.0, 0.02), ("DOGE", 0.15, 0.0005, 0.02), ("NCCOGOLD2USD", 3600.0, 4.0, 0.008)):
+            d = {"moeda": moeda, "preco": px, "atr15": a, "lado": "compra", "sup": px * 0.999, "res": px * 1.001}
+            plano, veto = M.risco(d, {}, {"pode_operar": True})
+            self.assertIsNone(veto, moeda)
+            self.assertGreaterEqual(plano["alvo"], minimo, moeda)

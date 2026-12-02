@@ -52,7 +52,8 @@ PISO_SALDO = 6.91                    # saldo 8,91 em 02/12 − US$ 2 (limite do 
 SO_FIXOS = False                                              # 01/12 (dono: "operar somente xauusd, comecem agora"): o Radar só escolhe o ouro
 PARALELO = 4
 FAIXA_LIGADA = False                                         # H95 desligada (dono 30/11, depois de 5 perdas seguidas)
-MAX_POS, RISCO, STOP_MAX = 3, 0.02, 0.04
+MAX_POS, RISCO, STOP_MAX = 3, 0.05, 0.04      # 02/12 (dono: "proibido centavinho"): risco por operação 2% → 5% da carteira
+ALVO_MIN = {"cripto": 0.02, "memecoins": 0.02, "forex": 0.008}   # 02/12: alvo mínimo por mercado (ouro/forex: 0,8%)
 PARADO_S = 600                                               # sem negócio há 10 min = dado parado: não entra
 STOP_MIN = {"cripto": 0.005, "memecoins": 0.006, "forex": 0.0012}   # 30/11: ouro/forex oscila ~0,3% por vela de 15 min; 0,5% vetava tudo
 
@@ -354,6 +355,7 @@ def risco(d, abertas, protecoes):
         alvo = max(EXP_ALVO_X * stop, float(d["plano_fixo"]["alvo"]))
         if stop > STOP_MAX:
             return None, f"stop {stop:.2%} > {STOP_MAX:.0%}"
+        alvo = max(alvo, ALVO_MIN.get(segmento(d["moeda"]) or "cripto", 0.02))     # 02/12: nada de alvo pequeno
         return {"stop": round(stop, 4), "alvo": round(alvo, 4), "prazo_min": d["plano_fixo"].get("prazo_min", 240)}, None
     if lado == "compra":
         base_stop = d["sup"] - 0.25 * a if d.get("sup") and 0 < px - d["sup"] <= 2 * a else px - 1.2 * a
@@ -374,6 +376,7 @@ def risco(d, abertas, protecoes):
         alvo = 2 * stop
     if not (fin(stop) and fin(alvo) and 0 < stop <= STOP_MAX and alvo >= stop):
         return None, f"plano inválido (stop {stop}, alvo {alvo})"
+    alvo = max(alvo, ALVO_MIN.get(segmento(d["moeda"]) or "cripto", 0.02))     # 02/12 (dono: "proibido centavinho"): alvo mínimo
     return {"stop": round(stop, 4), "alvo": round(alvo, 4)}, None
 
 

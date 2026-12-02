@@ -28,7 +28,7 @@ from pathlib import Path
 PASTA = Path("/home/servidor-de-producao/OpenBot/Shared/baleias/pump")
 EST = PASTA / "estado.json"
 RPC = "https://api.mainnet-beta.solana.com"
-API = "https://frontend-api-v3.pump.fun/coins?offset=0&limit=50&includeNsfw=false"
+API = "https://frontend-api-v3.pump.fun/coins/currently-live?offset=0&limit=50&includeNsfw=false"   # 02/12: /coins passou a dar 404
 UA = {"User-Agent": "Mozilla/5.0"}
 CICLO_S, CAPITAL, POS_USD, MAX_POS = 60, 10.0, 2.0, 3   # descoberta na API a cada 60 s (ela recusa, 429, leituras seguidas)
 # v2 (26/11): v1 comprava o pico do impulso (+15% em 3 min) e as 3 primeiras caíram 22–38% em até 2 min (venda do criador e dos primeiros).
@@ -42,7 +42,7 @@ RAPIDO_S = 5
 ESFRIA_S = 20 * 60
 TOKENS_CURVA = 793_100_000 * 10 ** 6                    # tokens reais à venda na curva do pump.fun (6 casas)
 CUSTO_LADO = 0.02
-MODO = "agente"                                         # "agente" = só ordens do Memes (v4); "robo" = sinal próprio (v3)
+MODO = "robo"   # 02/12 (dono: "memes novas, lucro, sem centavinho"): o código opera sozinho no PAPEL (alvo +15%, stop −7%)                                         # "agente" = só ordens do Memes (v4); "robo" = sinal próprio (v3)
 ORDENS, CANDIDATOS = PASTA / "ordens.jsonl", PASTA / "candidatos.json"
 DEX = "https://api.dexscreener.com/tokens/v1/solana/"
 PACOTE_S = 20                                           # pacote do Memes refeito a cada 20 s (DexScreener aceita 300 consultas/min)
