@@ -4381,7 +4381,8 @@ class UniversoDoDono(unittest.TestCase):
         import importlib.util as _iu
         spec = _iu.spec_from_file_location("mesa_uni", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
         M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
-        self.assertFalse(M.SO_FIXOS)
+        self.assertTrue(M.SO_FIXOS)                                           # 04/12: dono voltou para só XAU/USD
+        M.SO_FIXOS = False                                                    # o universo amplo continua disponível
         M.degraus = lambda: {"BTC": 0.1, "IMX": 0.0001, "DOGE": 0.00001, "ADA": 0.0001, "NCCOGOLD2USD": 0.01}
         tk = [{"symbol": s, "quoteVolume": "9e8", "priceChangePercent": "3", "lastPrice": px} for s, px in
               (("BTC-USDT", "90000"), ("IMX-USDT", "0.0904"), ("DOGE-USDT", "0.15"), ("ADA-USDT", "0.7"), ("NCCOGOLD2USD-USDT", "3600"))]
