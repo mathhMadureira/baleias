@@ -2197,3 +2197,10 @@ Famílias com estudo sério ainda não testadas aqui (catálogo completo em docs
 - **Amostra fora da H112**: os contratos de USDT do 31º ao 100º em volume (os 30 primeiros já foram vistos). Limiar único 0,10%, sem ajuste.
 - **Critério (fixo)**: n ≥ 40, média > 0 depois do custo de 0,12%, t por dia ≥ 2,6, as duas metades positivas, z ≥ 2 contra o acaso, e nenhum par sozinho com mais de 50% do lucro. Passou → vai para o papel ao vivo antes de qualquer dinheiro. Não passou → "não provado".
 - **Resultado H113 (02/12/2026)**: NÃO PASSOU. 70 pares não vistos, n 1202, −0,30%/op., t por dia 0,13, z −0,99 contra o acaso. O sinal oposto da H112 era ruído daquela amostra. Taxa de financiamento extrema, nos dois lados: **não provado**. Dados: dados/lab/h113_multidao.json.
+
+## H114 (04/12/2026, dono: "o mercado está em queda total") — PRÉ-REGISTRO: o que vem depois de uma queda forte de 2 dias
+- **Conjectura**: depois de uma queda ≥ 10% em 2 dias (fechamento diário), o lado de 1 dia/3 dias/7 dias (repique = compra; continuação = venda) ganha do acaso, com custo.
+- **Dados**: velas diárias da BingX, os 30 contratos de USDT de maior volume, todo o histórico que a API der (até 1440 dias). Um evento por moeda a cada 7 dias (sem sobrepor).
+- **Linha de base**: retorno médio de qualquer dia da mesma moeda no mesmo prazo (o que o acaso daria).
+- **Critério (fixo)**: n ≥ 40, média > 0 depois do custo de 0,12%, t por dia ≥ 2,6, as duas metades positivas, acima da linha de base. Os 6 casos (3 prazos × 2 lados) são todos relatados; passar em 1 de 6 exige t ≥ 3 (vários testes).
+- **Resultado H114 (04/12/2026)**: NÃO PASSOU em nenhum dos 6 casos. n 869 quedas em 292 dias. Compra (repique): +0,32% em 1 d, +1,44% em 3 d, +0,85% em 7 d, t 1,9–2,1 (< 3) e 1ª metade negativa em 1 d e 7 d. Venda (continuação): −0,56% / −1,68% / −1,09%, t −2,2 a −2,3 — **vender depois da queda perdeu**. Não provado; o aviso medido: não perseguir a queda vendendo. Dados: dados/lab/h114_pos_queda.json.

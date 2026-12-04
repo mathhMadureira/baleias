@@ -1,0 +1,72 @@
+{
+ "pares": 30,
+ "casos": {
+  "compra 1d": {
+   "n": 869,
+   "dias": 292,
+   "media_pct": 0.3226,
+   "acerto_pct": 51.1,
+   "t_dia": 1.93,
+   "metade1_pct": -0.3208,
+   "metade2_pct": 0.9645,
+   "base_pct": 0.0851,
+   "passa": false
+  },
+  "venda 1d": {
+   "n": 869,
+   "dias": 292,
+   "media_pct": -0.5626,
+   "acerto_pct": 48.0,
+   "t_dia": -2.3,
+   "metade1_pct": 0.0808,
+   "metade2_pct": -1.2045,
+   "base_pct": -0.0851,
+   "passa": false
+  },
+  "compra 3d": {
+   "n": 869,
+   "dias": 292,
+   "media_pct": 1.4399,
+   "acerto_pct": 52.1,
+   "t_dia": 1.93,
+   "metade1_pct": 0.1782,
+   "metade2_pct": 2.6986,
+   "base_pct": 0.2888,
+   "passa": false
+  },
+  "venda 3d": {
+   "n": 869,
+   "dias": 292,
+   "media_pct": -1.6799,
+   "acerto_pct": 46.5,
+   "t_dia": -2.19,
+   "metade1_pct": -0.4182,
+   "metade2_pct": -2.9386,
+   "base_pct": -0.2888,
+   "passa": false
+  },
+  "compra 7d": {
+   "n": 869,
+   "dias": 292,
+   "media_pct": 0.8451,
+   "acerto_pct": 42.3,
+   "t_dia": 2.09,
+   "metade1_pct": -0.672,
+   "metade2_pct": 2.3588,
+   "base_pct": 0.6427,
+   "passa": false
+  },
+  "venda 7d": {
+   "n": 869,
+   "dias": 292,
+   "media_pct": -1.0851,
+   "acerto_pct": 57.1,
+   "t_dia": -2.21,
+   "metade1_pct": 0.432,
+   "metade2_pct": -2.5988,
+   "base_pct": -0.6427,
+   "passa": false
+  }
+ },
+ "passa": []
+}
