@@ -4224,6 +4224,7 @@ class LacoDaMesa(unittest.TestCase):
         import importlib.util as _iu, threading, time as _t, tempfile as _tmp, json as _j
         spec = _iu.spec_from_file_location("mesa_laco", pathlib.Path(__file__).parent.parent / "mesa" / "cirurgia" / "mesa.py")
         M = _iu.module_from_spec(spec); spec.loader.exec_module(M)
+        M.PRESENTE = False                                                    # 04/12: o laço é testado com a checagem falsa, sem rede
         d = pathlib.Path(_tmp.mkdtemp())                                      # fica até o fim do processo (o batimento ainda grava)
         (d / "operar" / "corretoras").mkdir(parents=True)
         (d / "equipe").mkdir()
@@ -4502,3 +4503,55 @@ class RedTeam(unittest.TestCase):
         self.assertIsNone(M.lado_contrario_correlato("ETH", "compra", {"BTCUSDT": {"lado": "compra"}}))
         self.assertIsNone(M.lado_contrario_correlato("NCCOGOLD2USD", "compra", {"BTCUSDT": {"lado": "venda"}}))
         self.assertEqual(M.lado_contrario_correlato("WIF", "venda", {"BONK": {"lado": "compra"}}), "BONK")
+
+
+class MesaNoPresente(unittest.TestCase):
+    """04/12/2026 (dono: "ler o mercado no presente"; janela: só a última hora): o ouro decide por presente.py."""
+
+    def setUp(self):
+        import importlib.util as _iu
+        raiz = pathlib.Path(__file__).resolve().parent.parent / "mesa" / "cirurgia"
+        sp = _iu.spec_from_file_location("presente_t", raiz / "presente.py")
+        self.P = _iu.module_from_spec(sp); sp.loader.exec_module(self.P)
+        self.raiz = raiz
+
+    def _velas(self, sobe):
+        return [[i * 60000, 100 + sobe * i * 0.01, 100 + sobe * i * 0.01 + 0.02, 100 + sobe * i * 0.01 - 0.02, 100 + sobe * i * 0.01, 1.0] for i in range(60)]
+
+    def test_compra_venda_e_nada(self):
+        neg_c = [{"price": "100.62", "qty": "1", "isBuyerMaker": False}] * 7 + [{"price": "100.62", "qty": "1", "isBuyerMaker": True}] * 3
+        r = self.P.ler(self._velas(1), {"bids": [["100", "5"]], "asks": [["101", "2"]]}, neg_c)
+        self.assertEqual(r["lado"], "compra")
+        self.assertGreaterEqual(r["stop"], 0.0012)
+        self.assertAlmostEqual(r["alvo"], 2 * r["stop"])
+        neg_v = [{"price": "99.38", "qty": "1", "isBuyerMaker": True}] * 8 + [{"price": "99.38", "qty": "1", "isBuyerMaker": False}] * 2
+        self.assertEqual(self.P.ler(self._velas(-1), {"bids": [["99", "1"]], "asks": [["100", "4"]]}, neg_v)["lado"], "venda")
+        # fluxo contra a tendência: não entra
+        self.assertIsNone(self.P.ler(self._velas(1), {"bids": [["100", "5"]], "asks": [["101", "2"]]}, neg_v)["lado"])
+        self.assertIsNone(self.P.ler([], {}, [])["lado"])
+
+    def test_so_ultima_hora(self):
+        txt = (self.raiz / "presente.py").read_text()
+        self.assertIn("interval=1m&limit=61", txt)
+        self.assertNotIn("interval=1h", txt)
+        self.assertNotIn("interval=15m", txt)
+        m = (self.raiz / "mesa.py").read_text()
+        self.assertIn("PRESENTE = True", m)
+        self.assertIn("PR.analisar(c[\"base\"])", m)
+
+
+class BingXSoIPv4(unittest.TestCase):
+    """04/12/2026: pedidos à BingX por IPv6 voltavam 100419 (IP fora da lista da chave); a corretora resolve só IPv4 para bingx.com."""
+
+    def test_filtra_ipv6_so_da_bingx(self):
+        import socket
+        raiz = pathlib.Path(__file__).resolve().parent.parent
+        txt = (raiz / "mesa" / "operar" / "corretora.py").read_text()
+        self.assertIn("socket.getaddrinfo = _so_ipv4", txt)
+        ns = {}
+        bloco = txt[txt.index("_getaddrinfo = socket.getaddrinfo"):txt.index("socket.getaddrinfo = _so_ipv4")]
+        falso = lambda host, *a, **k: [(socket.AF_INET6, 1, 6, "", ("::1", 443, 0, 0)), (socket.AF_INET, 1, 6, "", ("1.2.3.4", 443))]
+        ns["socket"] = type("S", (), {"getaddrinfo": staticmethod(falso), "AF_INET": socket.AF_INET})
+        exec(bloco, ns)
+        self.assertEqual([r[0] for r in ns["_so_ipv4"]("open-api-vst.bingx.com", 443)], [socket.AF_INET])
+        self.assertEqual(len(ns["_so_ipv4"]("example.com", 443)), 2)

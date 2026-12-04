@@ -85,6 +85,11 @@ import importlib.util as _iu_ev                                                 
 _spec_ev = _iu_ev.spec_from_file_location("estrategias_vivo", Path(__file__).with_name("estrategias_vivo.py"))
 EV = _iu_ev.module_from_spec(_spec_ev)
 _spec_ev.loader.exec_module(EV)
+_spec_pr = _iu_ev.spec_from_file_location("presente", Path(__file__).with_name("presente.py"))
+PR = _iu_ev.module_from_spec(_spec_pr)
+_spec_pr.loader.exec_module(PR)
+PRESENTE = True   # 04/12 (dono: "ler o mercado no presente, não o passado"; janela: só a última hora): o ouro decide por presente.py
+                  # (VWAP/velas de 1 min dos últimos 60 min, livro e negócios ao vivo); sem checagem de dias, sem estratégias de horário.
 
 REDE = (urllib.error.URLError, TimeoutError, ConnectionError, OSError)
 
@@ -606,7 +611,7 @@ def main():
     def _salvar(ligada):
         an = [a for a in st["analises"].values() if not SO_FIXOS or a.get("base") in FIXOS]   # 01/12: só ouro → o scanner não mostra ativos velhos
         out = {**st, "papeis": list(st["papeis"].values()), "analises": sorted(an, key=lambda x: (x.get("base") not in FIXOS, -x["t"]))[:30],
-               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)", "modo": ("só " + ", ".join(nome_curto(b) for b in FIXOS)) if SO_FIXOS else f"ouro + BTC/ETH/SOL + forex + memecoins · até {MAX_POS} posições · piso US$ {PISO_SALDO:.2f}", "sem_regras": SEM_REGRAS}
+               "ligada": ligada, "t": time.time(), "conta": "demo (BingX VST)", "modo": ("só " + ", ".join(nome_curto(b) for b in FIXOS) + (" · lendo só o presente (última hora)" if PRESENTE else "")) if SO_FIXOS else f"ouro + BTC/ETH/SOL + forex + memecoins · até {MAX_POS} posições · piso US$ {PISO_SALDO:.2f}", "sem_regras": SEM_REGRAS}
         tmp = (ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO).with_suffix(".tmp")
         tmp.write_text(json.dumps(out, ensure_ascii=False))
         tmp.replace(ESTADO.with_name("mesa_estado_teste.json") if SECO else ESTADO)
@@ -706,6 +711,8 @@ def main():
 
             def _ler(c):
                 try:
+                    if PRESENTE and c["base"] in FIXOS:
+                        return c, PR.analisar(c["base"]), None
                     return c, analisar(chk, c["base"]), None
                 except Exception as ex:
                     return c, None, ex
@@ -760,7 +767,7 @@ def main():
                                    "votos": d.get("votos"), "evento": d.get("evento"), "modo": d.get("modo")}
                 st["foco"] = {"t": time.time(), "base": c["base"], "nome": c["nome"],
                               "acao": (("Comprando " if d["lado"] == "compra" else "Vendendo ") if d["lado"] else "Lendo ") + c["nome"]}
-                if not d["lado"] and EXPERIMENTO and c["base"] in FIXOS:
+                if not d["lado"] and EXPERIMENTO and not PRESENTE and c["base"] in FIXOS:
                     # 01/12 (dono: "aplique e teste na prática" + "apague todas as regras"): RSI3 + estratégias do catálogo ao vivo, demo.
                     def res_de(nome):
                         tags = ("exp:" + nome,) + (("experimento",) if nome == EXP_NOME else ())
@@ -833,7 +840,12 @@ def main():
             ult = sorted(((k, v) for k, v in est.items()), key=lambda kv: -float(kv[1].get("t") or 0))[:1]
             if ult and agora - float(ult[0][1].get("t") or 0) < 600:
                 papel("operador", f"ordem {ult[0][0]}: {ult[0][1].get('estado')} {str(ult[0][1].get('texto') or '')[:80]}")
-            saidas, leituras, checados = vigiar(chk, conta.get("abertas") or {}, ultimo_vigia, agora)
+            if PRESENTE:                                           # 04/12: o Vigia da checagem lia dias de velas; a posição sai no stop, alvo ou prazo
+                saidas, leituras, checados = [], [f"{nome_curto(k[:-4])}: stop, alvo e prazo vigiados na corretora"
+                                                  for k in (conta.get("abertas") or {})], []
+                vigiar.olhares = []
+            else:
+                saidas, leituras, checados = vigiar(chk, conta.get("abertas") or {}, ultimo_vigia, agora)
             for b in checados:
                 acao("vigia", "checar", f"conferiu {nome_curto(b)}", b)
             for b, rot, px in getattr(vigiar, "olhares", []):

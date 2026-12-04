@@ -19,6 +19,22 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+import socket
+
+_getaddrinfo = socket.getaddrinfo
+
+
+def _so_ipv4(host, *a, **k):
+    """04/12: a chave da BingX só libera o IPv4 da casa; pedidos que saíam por IPv6 voltavam 100419 (IP fora da lista).
+    Para os servidores da BingX, resolve só endereços IPv4."""
+    res = _getaddrinfo(host, *a, **k)
+    if isinstance(host, str) and host.endswith("bingx.com"):
+        v4 = [r for r in res if r[0] == socket.AF_INET]
+        return v4 or res
+    return res
+
+
+socket.getaddrinfo = _so_ipv4
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, "/home/servidor-de-producao/baleias")
