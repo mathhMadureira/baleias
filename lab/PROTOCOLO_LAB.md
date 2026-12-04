@@ -2204,3 +2204,13 @@ Famílias com estudo sério ainda não testadas aqui (catálogo completo em docs
 - **Linha de base**: retorno médio de qualquer dia da mesma moeda no mesmo prazo (o que o acaso daria).
 - **Critério (fixo)**: n ≥ 40, média > 0 depois do custo de 0,12%, t por dia ≥ 2,6, as duas metades positivas, acima da linha de base. Os 6 casos (3 prazos × 2 lados) são todos relatados; passar em 1 de 6 exige t ≥ 3 (vários testes).
 - **Resultado H114 (04/12/2026)**: NÃO PASSOU em nenhum dos 6 casos. n 869 quedas em 292 dias. Compra (repique): +0,32% em 1 d, +1,44% em 3 d, +0,85% em 7 d, t 1,9–2,1 (< 3) e 1ª metade negativa em 1 d e 7 d. Venda (continuação): −0,56% / −1,68% / −1,09%, t −2,2 a −2,3 — **vender depois da queda perdeu**. Não provado; o aviso medido: não perseguir a queda vendendo. Dados: dados/lab/h114_pos_queda.json.
+
+## H115 (04/12/2026, dono: "testar, adaptar, até chegar num padrão que dê resultado") — PRÉ-REGISTRO: ciclo de busca no ouro com cofre
+- **Ciclo**: `lab/busca_ouro.py` testa ~2.500 variações de 5 famílias no ouro de 1 h (EMA cruzada, rompimento Donchian e o contrário, RSI extremo, hora do dia, desvio de Bollinger), com stop/alvo em ATR e prazo.
+- **Dados**: GC=F 1 h (Yahoo), jul/2024 → hoje. Divisão no tempo: **busca** 60% · **escolha** 20% · **cofre** 20% (o fim).
+- **Custo**: 0,08% por operação (entrada limitada 0,02% + saída a mercado 0,05% + escorregão 0,01%).
+- **Busca**: n ≥ 40, média > 0, ordena por t por dia; as 20 melhores vão para a escolha.
+- **Escolha**: média > 0 e t ≥ 1,5 na parte de escolha; no máximo 3 seguem.
+- **Cofre (uma vez só)**: passa quem tiver n ≥ 20, média > 0 e t ≥ 2 no cofre. O cofre é gasto: o script grava a data, e o próximo ciclo só pode usar como cofre velas DEPOIS dela (dados novos).
+- **Passou no cofre** → vai para a mesa demo como experimento declarado, com placar próprio. **Não passou** → adaptar as famílias e rodar de novo, sempre com cofre novo. Todo ciclo relata quantas variações testou.
+- **H115 CANCELADO (04/12/2026)** antes do resultado, por ordem do dono: "nenhum agente olhando dados antigos; ler o mercado no presente, em tempo real". O ciclo passa a ser testar e adaptar AO VIVO na conta demo. `lab/busca_ouro.py` fica no repositório sem uso.
