@@ -16,6 +16,7 @@ nav{display:flex;align-items:center;gap:14px;padding:6px 0 10px;border-bottom:1p
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.01em}
 .pill{display:flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:99px;padding:5px 11px;font-size:12px;color:#cfcfd6;background:#0b0b0e}
 .pill i{width:7px;height:7px;border-radius:50%;background:#555}.pill.on i{background:var(--up);box-shadow:0 0 10px var(--up);animation:bl 1.6s infinite}
+.pill.off{border-color:#ef4444;color:#fecaca;background:#2a0d10}.pill.off i{background:#ef4444;box-shadow:0 0 10px #ef4444}
 @keyframes bl{50%{opacity:.35}}
 .sp{flex:1}
 .ags{order:1}.duo{order:2}.mid{order:3}.func{order:4}.hero{order:5}.low{order:6}nav,#alerta{order:0}
@@ -113,7 +114,7 @@ body.foco .mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}body.foco #
 <div class="wrap">
  <nav><div class="logo"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M10 30a22 22 0 0 1 44 0v26l-7-5-7 5-8-5-8 5-7-5-7 5z" fill="#ede9fe"/><rect x="23" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/><rect x="35" y="24" width="6" height="11" rx="3" fill="#0b0b0e"/></svg>Baleias</div>
   <span class="mu" id="modo">mesa de day trade · 6 agentes · 1 executor</span><div class="sp"></div>
-  <div class="pill" id="wk"><i></i><span id="wkt">…</span></div><div class="pill num" id="aov"><i></i><span>…</span></div><div class="pill num" id="utc">--:--:-- UTC</div><div class="pill" id="conta">demo BingX</div><div class="pill num" id="patn">$—</div></nav>
+  <div class="pill" id="wk"><i></i><span id="wkt">…</span></div><div class="pill num" id="aov"><i></i><span>…</span></div><div class="pill num" id="utc">--:--:-- UTC</div><div class="pill" id="conta">demo BingX</div><div class="pill" id="bx"><i></i><span id="bxt">BingX: …</span></div><div class="pill num" id="patn">$—</div></nav>
  <div id="alerta"></div>
  <div class="hero"><div><h1><span>Sua mesa, operada por agentes.</span></h1>
   <p>O Radar escolhe, o Analista lê, o Risco aprova ou veta, só o Operador clica, o Vigia cuida das posições e o Juiz registra. Tudo o que aparece aqui foi gravado pela mesa agora — nenhum número é de enfeite.</p></div>
@@ -199,7 +200,14 @@ function sombra(d){const s=d.sombra;if(!s){$('sb').innerHTML='<div class="mu">Ju
  $('sbn').textContent=`${s.rotulados} rotulados`;
  $('sb').innerHTML=`<div class="g"><div><small>Mesa</small>${f(s.mesa)}</div><div><small>Moeda ao ar</small>${f(s.moeda_ao_ar)}</div><div><small>Segue as 24 h</small>${f(s.segue_24h)}</div><div><small>Mesa − moeda</small>${f(s.mesa_menos_moeda)}</div></div><div class="mu" style="font-size:11px;margin-top:8px">Líquido de 0,12%; passa com ≥ 200 casos independentes, t ≥ 2 e as duas metades a favor.</div>`}
 function desenhar(){const d=D;if(!d||d.erro)return;sombra(d);
- {const sa=d.saude||{},pr=sa.problemas||[],velho=sa.t&&agora()-sa.t>600;const msgs=pr.concat(velho?['o vigia de saúde não roda há '+Math.round((agora()-sa.t)/60)+' min']:[]);$('alerta').style.display=msgs.length?'block':'none';$('alerta').textContent=msgs.length?'⚠ '+msgs.join(' · '):''}
+ {const sa=d.saude||{},velho=sa.t&&agora()-sa.t>600;let pr=sa.problemas||[];
+  // 04/12: estado da conexão com a corretora (motor.py → corretora_status.json → mesa → painel)
+  const bx=d.corretora||{},bxIdade=bx.t?agora()-bx.t:null,hmL=t=>t?new Date(t*1000).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—';
+  const bxOk=bx.ok===true&&bxIdade!=null&&bxIdade<90;
+  $('bx').className='pill '+(bxOk?'on':'off');
+  $('bxt').textContent=bxOk?`BingX conectada · há ${Math.round(bxIdade)} s`:bx.ok===false?`BingX desconectada desde ${hmL(bx.desde)}`:bxIdade!=null?`BingX sem sinal há ${Math.round(bxIdade/60)} min`:'BingX: sem dados';
+  if(!bxOk){pr=pr.filter(x=>!/sem briefing/.test(x));pr.unshift(bx.ok===false?`Corretora desconectada desde ${hmL(bx.desde)}: ${bx.motivo||'erro'}. Saldo e posições abaixo são da última leitura (${hmL(bx.ultimo_ok)}); os agentes analisam, mas nenhuma ordem chega à BingX.`:'o motor da corretora não dá sinal')}
+  const msgs=pr.concat(velho?['o vigia de saúde não roda há '+Math.round((agora()-sa.t)/60)+' min']:[]);$('alerta').style.display=msgs.length?'block':'none';$('alerta').textContent=msgs.length?'⚠ '+msgs.join(' · '):''}
  const c=d.carteira||{},cap=+c.capital||10,pat=+c.patrimonio||cap,vivo=d.ligada&&agora()-d.t<20;
  $('wk').className='pill '+(vivo?'on':'');$('wkt').textContent=vivo?'Mesa ligada · mercado ao vivo':d.ligada?'Sem sinal da mesa':'Mesa desligada';$('conta').textContent=d.conta||'demo';
  const [i,fr]=pat.toFixed(2).split('.');$('bal').innerHTML=`$${i}<span class="c">.${fr}</span>`;$('patn').innerHTML=`<span class="${pat>=cap?'up':'dn'}">$${pat.toFixed(2)}</span>`;

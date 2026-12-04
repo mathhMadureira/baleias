@@ -17,6 +17,7 @@ Uso: python3 -u motor.py            (laço; o serviço baleias-motor roda isto)
 import fcntl
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -37,6 +38,34 @@ CETICO = EQUIPE / "cetico.json"                    # 27/11 (H88): aprovar/vetar 
 ESPERA_CETICO_S = 150
 PADRAO = {"modo": "agente", "ligado": True, "estilo": "posição", "risco_pct": 0.05, "prazo_min": 90, "stop_min_pct": 0.0, "max_pos": 3, "alav": 20, "margem_pct": 0.30, "alvo_min_pct": 0.05, "lados": "ambos", "nota_min": 0.0, "bloqueadas": [], "preferidas": [], "sair_agora": [],
           "atualizado_por": "padrão", "motivo": ""}
+
+
+STATUS = EQUIPE / "corretora_status.json"
+
+
+def status_corretora(ok, erro=None, agora=None):
+    """04/12 (dono: "não vejo o painel conectado à minha corretora"): grava se a BingX respondeu nesta volta e, se não,
+    o motivo em português. Antes só o log sabia; o painel mostrava saldo e posições congelados sem avisar."""
+    agora = agora or time.time()
+    ant = _json(STATUS, {}) or {}
+    s = {"t": agora, "ok": bool(ok), "ultimo_ok": agora if ok else ant.get("ultimo_ok"), "desde": None, "motivo": None, "erro": None}
+    if not ok:
+        txt = str(erro or "")
+        s["desde"] = ant.get("desde") if ant.get("ok") is False and ant.get("desde") else agora
+        s["erro"] = txt[:300]
+        ip = re.search(r"request IP is ([0-9a-fA-F.:]+)", txt)
+        if "100419" in txt:
+            s["motivo"] = (f"a BingX recusou o IP {ip.group(1) if ip else '?'}: falta liberar este IP na chave da API "
+                           "(bingx.com → Gestão de API → editar a chave → IPs)")
+        else:
+            s["motivo"] = txt[:200] or "erro sem mensagem"
+    try:
+        tmp = STATUS.with_suffix(".tmp")
+        tmp.write_text(json.dumps(s, ensure_ascii=False))
+        tmp.replace(STATUS)
+    except OSError:
+        pass
+    return s
 
 
 def _json(p, padrao=None):
@@ -493,11 +522,14 @@ def main():
                 proxima = time.time() + CICLO_S
             else:
                 vigia()
+            status_corretora(True)
         except SystemExit as ex:                       # PARE (foco, endereço): espera e tenta de novo
             print(f"parado: {ex}", flush=True)
+            status_corretora(False, ex)
             proxima = time.time() + CICLO_S
         except Exception as ex:
             print(f"erro: {type(ex).__name__}: {ex}", flush=True)
+            status_corretora(False, f"{type(ex).__name__}: {ex}")
             acordar("engenheiro", f"motor BingX: {type(ex).__name__}: {str(ex)[:200]}", chave=f"erro {type(ex).__name__} {int(time.time() // 1800)}")
         time.sleep(max(1, VIGIA_S - (time.time() - t0)))
 

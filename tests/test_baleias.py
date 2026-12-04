@@ -4555,3 +4555,40 @@ class BingXSoIPv4(unittest.TestCase):
         exec(bloco, ns)
         self.assertEqual([r[0] for r in ns["_so_ipv4"]("open-api-vst.bingx.com", 443)], [socket.AF_INET])
         self.assertEqual(len(ns["_so_ipv4"]("example.com", 443)), 2)
+
+
+class StatusCorretora(unittest.TestCase):
+    """04/12/2026 (dono: "não vejo o painel conectado à minha corretora"): o motor grava se a BingX respondeu e o motivo
+    da recusa; a mesa repassa; o painel mostra "BingX conectada / desconectada" com o motivo."""
+
+    def test_motor_grava_ok_e_recusa_de_ip(self):
+        import importlib.util as _iu, tempfile as _tmp, sys as _sys
+        raiz = pathlib.Path(__file__).resolve().parent.parent
+        _sys.path.insert(0, str(raiz / "mesa" / "operar"))
+        sp = _iu.spec_from_file_location("motor_st", raiz / "mesa" / "operar" / "motor.py")
+        M = _iu.module_from_spec(sp)
+        try:
+            sp.loader.exec_module(M)
+        except SystemExit:
+            self.skipTest("motor recusou carregar fora da mesa")
+        M.STATUS = pathlib.Path(_tmp.mkdtemp()) / "st.json"
+        erro = "BingX /openApi/swap/v2/user/balance: 100419 your current request IP is 177.137.24.206 does not match IP whitelist"
+        s1 = M.status_corretora(False, erro, agora=1000.0)
+        self.assertFalse(s1["ok"])
+        self.assertIn("177.137.24.206", s1["motivo"])
+        self.assertEqual(s1["desde"], 1000.0)
+        s2 = M.status_corretora(False, erro, agora=1100.0)
+        self.assertEqual(s2["desde"], 1000.0)                                # continua desde a 1ª recusa
+        s3 = M.status_corretora(True, agora=1200.0)
+        self.assertTrue(s3["ok"])
+        self.assertEqual((s3["ultimo_ok"], s3["desde"]), (1200.0, None))
+        s4 = M.status_corretora(False, "rede caiu", agora=1300.0)
+        self.assertEqual((s4["desde"], s4["ultimo_ok"]), (1300.0, 1200.0))
+
+    def test_mesa_e_painel_ligados(self):
+        raiz = pathlib.Path(__file__).resolve().parent.parent
+        self.assertIn('st["corretora"] = _json(EQUIPE / "corretora_status.json"', (raiz / "mesa" / "cirurgia" / "mesa.py").read_text())
+        html = (raiz / "baleias" / "cirurgia.html").read_text()
+        self.assertIn('id="bx"', html)
+        self.assertIn("BingX desconectada desde", html)
+        self.assertIn("nenhuma ordem chega à BingX", html)

@@ -650,6 +650,7 @@ def main():
         st["placar_hoje"] = placar(fechadas, agora - agora % 86400)     # e o do dia (UTC)
         st["placar_desde"] = st["funil_desde"]
         st["saude"] = _json(EQUIPE / "saude.json", {}) or {}            # vigia de saúde (timer baleias-vigia, sem IA)
+        st["corretora"] = _json(EQUIPE / "corretora_status.json", {}) or {}   # 04/12: BingX conectada ou o motivo da recusa (motor.py)
         eq0 = float(conta.get("capital_inicial") or 10) + sum(float(f.get("resultado_usd") or 0) for f in fechadas
                                                               if float(f.get("saida_t") or 0) < st["funil_desde"])
         eq, curva = eq0, []                                             # 01/12: a curva parte do saldo REAL no início fixo
